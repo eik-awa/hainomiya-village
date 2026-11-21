@@ -304,9 +304,11 @@ body[data-phase="abyss"] #main{animation:sway 9s ease-in-out infinite}
 .mapbox{position:relative;width:min(420px,100%);aspect-ratio:1;margin:16px auto;background:radial-gradient(circle,#efe9d8 60%,#e2dbc6);border:1px solid var(--line);border-radius:50%;font-family:var(--serif)}
 .mapbox .cdot{position:absolute;left:50%;top:50%;width:10px;height:10px;background:#5a4632;border-radius:50%;transform:translate(-50%,-50%)}
 .mapbox .clabel{position:absolute;left:50%;top:54%;transform:translateX(-50%);font-size:12px;color:#5a4632}
-.mapbox .dir{position:absolute;font-size:13px;color:#8a8064;left:50%;top:50%;width:1em;text-align:center}
-.mapbox .shrine{position:absolute;font-size:10px;color:#8e2b2b;letter-spacing:.1em}
-.mapbox .legend{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:10px;color:#8a8064;font-family:var(--sans)}
+.mapbox .ring{position:absolute;inset:14%;border:1px dashed #cbbf9f;border-radius:50%}
+.mapbox .dir{position:absolute;font-size:15px;line-height:1;color:#6e6450;transform:translate(-50%,-50%);white-space:nowrap}
+.mapbox .shrine{position:absolute;transform:translate(-50%,-12%);display:flex;flex-direction:column;align-items:center;font-size:11px;line-height:1.3;color:#8e2b2b;letter-spacing:.05em;white-space:nowrap}
+.mapbox .shrine i{font-style:normal;font-size:14px}
+.mapcap{text-align:center;font-size:11px;color:var(--ink-soft);margin:-6px 0 16px}
 
 @media (max-width:640px){
   .pagebody{padding:22px 18px 30px}
@@ -821,7 +823,7 @@ function doSearch(qstr, historyMode){
     if(["ヤマイヌサマ","山狗様","やまいぬさま","ヤマイヌ様"].map(norm).includes(nq)){
       S.yamainu++;
       autoSave();
-      if(S.yamainu===3 && seen("p07") && !seen("p49")){ openPage("p49"); return false; }
+      if(S.yamainu>=3 && seen("p07") && !seen("p49")){ openPage("p49"); return false; }
       if(S.yamainu>3 && seen("p49") && !S.ending){ toast("……もう、よぶな。"); }
     }
     if(S.playerName && nq===norm(S.playerName) && seen("p42")){ openPage("p50"); return false; }
@@ -960,7 +962,7 @@ body:s=>`
 <p>どうも管理人です。今回は関東の山間部に「あった」とされる村、<b>灰宮村(はいのみやむら)</b>の話。</p>
 <h2>伝説の骨子</h2>
 <div class="quote">・1974年、${q("御津川ダム")}の完成とともに村は湖の底へ沈んだ<br>・しかし移転先の記録がどこにもない。村人は「どこへも行っていない」<br>・村には「ヤマイヌ様」と呼ばれる何かが祀られていた<br>・<b>午前4時44分に灰宮村を検索すると、存在しないページが出てくる</b></div>
-<p>最後のやつは典型的なネットロアだが、火元は古いオカルト板だ。${q("灰宮村スレ")}は今も細々と続いている。暇な人は当時のログを漁ってみてほしい。</p>
+<p>最後のやつは典型的なネットロアだが、火元は古いオカルト板だ。${q("灰宮村スレ")}は今も細々と続いている。暇な人は当時のログを漁ってみてほしい。村そのものの来歴は、郷土百科の${q("灰宮村 歴史")}の項目が詳しい(出典不足のタグだらけだが)。</p>
 <p>管理人からは以上。……ところでこの記事を書いてから、うちのアクセス解析に「検索元:saguri」という見たことのないリファラが毎晩4時44分に付くようになった。なんだよsaguriって。</p>`});
 
 def({id:"p02",num:2,skin:"skin-bbs",
@@ -1154,7 +1156,9 @@ body:s=>`
 <p>以下、録音から起こした要旨。</p>
 <div class="quote">——村はどこへ移転したんですか。<br>「引っ越しとらん。<b>あずけた</b>んや。名前ごと、そっくりな」<br>——誰に。<br>「言えん。言うたら呼ぶことになる」<br>——${q("みなご講")}という言葉を聞きました。<br>「……村の六つの家が結んだ約定や。五つの家が守りをして、<b>六番目の家</b>が納めをする。六番目は名簿にゃ載っとらん。載せられんのや」</div>
 <p>最後に氏は、私の手を掴んでこう言った。「県の${q("移転名簿")}を数えてみい。<b>四十三のはずが、四十二しかない</b>。抜けとる家がぜんぶ知っとる」</p>
-<p>取材の帰り、施設のテレビが全チャンネル砂嵐になっていた。時刻表示は 4:44。夕方の話だ。</p>`});
+<p>取材の帰り、施設のテレビが全チャンネル砂嵐になっていた。時刻表示は 4:44。夕方の話だ。</p>
+<p style="border-top:1px dotted var(--line);padding-top:12px;margin-top:16px;font-size:12.5px">▼コメント(1)<br>
+<b>通りすがり</b> 2007/03/01:この元村長さん、先月亡くなったみたいですね。新聞に${q("神谷 訃報")}が出ていました。</p>`});
 
 def({id:"p13",num:13,skin:"skin-blog",
 title:"灰宮村を追う(3)渇水のダムへ|境界線上の取材ノート",
@@ -1445,22 +1449,12 @@ body:s=>`
 <h1>灰宮村絵図(明治期写し)</h1>
 <p>村の絵図。外周に十二支で方位が記されている(上が北=子)。</p>
 <div class="mapbox">
-  <span class="dir" style="transform:translate(-50%,-50%) rotate(0deg) translateY(-46%) ">子</span>
-  <span class="dir" style="transform:translate(-50%,-50%) rotate(30deg) translateY(-46%) rotate(-30deg)">丑</span>
-  <span class="dir" style="transform:translate(-50%,-50%) rotate(60deg) translateY(-46%) rotate(-60deg)">寅</span>
-  <span class="dir" style="transform:translate(-50%,-50%) rotate(90deg) translateY(-46%) rotate(-90deg)">卯</span>
-  <span class="dir" style="transform:translate(-50%,-50%) rotate(120deg) translateY(-46%) rotate(-120deg)">辰</span>
-  <span class="dir" style="transform:translate(-50%,-50%) rotate(150deg) translateY(-46%) rotate(-150deg)">巳</span>
-  <span class="dir" style="transform:translate(-50%,-50%) rotate(180deg) translateY(-46%) rotate(-180deg)">午</span>
-  <span class="dir" style="transform:translate(-50%,-50%) rotate(210deg) translateY(-46%) rotate(-210deg)">未</span>
-  <span class="dir" style="transform:translate(-50%,-50%) rotate(240deg) translateY(-46%) rotate(-240deg)">申</span>
-  <span class="dir" style="transform:translate(-50%,-50%) rotate(270deg) translateY(-46%) rotate(-270deg)">酉</span>
-  <span class="dir" style="transform:translate(-50%,-50%) rotate(300deg) translateY(-46%) rotate(-300deg)">戌</span>
-  <span class="dir" style="transform:translate(-50%,-50%) rotate(330deg) translateY(-46%) rotate(-330deg)">亥</span>
+  <span class="ring"></span>
+  ${"子丑寅卯辰巳午未申酉戌亥".split("").map((c,i)=>{const a=i*30*Math.PI/180;return `<span class="dir" style="left:${(50+42*Math.sin(a)).toFixed(2)}%;top:${(50-42*Math.cos(a)).toFixed(2)}%">${c}</span>`}).join("")}
   <span class="cdot"></span><span class="clabel">村中心(寺)</span>
-  <span class="shrine" style="left:21%;top:24%">⛩ 社「み影」</span>
-  <span class="legend">十二支方位環:上=北。社の印は中心から見て「戌」の位置。</span>
+  <span class="shrine" style="left:${(50-27*Math.sin(Math.PI/3)).toFixed(2)}%;top:${(50-27*Math.cos(Math.PI/3)).toFixed(2)}%"><i>⛩</i>社「み影」</span>
 </div>
+<p class="mapcap">十二支方位環:上=北。社の印は中心から見て「戌」の位置。</p>
 <p>社の印の脇に、掠れた文字で「<b>み影</b>」。三文字目は判読不能。読みを確定するには、<b>戌の方角が示す方位名</b>を、このサグリ検索で検索してください。</p>`});
 
 def({id:"p30",num:30,skin:"skin-2000s",
@@ -1706,7 +1700,7 @@ body:s=>{
 function saveName(btn){
   const wrap=btn.closest(".gatebox");
   const v=wrap.querySelector("input").value.trim().slice(0,12);
-  if(!v){wrap.querySelector(".wrong").textContent="……なにか、よびなを。";return;}
+  if(!norm(v)){wrap.querySelector(".wrong").textContent="……なにか、よびなを。(記号や空白だけでは よべません)";return;}
   S.playerName=v; flag("named");
   toast("よびなを記帳しました:「"+v+"」");
   openPage("p42");
