@@ -57,12 +57,15 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         contentController.add(self, name: "clearSave")
         contentController.add(self, name: "requestReview")
         contentController.add(self, name: "adSlot")
+        contentController.add(self, name: "audio")
         let config = WKWebViewConfiguration()
         config.userContentController = contentController
         config.mediaTypesRequiringUserActionForPlayback = []
         let webView = WKWebView(frame: .zero, configuration: config)
         webView.navigationDelegate = self
         webView.uiDelegate = self
+        // 画面の左端から右へスワイプで「もどる」。ページ内の履歴(pushState)をさかのぼり、JS 側の popstate で描画し直す。
+        webView.allowsBackForwardNavigationGestures = true
         self.webView = webView
         view = webView
     }
@@ -154,6 +157,8 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
                 return
             }
             inlineAd?.update(slot: CGRect(x: x, y: y, width: w, height: h))
+        case "audio":
+            NativeAudioController.shared.handle(message.body)
         case "requestReview":
             requestReviewOncePerVersion()
         case "hintReward":

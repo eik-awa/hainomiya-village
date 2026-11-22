@@ -6,6 +6,7 @@
 //
 
 import SwiftUI
+import AVFoundation
 import AppTrackingTransparency
 import IronSource
 
@@ -15,6 +16,9 @@ struct hainomiya_villageApp: App {
     @State private var didRequestTracking = false
 
     init() {
+        // BGM は環境音(ambient)として鳴らす。Now Playing に出ず、ほかのアプリの音楽も止めない。
+        // カテゴリのみ設定し、setActive(true) は実際に鳴らすときまで呼ばない。
+        NativeAudioController.configureSession()
         print("[DebugBadge] Identifier: \(DebugDeviceConfig.persistentDeviceID)")
     }
 

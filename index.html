@@ -63,6 +63,15 @@ body[data-haunt="1"] #logo b{animation:flick 7s infinite steps(1)}
   padding:9px 20px;font-size:14px;cursor:pointer;border-radius:0 3px 3px 0;letter-spacing:.15em;touch-action:manipulation;
 }
 #qbtn:hover{background:var(--shu);border-color:var(--shu)}
+/* 戻るボタン: 検索窓の左。戻れる履歴がないときは薄くして押せなくする */
+#backbtn{
+  border:1px solid var(--line);border-right:none;background:var(--card);color:var(--ink);
+  padding:0 12px;font-size:17px;line-height:1;cursor:pointer;border-radius:3px 0 0 3px;
+  min-width:44px;touch-action:manipulation;font-family:var(--sans);
+}
+#backbtn:hover:not(:disabled){color:var(--shu);border-color:var(--shu)}
+#backbtn:disabled{color:var(--line);cursor:default}
+#backbtn + #qbox{border-radius:0}
 #hud{display:flex;gap:14px;align-items:center;font-size:12px;color:var(--ink-soft)}
 #pagecount{font-family:var(--mono);letter-spacing:.05em}
 #notebtn{
@@ -123,14 +132,43 @@ body[data-haunt="1"] #logo b{animation:flick 7s infinite steps(1)}
 .backrow{margin-top:18px;font-size:13px;display:flex;justify-content:space-between;color:var(--ink-soft)}
 .pagenum{font-family:var(--mono);font-size:11px;color:var(--ink-soft)}
 
-/* found toast */
-#toast{
-  position:fixed;bottom:24px;left:50%;transform:translate(-50%,80px);
-  background:var(--ink);color:var(--paper);padding:10px 22px;border-radius:30px;
-  font-size:13px;letter-spacing:.1em;opacity:0;transition:all .45s cubic-bezier(.2,.9,.3,1.2);z-index:80;
-  pointer-events:none;white-space:nowrap;
+.backrow .q{display:inline-block;padding:6px 0}
+.backrow .links{display:flex;gap:18px}
+
+/* toasts: 「ページを発見」と「手がかりを入手」が同時に出ても消し合わないよう、縦に積む */
+#toasts{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:80;
+  display:flex;flex-direction:column-reverse;align-items:center;gap:8px;pointer-events:none;
+  width:max-content;max-width:calc(100vw - 32px);
 }
-#toast.on{transform:translate(-50%,0);opacity:1}
+.toast{
+  background:var(--ink);color:var(--paper);padding:10px 22px;border-radius:30px;
+  font-size:13px;letter-spacing:.1em;opacity:0;transform:translateY(30px);
+  transition:all .45s cubic-bezier(.2,.9,.3,1.2);text-align:center;
+}
+.toast.on{transform:none;opacity:1}
+
+/* 再開カード(2回目以降の起動でトップに出す) */
+.resumecard{
+  max-width:560px;margin:0 auto 22px;text-align:left;background:var(--card);
+  border:1px solid var(--shu-soft);border-radius:4px;padding:18px 22px;
+}
+.resumecard .rh{font-size:12px;letter-spacing:.2em;color:var(--shu);margin-bottom:6px}
+.resumecard .rg{font-size:14px;margin-bottom:10px}
+.resumecard .chips{margin:10px 0 4px}
+.resumecard .rbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btnline{
+  border:1px solid var(--ink);background:var(--ink);color:var(--paper);padding:8px 16px;
+  border-radius:3px;cursor:pointer;font-size:13px;touch-action:manipulation;font-family:var(--sans);
+}
+.btnline.ghost{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btnline:hover{background:var(--shu);border-color:var(--shu);color:var(--paper)}
+
+/* 0件のときの助け舟 */
+.stuckbox{max-width:520px;margin:-20px auto 0;text-align:left;border:1px dashed var(--line);border-radius:4px;padding:14px 18px;font-size:13.5px}
+.stuckbox .gt{font-size:12px;letter-spacing:.2em;color:var(--ink-soft);margin-bottom:4px}
+.stuckbox .chips{margin-top:10px}
+.stuckbox .hint.locked,.stuckbox details.hint{margin-top:10px}
 
 /* ===== page skins ===== */
 .skin-blog h1{font-size:22px;line-height:1.5;margin-bottom:4px}
@@ -240,6 +278,7 @@ details.hint div{background:var(--paper);border:1px dashed var(--line);border-ra
 .adstatus{margin-top:8px;font-size:12px;color:var(--ink-soft)}
 .hintunlock{border:1px solid var(--shu);background:none;color:var(--shu);padding:6px 14px;border-radius:20px;font-size:12.5px;cursor:pointer}
 .hintunlock:hover{background:var(--shu);color:var(--paper)}
+.hintunlock:disabled{opacity:.55;cursor:default;background:none;color:var(--shu)}
 .chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{border:1px solid var(--line);background:var(--paper);border-radius:20px;padding:3px 12px;font-size:12.5px;cursor:pointer;transition:all .15s}
 .chip:hover{border-color:var(--shu);color:var(--shu)}
@@ -251,6 +290,8 @@ details.hint div{background:var(--paper);border:1px dashed var(--line);border-ra
 .noterow button:hover{border-color:var(--ink)}
 .foundlist{font-size:12px;line-height:2;color:var(--ink-soft);column-count:1}
 .foundlist .got{color:var(--ink)}
+.foundlist .got.q{display:block;text-decoration:none;color:var(--ink)}
+.foundlist .got.q:hover{color:var(--shu)}
 #noteclose{position:absolute;top:16px;right:16px;border:none;background:none;font-size:20px;cursor:pointer;color:var(--ink-soft)}
 .progressbar{height:6px;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0 2px}
 .progressbar i{display:block;height:100%;background:var(--shu);transition:width .6s ease}
@@ -329,6 +370,7 @@ body[data-phase="abyss"] #main{animation:sway 9s ease-in-out infinite}
   #searchform{grid-area:2/1/3/4}
   #qbox{font-size:16px;padding:8px 10px}
   #qbtn{padding:8px 10px;font-size:13px;letter-spacing:0}
+  #backbtn{min-width:40px;padding:0 10px}
   #notebtn{padding:5px 8px;font-size:11px}
   #volbtn{padding:5px 6px;font-size:11px;min-width:38px}
 }
@@ -344,6 +386,7 @@ body[data-phase="abyss"] #main{animation:sway 9s ease-in-out infinite}
   <div id="chrome-inner">
     <div id="logo" onclick="goHome()">サグリ<b>検索</b><small>SAGURI SEARCH</small></div>
     <form id="searchform" onsubmit="return doSearch()">
+      <button id="backbtn" type="button" onclick="goBack()" aria-label="ひとつ前の画面にもどる" title="もどる" disabled>←</button>
       <input id="qbox" type="text" autocomplete="off" placeholder="調べたい言葉を入力">
       <button id="qbtn" type="submit">検索</button>
     </form>
@@ -358,7 +401,7 @@ body[data-phase="abyss"] #main{animation:sway 9s ease-in-out infinite}
 
 <main id="main"></main>
 
-<div id="toast"></div>
+<div id="toasts"></div>
 
 <div id="shade" onclick="toggleNote(false)"></div>
 <aside id="note">
@@ -415,28 +458,44 @@ function isNativeApp(){
    BGM: 通常は under、暗く緊迫したフェーズ(deep/abyss)では behind に切り替え。
    最後のページ(p50)は無音。実績(目標)達成時は決定ボタンSEを一度だけ鳴らす。
    ブラウザの自動再生制限のため、実際の再生は最初のユーザー操作まで保留する。 */
-const AUDIO_BASE=isNativeApp()?"":"hainomiya-village/";
-const BGM_UNDER=new Audio(encodeURI(AUDIO_BASE+"The_Hinges_Sigh.mp3"));
-BGM_UNDER.loop=true; BGM_UNDER.preload="auto";
-const BGM_BEHIND=new Audio(encodeURI(AUDIO_BASE+"Behind_the_Paper_Screen.mp3"));
-BGM_BEHIND.loop=true; BGM_BEHIND.preload="auto";
-const SFX_ACHIEVEMENT=new Audio(encodeURI(AUDIO_BASE+"select_button.mp3"));
-SFX_ACHIEVEMENT.preload="auto";
+/* iOSアプリ版: 音はネイティブ(AVAudioPlayer / ambient)で鳴らす。
+   WebView内で Audio や AudioContext を作ると、WebKit がメディア再生として扱い、
+   コントロールセンターやロック画面に「サグリ検索」が出て、アプリを閉じても残る。
+   そのためアプリ版ではHTMLの音声を一切作らず、Swiftの "audio" ハンドラへ指示だけ送る。 */
+const NATIVE_AUDIO=isNativeApp() && !!window.webkit.messageHandlers.audio;
+function nativeAudio(msg){ try{ window.webkit.messageHandlers.audio.postMessage(msg); }catch(e){} }
+function makeAudio(file,loop){
+  if(NATIVE_AUDIO) return null;
+  const a=new Audio(encodeURI("hainomiya-village/"+file));
+  a.loop=!!loop; a.preload="auto";
+  return a;
+}
+const BGM_UNDER=makeAudio("The_Hinges_Sigh.mp3",true);
+const BGM_BEHIND=makeAudio("Behind_the_Paper_Screen.mp3",true);
+const SFX_ACHIEVEMENT=makeAudio("select_button.mp3",false);
 
 let audioStarted=false;
-function desiredBgm(){
+let veilOpen=false; // 黒画面の演出中はBGMを止める
+function desiredTrack(){
+  if(veilOpen) return null;
   if(seen("p50")) return null; // 最終ページは無音
   const phase=document.body.dataset.phase;
-  return (phase==="deep"||phase==="abyss") ? BGM_BEHIND : BGM_UNDER;
+  return (phase==="deep"||phase==="abyss") ? "behind" : "under";
 }
-function applyBgm(){
-  const want=desiredBgm();
-  [BGM_UNDER,BGM_BEHIND].forEach(a=>{ if(a!==want && !a.paused) a.pause(); });
-  if(want && audioStarted && want.paused){ want.play().catch(()=>{}); }
+function applyBgm(fade){
+  const want=desiredTrack();
+  if(NATIVE_AUDIO){
+    if(audioStarted) nativeAudio({a:"bgm",track:want||"",fade:fade||0});
+    return;
+  }
+  const el = want==="behind" ? BGM_BEHIND : want==="under" ? BGM_UNDER : null;
+  [BGM_UNDER,BGM_BEHIND].forEach(a=>{ if(a!==el && !a.paused) a.pause(); });
+  if(el && audioStarted && el.paused){ el.play().catch(()=>{}); }
 }
 function startAudioIfNeeded(){
   if(audioStarted) return;
   audioStarted=true;
+  if(NATIVE_AUDIO){ applyBgm(); return; }
   initAudioCtx();
   resumeAudio();
 }
@@ -454,7 +513,7 @@ const VOL_LEVELS=[
 let volLevel=0;
 let audioCtx=null, masterGain=null, sfxGain=null;
 function initAudioCtx(){
-  if(audioCtx) return;
+  if(audioCtx||NATIVE_AUDIO) return;
   try{
     audioCtx=new (window.AudioContext||window.webkitAudioContext)();
     masterGain=audioCtx.createGain();
@@ -470,6 +529,7 @@ function initAudioCtx(){
   }catch(e){}
 }
 function applyVolume(){
+  if(NATIVE_AUDIO) nativeAudio({a:"volume",v:VOL_LEVELS[volLevel].gain});
   if(masterGain&&audioCtx) masterGain.gain.setValueAtTime(VOL_LEVELS[volLevel].gain, audioCtx.currentTime);
   const btn=document.getElementById("volbtn");
   if(btn) btn.textContent=VOL_LEVELS[volLevel].label;
@@ -486,6 +546,7 @@ function initVolume(){
   }catch(e){}
   const btn=document.getElementById("volbtn");
   if(btn) btn.textContent=VOL_LEVELS[volLevel].label;
+  if(NATIVE_AUDIO) nativeAudio({a:"volume",v:VOL_LEVELS[volLevel].gain});
 }
 
 function resetZoom(){
@@ -506,6 +567,7 @@ function playSfx(){
   try{ SFX_ACHIEVEMENT.currentTime=0; SFX_ACHIEVEMENT.play().catch(()=>{}); }catch(e){}
 }
 function playAchievementSfx(){
+  if(NATIVE_AUDIO){ nativeAudio({a:"se"}); return; }
   if(!audioCtx){ playSfx(); return; }
   if(audioCtx.state==="suspended"){
     audioCtx.resume().then(playSfx);
@@ -515,6 +577,8 @@ function playAchievementSfx(){
 }
 /* ネイティブ画面(ダイアログ/広告)でAudioContextが停止した後の復帰。Swiftから呼ばれる */
 function resumeAudio(){
+  if(HINT_PENDING) setHintPending(""); // 広告/案内が閉じた = ヒントボタンの待ちを解除
+  if(NATIVE_AUDIO){ applyBgm(); return; }
   if(!audioCtx) return;
   if(audioCtx.state==="suspended"){
     audioCtx.resume().then(()=>applyBgm());
@@ -547,9 +611,15 @@ function q(kw){ // in-page keyword link
   return '<span class="q" data-q="'+esc(kw)+'">'+esc(kw)+'</span>';
 }
 function toast(msg){
-  const t=document.getElementById("toast");
-  t.textContent=msg; t.classList.add("on");
-  clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove("on"),2600);
+  const box=document.getElementById("toasts");
+  // 同じ文言が出ている最中なら出し直さない。多すぎるときは古いものから消す
+  if([...box.children].some(t=>t.textContent===msg)) return;
+  while(box.children.length>=3) box.firstChild.remove();
+  const t=document.createElement("div");
+  t.className="toast"; t.textContent=msg;
+  box.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add("on")));
+  setTimeout(()=>{ t.classList.remove("on"); setTimeout(()=>t.remove(),500); },2600);
 }
 function addKw(kw){
   if(!S.keywords.includes(kw)){
@@ -658,20 +728,7 @@ function renderNote(){
   const m=mi>=0?MILESTONES[mi]:null;
   const g=document.getElementById("note-goal");
   if(m){
-    let h="", anyLocked=false;
-    m.hints.forEach((hint,i)=>{
-      const label=["ヒント1(方向)","ヒント2(具体的に)","ヒント3(こたえ)"][i]||("ヒント"+(i+1));
-      const hid=mi+"_"+i;
-      if(S.hintUnlocked[hid]){
-        h+='<details class="hint" open><summary>'+label+'</summary><div>'+hint+'</div></details>';
-      }else{
-        anyLocked=true;
-        h+='<div class="hint locked"><div class="hintlabel">'+label+'</div>'+
-           '<button type="button" class="hintunlock" data-hint="'+hid+'">🎬 広告を見て解放する</button></div>';
-      }
-    });
-    if(anyLocked) h+=adStatusHtml();
-    g.innerHTML='<div class="goalbox"><div class="gt">いまの目標</div>'+m.goal+h+'</div>';
+    g.innerHTML='<div class="goalbox"><div class="gt">いまの目標</div>'+m.goal+hintsHtml(mi,false)+'</div>';
   }else{
     g.innerHTML='<div class="goalbox"><div class="gt">調査完了</div>すべての目標を達成しました。未発見のページを探すのもいいでしょう。</div>';
   }
@@ -685,10 +742,38 @@ function renderNote(){
   document.getElementById("note-count").textContent=n+"/"+TOTAL;
   document.getElementById("note-bar").style.width=(n/TOTAL*100)+"%";
   const order=Object.values(PAGES).filter(p=>p.num).sort((a,b)=>a.num-b.num);
+  // 発見済みのページはタップで読み返せる
   document.getElementById("note-found").innerHTML=order.map(p=>{
-    const got=seen(p.id);
-    return '<div class="'+(got?"got":"")+'">'+String(p.num).padStart(2,"0")+". "+(got?esc(p.title):"?????")+'</div>';
+    const label=String(p.num).padStart(2,"0")+". ";
+    return seen(p.id)
+      ? '<span class="got q" data-q="__open:'+p.id+'">'+label+esc(p.title)+'</span>'
+      : '<div>'+label+'?????</div>';
   }).join("");
+}
+
+/* いまの目標のヒント欄。compact=true は0件ページ用で、次に開けるヒントを1つだけ出す */
+const HINT_LABELS=["ヒント1(方向)","ヒント2(具体的に)","ヒント3(こたえ)"];
+function hintsHtml(mi,compact){
+  const m=MILESTONES[mi];
+  if(!m) return "";
+  let h="", anyLocked=false;
+  for(let i=0;i<m.hints.length;i++){
+    const label=HINT_LABELS[i]||("ヒント"+(i+1));
+    const hid=mi+"_"+i;
+    if(S.hintUnlocked[hid]){
+      if(compact && i<m.hints.length-1 && S.hintUnlocked[mi+"_"+(i+1)]) continue; // 0件ページでは最新の1つだけ
+      h+='<details class="hint" open><summary>'+label+'</summary><div>'+m.hints[i]+'</div></details>';
+    }else{
+      anyLocked=true;
+      const pending=HINT_PENDING===hid;
+      h+='<div class="hint locked"><div class="hintlabel">'+label+'</div>'+
+         '<button type="button" class="hintunlock" data-hint="'+hid+'"'+(pending?" disabled":"")+'>'+
+         (pending?"広告を読み込み中…":(isNativeApp()?"🎬 広告を見て解放する":"ヒントを見る"))+'</button></div>';
+      if(compact) break; // 先のヒントは順番に開ける
+    }
+  }
+  if(anyLocked) h+=adStatusHtml();
+  return h;
 }
 
 /* ---------- inline ad slot (検索結果ページの大きめバナー) ----------
@@ -735,7 +820,7 @@ function requestAppReview(){
 const AD={remaining:null,until:0};
 function setAdStatus(remaining,until){
   AD.remaining=remaining; AD.until=until;
-  if(document.getElementById("note").classList.contains("on")) renderNote();
+  refreshHintViews();
 }
 function adStatusHtml(){
   if(!isNativeApp()||AD.remaining===null) return "";
@@ -751,17 +836,34 @@ function adStatusHtml(){
   }
   return '<div class="adstatus">'+t+'</div>';
 }
+/* 広告の表示待ちのヒントID。押してから広告が出るまでの間にボタンを連打されないようにする。
+   ネイティブ側は解放・失敗・上限の案内のどれで終わっても resumeAudio() を呼ぶので、そこで解除する。 */
+let HINT_PENDING="", hintPendingTimer=0;
+function setHintPending(hid){
+  HINT_PENDING=hid||"";
+  clearTimeout(hintPendingTimer);
+  if(HINT_PENDING) hintPendingTimer=setTimeout(()=>setHintPending(""),20000);
+  refreshHintViews();
+}
+function refreshHintViews(){
+  if(document.getElementById("note").classList.contains("on")) renderNote();
+  const sb=document.getElementById("stuck-hints");
+  if(sb) sb.innerHTML=hintsHtml(+sb.dataset.mi,true);
+}
 function unlockHint(hid){
+  if(HINT_PENDING===hid){ HINT_PENDING=""; clearTimeout(hintPendingTimer); }
   if(S.hintUnlocked[hid]) return;
   S.hintUnlocked[hid]=true;
   autoSave();
-  if(document.getElementById("note").classList.contains("on")) renderNote();
+  toast("ヒントを解放しました");
+  refreshHintViews();
 }
 document.addEventListener("click",e=>{
   const btn=e.target.closest(".hintunlock");
-  if(!btn) return;
+  if(!btn||btn.disabled) return;
   const hid=btn.dataset.hint;
   if(isNativeApp()){
+    setHintPending(hid);
     window.webkit.messageHandlers.hintReward.postMessage(hid);
   }else{
     unlockHint(hid);
@@ -771,20 +873,42 @@ document.addEventListener("click",e=>{
 /* ---------- navigation ----------
    historyMode: "push" (default, user-initiated navigation) |
    "replace" (initial load) | "none" (replaying via popstate, no history write, no side effects) */
+/* 履歴: 各エントリに通し番号 idx を持たせ、idx>0 なら戻れる。
+   進む前にいまのエントリへスクロール位置を書き込み、戻ったときに同じ位置へ戻す。 */
+let navIdx=0;
+function writeHistory(mode,st){
+  if(mode==="push"){
+    try{ history.replaceState(Object.assign({},history.state,{y:window.scrollY}),""); }catch(e){}
+    navIdx++;
+    history.pushState(Object.assign(st,{idx:navIdx}),"");
+  }else if(mode==="replace"){
+    const idx=(history.state&&typeof history.state.idx==="number")?history.state.idx:0;
+    navIdx=idx;
+    history.replaceState(Object.assign(st,{idx:idx}),"");
+  }
+  updateBackBtn();
+}
+function updateBackBtn(){
+  const b=document.getElementById("backbtn");
+  if(b) b.disabled = navIdx<=0;
+}
+function goBack(){
+  if(document.getElementById("note").classList.contains("on")){ toggleNote(false); return; }
+  if(navIdx>0) history.back();
+  else goHome("replace");
+}
 function goHome(historyMode){
   historyMode = historyMode || "push";
   const m=document.getElementById("main");
+  writeHistory(historyMode,{type:"home"});
   m.innerHTML=LANDING();
   window.scrollTo(0,0);
-  if(historyMode==="push") history.pushState({type:"home"},"");
-  else if(historyMode==="replace") history.replaceState({type:"home"},"");
 }
 function openPage(id, historyMode){
   historyMode = historyMode || "push";
   const p=PAGES[id];
   if(!p) return;
-  if(historyMode==="push") history.pushState({type:"page",id:id},"");
-  else if(historyMode==="replace") history.replaceState({type:"page",id:id},"");
+  writeHistory(historyMode,{type:"page",id:id});
   const first=!S.visited[id];
   S.visited[id]=true;
   if(p.onOpen) p.onOpen(first);
@@ -792,7 +916,7 @@ function openPage(id, historyMode){
   m.innerHTML =
     '<div class="pageframe"><div class="urlbar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">'+esc(p.url)+'</span></div>'+
     '<div class="pagebody '+(p.skin||"")+'">'+p.body(S)+'</div></div>'+
-    '<div class="backrow"><span class="q" data-q="__back">← 検索結果にもどる</span><span class="pagenum">記録 No.'+String(p.num).padStart(2,"0")+' / '+TOTAL+'</span></div>';
+    '<div class="backrow"><span class="links"><span class="q" data-q="__back">← もどる</span><span class="q" data-q="__home">トップへ</span></span><span class="pagenum">記録 No.'+String(p.num).padStart(2,"0")+' / '+TOTAL+'</span></div>';
   window.scrollTo(0,0);
   if(first){
     playAchievementSfx();
@@ -815,8 +939,7 @@ function doSearch(qstr, historyMode){
   box.value=raw;
   lastQuery=raw;
 
-  if(historyMode==="push") history.pushState({type:"search",q:raw},"");
-  else if(historyMode==="replace") history.replaceState({type:"search",q:raw},"");
+  writeHistory(historyMode,{type:"search",q:raw});
 
   /* special interceptors (skipped when replaying history: no double side-effects) */
   if(historyMode!=="none"){
@@ -843,6 +966,7 @@ function doSearch(qstr, historyMode){
   if(hits.length===0){
     m.innerHTML=noResult(raw,nq)+adSlotHtml();
   }else{
+    lastHit();
     let html='<div class="serp-meta">「'+esc(raw)+'」の検索結果 '+hits.length+'件 ('+(Math.random()*0.4+0.08).toFixed(2)+'秒)</div>';
     hits.forEach(p=>{
       html+='<div class="hit">'+
@@ -869,16 +993,33 @@ function noResult(raw,nq){
     ];
     line=fl[Math.floor(Math.random()*fl.length)];
   }
-  return '<div class="noresult"><div class="zero">0 件</div><p>「'+esc(raw)+'」 — '+line+'</p></div>';
+  return '<div class="noresult"><div class="zero">0 件</div><p>「'+esc(raw)+'」 — '+line+'</p></div>'+stuckHtml();
 }
+/* 0件が続いたら、いまの目標・次のヒント・手持ちの手がかりをその場に出す。
+   ノートを開きに行かなくても、詰まったその場でヒントを開ける。 */
+let missStreak=0;
+function stuckHtml(){
+  missStreak++;
+  const mi=MILESTONES.findIndex(m=>!m.done());
+  if(mi<0 || (missStreak<2 && countVisited()>0)) return "";
+  const chips=S.keywords.slice(-8).reverse()
+    .map(k=>'<span class="chip" data-q="'+esc(k)+'">'+esc(k)+'</span>').join("");
+  return '<div class="stuckbox"><div class="gt">いまの目標</div>'+MILESTONES[mi].goal+
+    '<div id="stuck-hints" data-mi="'+mi+'">'+hintsHtml(mi,true)+'</div>'+
+    (chips?'<div class="gt" style="margin-top:12px">最近の手がかり</div><div class="chips">'+chips+'</div>':'')+
+    '</div>';
+}
+function lastHit(){ missStreak=0; }
 
 /* click delegation */
 document.addEventListener("click",e=>{
   const el=e.target.closest("[data-q]");
   if(!el) return;
   const v=el.dataset.q;
-  if(v==="__back"){ history.back(); return; }
-  if(v.startsWith("__open:")){ openPage(v.slice(7)); return; }
+  if(v==="__back"){ goBack(); return; }
+  if(v==="__home"){ toggleNote(false); goHome(); return; }
+  if(v==="__note"){ toggleNote(true); return; }
+  if(v.startsWith("__open:")){ toggleNote(false); openPage(v.slice(7)); return; }
   delete S.newKw[v];
   toggleNote(false);
   doSearch(v);
@@ -916,9 +1057,20 @@ document.addEventListener("click",async e=>{
 /* ---------- browser/OS back-forward support ---------- */
 window.addEventListener("popstate",e=>{
   const st=e.state;
-  if(!st||st.type==="home"){ goHome("none"); return; }
-  if(st.type==="search"){ doSearch(st.q,"none"); return; }
-  if(st.type==="page"){ openPage(st.id,"none"); return; }
+  navIdx=(st&&typeof st.idx==="number")?st.idx:0;
+  updateBackBtn();
+  toggleNote(false);
+  if(!st||st.type==="home") goHome("none");
+  else if(st.type==="search") doSearch(st.q,"none");
+  else if(st.type==="page") openPage(st.id,"none");
+  else goHome("none");
+  // 描画後に、そのページを離れたときのスクロール位置へ戻す
+  const y=(st&&st.y)||0;
+  if(y) requestAnimationFrame(()=>window.scrollTo({top:y,behavior:"instant"}));
+});
+/* Esc でノートを閉じる(PC) */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && document.getElementById("note").classList.contains("on")) toggleNote(false);
 });
 
 const GATES={
@@ -929,9 +1081,26 @@ const GATES={
 };
 
 /* ---------- landing ---------- */
+/* 2回目以降: メールより上に「調査のつづき」。目標と最近の手がかりから、すぐ再開できる */
+function resumeHtml(){
+  const n=countVisited();
+  if(!n) return "";
+  const mi=MILESTONES.findIndex(m=>!m.done());
+  const goal = mi>=0 ? MILESTONES[mi].goal : "すべての目標を達成しました。未発見のページを探すのもいいでしょう。";
+  const chips=S.keywords.slice(-6).reverse()
+    .map(k=>'<span class="chip" data-q="'+esc(k)+'">'+esc(k)+'</span>').join("");
+  return '<div class="resumecard">'+
+    '<div class="rh">調査のつづき — 発見 '+n+'/'+TOTAL+'</div>'+
+    '<div class="progressbar"><i style="width:'+(n/TOTAL*100)+'%"></i></div>'+
+    '<div class="rg" style="margin-top:10px"><b>いまの目標:</b>'+goal+'</div>'+
+    (chips?'<div style="font-size:12px;color:var(--ink-soft)">最近の手がかり(タップで検索)</div><div class="chips">'+chips+'</div>':'')+
+    '<div class="rbtns"><button type="button" class="btnline" data-q="__note">調査ノートとヒント</button></div>'+
+  '</div>';
+}
 function LANDING(){
   return '<div id="landing">'+
   '<div class="biglogo">サグリ<b>検索</b></div><div class="tag">SAGURI SEARCH — 1974</div>'+
+  resumeHtml()+
   '<div class="mailcard">'+
   '<div class="from">From: 匿名 &lt;no-reply@saguri.example&gt;<br>Subject: たすけてほしい</div>'+
   '<p>突然のメールを許してください。あなたが「調べもの」が得意だと聞いて、これを送っています。</p>'+
@@ -1904,8 +2073,9 @@ const MILESTONES=[
 /* ---------- veil ---------- */
 function showVeil(html,btn){
   // 黒画面表示時: BGMを即停止
+  veilOpen=true;
   if(masterGain) masterGain.gain.value=0;
-  [BGM_UNDER,BGM_BEHIND].forEach(a=>{ if(!a.paused) a.pause(); });
+  applyBgm();
   const v=document.getElementById("veil");
   v.innerHTML=html+'<button onclick="closeVeil()">'+btn+'</button>';
   v.classList.add("on");
@@ -1913,7 +2083,8 @@ function showVeil(html,btn){
 function closeVeil(){
   document.getElementById("veil").classList.remove("on");
   // 黒画面を閉じた後: BGMをフェードインで再開
-  applyBgm();
+  veilOpen=false;
+  applyBgm(1.5);
   if(masterGain&&audioCtx){
     const target=VOL_LEVELS[volLevel].gain;
     const now=audioCtx.currentTime;
