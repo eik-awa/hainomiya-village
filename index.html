@@ -245,6 +245,9 @@ body[data-phase="deep"] .skin-uni h1{border-color:#4d6d94}
 body.strain .hidden-ink{color:var(--shu-soft)}
 
 /* gates */
+.morse{background:#17140f;color:#d8d2c0;font-family:var(--mono);padding:18px 12px;border-radius:4px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.morse .mc{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;border:1px solid #4a4335;border-radius:3px;padding:8px 12px;font-size:22px;letter-spacing:.12em}
+.morse .mn{font-size:11px;color:#8a8270;letter-spacing:0}
 .gatebox{border:1px solid var(--line);background:var(--paper);border-radius:4px;padding:16px 18px;margin:18px 0}
 .gatebox .gl{font-size:12px;color:var(--ink-soft);letter-spacing:.15em;margin-bottom:8px}
 .gatebox .grow{display:flex;gap:8px}
@@ -599,6 +602,7 @@ function checkMilestones(silent){
 /* ---------- utils ---------- */
 function norm(s){
   if(!s) return "";
+  s = s.replace(/[\uFF01-\uFF5E]/g, ch => String.fromCharCode(ch.charCodeAt(0)-0xFEE0));
   s = s.toLowerCase().trim()
     .replace(/[\s\u3000]/g,"")
     .replace(/[、。・：:「」『』？?！!／/＼\\.．]/g,"");
@@ -1888,13 +1892,11 @@ body:s=>{
 <h1>兄の録音を公開します</h1>
 <div class="blogmeta">2007/05/11</div>
 <p>ボイスレコーダーの音を、長い音と短い音で書き起こしました。兄は学生時代、無線部でした。これは<b>モールス信号</b>だと思います。</p>
-<div style="background:#17140f;color:#d8d2c0;font-family:var(--mono);padding:22px;text-align:center;font-size:22px;letter-spacing:.35em;border-radius:4px">
-−・−&nbsp;&nbsp;&nbsp;・−&nbsp;&nbsp;&nbsp;・&nbsp;&nbsp;&nbsp;・−・&nbsp;&nbsp;&nbsp;・
-</div>
-<p style="font-size:12px;color:var(--ink-soft);margin-top:8px">(−=長い音/・=短い音。空白で区切られた5文字。アルファベットに直してから読んでください)</p>
+<div class="morse">${["−・−","・−","・","・−・","・"].map((c,i)=>`<span class="mc"><span class="mn">${i+1}</span>${c}</span>`).join("")}</div>
+<p style="font-size:12px;color:var(--ink-soft);margin-top:8px">(−=長い音/・=短い音。枠ひとつがアルファベット1文字で、全部で5文字。アルファベットに直してから読んでください)</p>
 ${done?`<div class="unlocked-block"><p><b>解読済:K A E R E ——「カエレ(帰れ)」。</b></p><p>コメント欄より:「帰れ、というのは警告ではないと思います。名前とは、その人の<b>帰る場所</b>です。兄は『名前のところへ帰れ』つまり<b>${q("最後の入口")}</b>へ行け、と言っているのだと思います」</p><p>美咲:皆さんありがとうございます。兄のブログの${q("最後の記事")}にも、変化があったそうです。</p></div>`
 :`<div class="gatebox"><div class="gl">解読結果を入力(カタカナ/ひらがな/ローマ字)</div>
-<div class="grow"><input type="text" placeholder="5文字の言葉"><button data-gate="kaere">解読</button></div>
+<div class="grow"><input type="text" placeholder="解読した言葉"><button data-gate="kaere">解読</button></div>
 <div class="wrong"></div></div>
 `}
 `}});
@@ -2063,7 +2065,7 @@ const MILESTONES=[
 {done:()=>seen("p40")&&seen("p41")&&seen("p42"),goal:"規約の奥の robots.txt を見つけ、機械の入れない三室をすべて巡る。",
  hints:["「プライバシーポリシー」の第6条6項。","「robots.txt」→ /inu/ /minago/ /namae/ を一つずつ検索。","三室すべてを見ると、奥(音声の解読→最後の入口)へ進めます。"]},
 {done:()=>has("g_kaere"),goal:"【現実検索】妹が公開した録音のモールス信号を解読する。",
- hints:["「兄を探しています」の続報記事(「音声」で検索)。−と・の5文字です。","現実の検索エンジンで「モールス信号 一覧」を。K=−・− から始まります。","解読結果は「カエレ(KAERE)」。ページ内で入力を。"]},
+ hints:["「兄を探しています」の続報記事(「音声」で検索)。−と・の5文字です。","現実の検索エンジンで「モールス信号 一覧」を(和文ではなく欧文=アルファベットの表)。枠ごとに1文字ずつ置き換えます。1つ目の −・− は K です。","−・−=K/・−=A/・=E/・−・=R/・=E で「KAERE」。カタカナで「カエレ」と入力しても通ります。"]},
 {done:()=>seen("p45"),goal:"「最後の入口」の作法どおり、二つの名をひとつに続けて呼ぶ。",
  hints:["犬の名が先、社の名が後。続けて、ひとつの名のように。","「シロ」+「ミカゲ」。","検索窓に「シロミカゲ」。……覚悟がよければ。"]},
 {done:()=>!!S.ending,goal:"選ぶ。返すか、わすれるか。どちらも、まちがいではない。",
