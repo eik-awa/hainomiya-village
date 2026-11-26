@@ -1265,7 +1265,7 @@ body:s=>`
 <li>「呼ばれない神々」(1975)※未刊</li>
 </ul>
 <h2>お知らせ</h2>
-<p>本ページは記念保存されています。姫野先生に関する近年の情報は学会のページをご覧ください。</p>`});
+<p>本ページは記念保存されています。姫野先生に関する近年の情報は${q("民俗学会")}のページをご覧ください。</p>`});
 
 def({id:"p09",num:9,skin:"skin-uni",
 title:"抄録:山狗信仰と忌み名の民俗 —— 旧灰宮村の事例(姫野汀,1972)",
@@ -1368,7 +1368,7 @@ ${fixed?`<div class="unlocked-block"><p><b>【信号解読後、復元された�
 :`<p>この先の段落は破損しています。<button onclick="document.body.classList.toggle('strain');this.textContent=document.body.classList.contains('strain')?'目を離す':'目を凝らす'" style="border:1px solid var(--line);background:none;color:var(--ink);padding:3px 12px;cursor:pointer;border-radius:3px">目を凝らす</button>(または文章をドラッグして選択)</p>
 <p class="hidden-ink">たすけて ではない。 きをつけろ、でもない。 おとを のこした。 いもうとなら みつけられる。</p>`}
 <p style="border-top:1px dotted var(--line);padding-top:12px;margin-top:16px;font-size:12.5px">▼コメント(1)<br>
-<b>有村美咲</b> 2007/03/10:兄がひと月前から連絡が取れません。この記事は兄の文体ではない気がします。警察に${q("失踪")}届を出しました。何かご存知の方は私のブログ「${q("兄を探しています")}」まで。</p>`}});
+<b>有村美咲</b> 2007/03/10:兄がひと月前から連絡が取れません。この記事は兄の文体ではない気がします。警察に${q("失踪")}届を出しました。何かご存知の方は私のブログ「${q("兄を探しています")}」まで。<br><br>▼トラックバック(1)<br>${q("灰宮村スレ5")}【有村氏はどこへ】|オカルト超常現象板</p>`}});
 
 /* ---- 第二章:記録 ---- */
 def({id:"p15",num:15,skin:"skin-news",
@@ -1727,8 +1727,8 @@ body:s=>`
 def({id:"p35",num:35,skin:"skin-uni",
 title:"追悼・姫野汀先生 遺稿公開「名を喰うものについて」|日本境界民俗学会",
 url:"http://folklore-society.example/himeno-memorial/",
-keys:["姫野遺稿","遺稿","民俗学会","姫野 訃報"],
-req:s=>seen("p09"),
+keys:["姫野遺稿","遺稿","民俗学会","学会","姫野 訃報"],
+req:s=>seen("p08")||seen("p09"),
 snippet:"姫野汀先生が最晩年まで書き続けた未定稿。「ヤマイヌ様の本質は神ではない。<em>名を喰い、記録を消化する</em>——それは検索にとてもよく似ている」",
 body:s=>`
 <h1>追悼・姫野汀先生 —— 遺稿「名を喰うものについて」</h1>
