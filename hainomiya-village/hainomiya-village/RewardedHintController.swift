@@ -3,7 +3,7 @@
 //  hainomiya-village
 //
 //  ヒント解放用のリワード広告(Unity LevelPlay)と、その視聴回数制限。
-//  制限: 1日10回まで / 3回視聴するごとに3時間のインターバル。
+//  制限: 1日10回まで / 3回視聴するごとに30分のインターバル。
 //
 
 import UIKit
@@ -13,7 +13,13 @@ import IronSource
 struct RewardLimiter {
     static let dailyLimit = 10
     static let burstSize = 3
-    static let cooldown: TimeInterval = 3 * 60 * 60
+    /// 3回ごとの待ち時間。詰まった人が待ちの間に離れないよう、3時間から30分に短くした。
+    static let cooldown: TimeInterval = 30 * 60
+    /// 案内の文に出す待ち時間(例: "30分")
+    static var cooldownLabel: String {
+        let minutes = Int(cooldown / 60)
+        return minutes % 60 == 0 ? "\(minutes / 60)時間" : "\(minutes)分"
+    }
 
     enum Availability {
         case available
@@ -42,7 +48,15 @@ struct RewardLimiter {
 
     var cooldownUntil: Date? {
         let t = defaults.double(forKey: cooldownKey)
-        return t > 0 ? Date(timeIntervalSince1970: t) : nil
+        guard t > 0 else { return nil }
+        let until = Date(timeIntervalSince1970: t)
+        // 旧版で始まった長いインターバル(3時間)は、今の長さまで縮める
+        let cap = Date().addingTimeInterval(Self.cooldown)
+        if until > cap {
+            defaults.set(cap.timeIntervalSince1970, forKey: cooldownKey)
+            return cap
+        }
+        return until
     }
 
     func remaining(now: Date = Date()) -> Int {
@@ -134,7 +148,7 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
             return
         case .cooldown(let until):
             let time = DateFormatter.localizedString(from: until, dateStyle: .none, timeStyle: .short)
-            showAlert("インターバル中です", "広告は\(RewardLimiter.burstSize)回視聴するごとに3時間あけてください。\n\(time)以降に視聴できます。", on: presenter)
+            showAlert("インターバル中です", "広告は\(RewardLimiter.burstSize)回視聴するごとに\(RewardLimiter.cooldownLabel)あけてください。\n\(time)以降に視聴できます。", on: presenter)
             return
         case .available:
             break

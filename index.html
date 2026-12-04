@@ -820,7 +820,7 @@ function requestAppReview(){
 }
 
 /* ---------- hint unlock (rewarded ad in the app / instant in the browser) ----------
-   広告の回数制限(1日10回・3回ごとに3時間)の判定はネイティブ側。ここは表示用の状態だけ持つ。 */
+   広告の回数制限(1日10回・3回ごとに30分)の判定はネイティブ側。ここは表示用の状態だけ持つ。 */
 const AD={remaining:null,until:0};
 function setAdStatus(remaining,until){
   AD.remaining=remaining; AD.until=until;
@@ -832,7 +832,7 @@ function adStatusHtml(){
   if(AD.remaining<=0){
     t="本日の広告視聴は上限に達しました。明日またお試しください。";
   }else{
-    t="本日あと"+AD.remaining+"回(3回ごとに3時間のインターバル)";
+    t="本日あと"+AD.remaining+"回(3回ごとに30分のインターバル)";
     if(AD.until>Date.now()){
       const d=new Date(AD.until);
       t+="<br>次は "+d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")+" 以降に視聴できます。";
