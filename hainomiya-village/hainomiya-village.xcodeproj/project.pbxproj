@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		F1A5E0010000000000000004 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = F1A5E0010000000000000002 /* FirebaseCore */; };
+		F1A5E0010000000000000005 /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = F1A5E0010000000000000003 /* FirebaseAnalytics */; };
 		51BABB79DA020BA9BE6542A0 /* UnityMediationSDK in Frameworks */ = {isa = PBXBuildFile; productRef = A354E40F8F9D3854B8FF55B5 /* UnityMediationSDK */; };
 		67E1A8D48DF9B50CD7CB0D50 /* UnityAdsAdapter in Frameworks */ = {isa = PBXBuildFile; productRef = 9A5F83529AA51301495ACBA2 /* UnityAdsAdapter */; };
 		C2B6FA823015939200413053 /* index.html in Resources */ = {isa = PBXBuildFile; fileRef = C2B6FA813015939200413053 /* index.html */; };
@@ -47,6 +49,8 @@
 			files = (
 				51BABB79DA020BA9BE6542A0 /* UnityMediationSDK in Frameworks */,
 				67E1A8D48DF9B50CD7CB0D50 /* UnityAdsAdapter in Frameworks */,
+				F1A5E0010000000000000004 /* FirebaseCore in Frameworks */,
+				F1A5E0010000000000000005 /* FirebaseAnalytics in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -93,6 +97,8 @@
 			packageProductDependencies = (
 				A354E40F8F9D3854B8FF55B5 /* UnityMediationSDK */,
 				9A5F83529AA51301495ACBA2 /* UnityAdsAdapter */,
+				F1A5E0010000000000000002 /* FirebaseCore */,
+				F1A5E0010000000000000003 /* FirebaseAnalytics */,
 			);
 			productName = "hainomiya-village";
 			productReference = C2B6FA733015939100413053 /* hainomiya-village.app */;
@@ -125,6 +131,7 @@
 			packageReferences = (
 				BBFBED7F4D4C3644DF10D72B /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */,
 				51B37F0F95F561D5653BAB1C /* XCRemoteSwiftPackageReference "LevelPlay-UnityAds-Adapter-Swift-Package" */,
+				F1A5E0010000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C2B6FA743015939100413053 /* Products */;
@@ -400,6 +407,14 @@
 				minimumVersion = 9.3.0;
 			};
 		};
+		F1A5E0010000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 12.17.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -412,6 +427,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = BBFBED7F4D4C3644DF10D72B /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */;
 			productName = UnityMediationSDK;
+		};
+		F1A5E0010000000000000002 /* FirebaseCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F1A5E0010000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCore;
+		};
+		F1A5E0010000000000000003 /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = F1A5E0010000000000000001 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

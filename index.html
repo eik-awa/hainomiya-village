@@ -457,6 +457,18 @@ function isNativeApp(){
   return !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.hintReward);
 }
 
+/* ---------- 計測(アプリ版のみ) ----------
+   どこで詰まり、どのヒントが使われ、どこまで進んだかを、ネイティブの "track" へ送る(Firebase Analytics)。
+   ブラウザ版では何も送らない。名前は英小文字と _、値は数か短い文字列だけにする。 */
+function track(name,params){
+  if(!isNativeApp()||!window.webkit.messageHandlers.track) return;
+  try{ window.webkit.messageHandlers.track.postMessage(Object.assign({event:name},params||{})); }catch(e){}
+}
+function hintParams(hid){
+  const p=String(hid).split("_");
+  return {milestone:+p[0],hint:+p[1]};
+}
+
 /* ---------- audio ----------
    BGM: 通常は under、暗く緊迫したフェーズ(deep/abyss)では behind に切り替え。
    最後のページ(p50)は無音。実績(目標)達成時は決定ボタンSEを一度だけ鳴らす。
@@ -594,7 +606,10 @@ function checkMilestones(silent){
   MILESTONES.forEach((m,i)=>{
     if(m.done() && !S.milestoneDone[i]){
       S.milestoneDone[i]=true;
-      if(!silent) playAchievementSfx();
+      if(!silent){
+        playAchievementSfx();
+        track("milestone_done",{milestone:i,found:countVisited()});
+      }
     }
   });
 }
@@ -683,6 +698,7 @@ function loadSave(){
 function hardReset(){
   if(confirm("すべての記録を消して最初からにしますか?")){
     if(isNativeApp()){
+      track("reset",{found:countVisited()});
       try{ window.webkit.messageHandlers.clearSave.postMessage(""); }catch(e){}
     } else {
       try{ localStorage.removeItem("hainomiya_save"); }catch(e){}
@@ -858,6 +874,7 @@ function unlockHint(hid){
   if(HINT_PENDING===hid){ HINT_PENDING=""; clearTimeout(hintPendingTimer); }
   if(S.hintUnlocked[hid]) return;
   S.hintUnlocked[hid]=true;
+  track("hint_unlock",hintParams(hid));
   autoSave();
   toast("ヒントを解放しました");
   refreshHintViews();
@@ -866,6 +883,7 @@ document.addEventListener("click",e=>{
   const btn=e.target.closest(".hintunlock");
   if(!btn||btn.disabled) return;
   const hid=btn.dataset.hint;
+  track("hint_tap",Object.assign(hintParams(hid),{from:btn.closest("#stuck-hints")?"stuck":"note"}));
   if(isNativeApp()){
     setHintPending(hid);
     window.webkit.messageHandlers.hintReward.postMessage(hid);
@@ -925,6 +943,7 @@ function openPage(id, historyMode){
   if(first){
     playAchievementSfx();
     toast("ページを発見 ("+countVisited()+"/"+TOTAL+")");
+    track("page_found",{page:p.num,found:countVisited()});
     (p.gives||[]).forEach(addKw);
   }
   updateHud(); refreshPhase();
@@ -969,6 +988,10 @@ function doSearch(qstr, historyMode){
   const m=document.getElementById("main");
   if(hits.length===0){
     m.innerHTML=noResult(raw,nq)+adSlotHtml();
+    if(historyMode!=="none"){
+      const sh=document.getElementById("stuck-hints");
+      track("search_zero",{streak:missStreak,found:countVisited(),stuck:sh?1:0,milestone:sh?+sh.dataset.mi:-1});
+    }
   }else{
     lastHit();
     let html='<div class="serp-meta">「'+esc(raw)+'」の検索結果 '+hits.length+'件 ('+(Math.random()*0.4+0.08).toFixed(2)+'秒)</div>';
@@ -1046,12 +1069,14 @@ document.addEventListener("click",async e=>{
   if(!G) return;
   const hash=await sha256hex(val);
   if(G.hashes.includes(hash)){
+    track("gate_solved",{gate:g});
     flag(G.flag);
     toast(G.toast||"解錠しました");
     if(G.gives) G.gives.forEach(addKw);
     if(G.reopen) openPage(G.reopen);
     autoSave();
   }else{
+    track("gate_wrong",{gate:g});
     msg.textContent=G.wrongMsg||"……違うようです。";
     input.value="";
     input.focus();
@@ -1951,6 +1976,7 @@ body:s=>{
 </div>
 <p style="font-size:12px;color:var(--ink-soft);margin-top:14px">※どちらを選んでも、あとで もう一方の結末も読めます。</p>`}});
 function chooseEnd(e){
+  track("ending",{type:e,found:countVisited()});
   S.ending=e; refreshPhase();
   openPage(e==="kaesu"?"p46":"p47");
 }

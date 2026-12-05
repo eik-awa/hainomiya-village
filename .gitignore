@@ -1,3 +1,9 @@
 # デバイスID
 **/debug-config.js
 hainomiya-village/hainomiya-village/DebugDeviceConfig.swift
+
+# Firebase の設定(公開リポジトリに置かない。手元で hainomiya-village/hainomiya-village/ に置いてビルドする)
+**/GoogleService-Info.plist
+
+# テスト
+tests/node_modules/

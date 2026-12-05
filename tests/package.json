@@ -1,0 +1,14 @@
+{
+  "name": "hainomiya-village-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "灰宮村の回帰テスト。実物の ../index.html を jsdom で動かし、検索・ページの発見・しおり・ヒント・合言葉・計測を確かめる。Swift の回数制限と計測の整形は run-swift.sh で確かめる。",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 && sh run-swift.sh",
+    "test:js": "node --test --test-concurrency=1",
+    "test:swift": "sh run-swift.sh"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}
