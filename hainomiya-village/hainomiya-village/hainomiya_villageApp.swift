@@ -19,6 +19,8 @@ struct hainomiya_villageApp: App {
         // BGM は環境音(ambient)として鳴らす。Now Playing に出ず、ほかのアプリの音楽も止めない。
         // カテゴリのみ設定し、setActive(true) は実際に鳴らすときまで呼ばない。
         NativeAudioController.configureSession()
+        // 計測(GoogleService-Info.plist があるときだけ)。ATT の応答までは収集を止めておく。
+        GameAnalytics.configureIfPossible()
         print("[DebugBadge] Identifier: \(DebugDeviceConfig.persistentDeviceID)")
     }
 
@@ -41,6 +43,7 @@ struct hainomiya_villageApp: App {
             // UI が完全にアクティブになるまで少し待ってからダイアログを表示する。
             try? await Task.sleep(nanoseconds: 500_000_000)
             await ATTrackingManager.requestTrackingAuthorization()
+            GameAnalytics.enableCollection()
 
             // 子ども向けアプリではないことを明示する。未設定だと広告が制限される。
             LPMPrivacySettings.setCOPPA(false)

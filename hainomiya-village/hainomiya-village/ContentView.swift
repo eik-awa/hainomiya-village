@@ -34,7 +34,8 @@ struct WebView: UIViewControllerRepresentable {
 /// Hosts the game's WKWebView and bridges the in-page "ヒント" unlock buttons: the
 /// page posts a hint id via `hintReward`, and once the rewarded ad has been watched
 /// (subject to the daily limit / cooldown) we call back into `unlockHint(id)` in the page's JS.
-/// Also handles auto-save/restore via `saveState` and `clearSave` message handlers.
+/// Also handles auto-save/restore via `saveState` and `clearSave` message handlers,
+/// and forwards play statistics posted to `track` (`{event, ...params}`) to Firebase Analytics.
 final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavigationDelegate, WKUIDelegate {
     private var webView: WKWebView!
     private let htmlURL: URL?
@@ -58,6 +59,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         contentController.add(self, name: "requestReview")
         contentController.add(self, name: "adSlot")
         contentController.add(self, name: "audio")
+        contentController.add(self, name: "track")
         let config = WKWebViewConfiguration()
         config.userContentController = contentController
         config.mediaTypesRequiringUserActionForPlayback = []
@@ -157,6 +159,11 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
                 return
             }
             inlineAd?.update(slot: CGRect(x: x, y: y, width: w, height: h))
+        case "track":
+            // ページ側の計測(ページの発見・0件の検索・ヒント・結末など)。名前と値は AnalyticsEvent で整える。
+            if let event = AnalyticsEvent(messageBody: message.body) {
+                GameAnalytics.log(event)
+            }
         case "audio":
             NativeAudioController.shared.handle(message.body)
         case "requestReview":

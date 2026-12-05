@@ -2,68 +2,12 @@
 //  RewardedHintController.swift
 //  hainomiya-village
 //
-//  ヒント解放用のリワード広告(Unity LevelPlay)と、その視聴回数制限。
-//  制限: 1日10回まで / 3回視聴するごとに3時間のインターバル。
+//  ヒント解放用のリワード広告(Unity LevelPlay)。視聴回数の制限は RewardLimiter.swift。
+//  広告の結果は `hint_ad` として計測する(GameAnalytics)。
 //
 
 import UIKit
 import IronSource
-
-/// 視聴回数の制限を管理する。状態は UserDefaults に保存し、日付が変わると回数・インターバルともリセットする。
-struct RewardLimiter {
-    static let dailyLimit = 10
-    static let burstSize = 3
-    static let cooldown: TimeInterval = 3 * 60 * 60
-
-    enum Availability {
-        case available
-        case dailyLimit
-        case cooldown(until: Date)
-    }
-
-    private let defaults = UserDefaults.standard
-    private let dayKey = "reward_day"
-    private let countKey = "reward_count"
-    private let cooldownKey = "reward_cooldown_until"
-
-    /// 今日の開始時刻が保存値と違えば、回数とインターバルを初期化する。
-    private func rollDayIfNeeded(now: Date) {
-        let today = Calendar.current.startOfDay(for: now).timeIntervalSince1970
-        guard defaults.double(forKey: dayKey) != today else { return }
-        defaults.set(today, forKey: dayKey)
-        defaults.set(0, forKey: countKey)
-        defaults.removeObject(forKey: cooldownKey)
-    }
-
-    func count(now: Date = Date()) -> Int {
-        rollDayIfNeeded(now: now)
-        return defaults.integer(forKey: countKey)
-    }
-
-    var cooldownUntil: Date? {
-        let t = defaults.double(forKey: cooldownKey)
-        return t > 0 ? Date(timeIntervalSince1970: t) : nil
-    }
-
-    func remaining(now: Date = Date()) -> Int {
-        max(0, Self.dailyLimit - count(now: now))
-    }
-
-    func availability(now: Date = Date()) -> Availability {
-        if count(now: now) >= Self.dailyLimit { return .dailyLimit }
-        if let until = cooldownUntil, until > now { return .cooldown(until: until) }
-        return .available
-    }
-
-    /// 報酬を付与した時点で呼ぶ。バースト(3回)を使い切ったらインターバルを開始する。
-    func recordReward(now: Date = Date()) {
-        let next = count(now: now) + 1
-        defaults.set(next, forKey: countKey)
-        if next % Self.burstSize == 0 && next < Self.dailyLimit {
-            defaults.set(now.addingTimeInterval(Self.cooldown).timeIntervalSince1970, forKey: cooldownKey)
-        }
-    }
-}
 
 /// リワード広告の読み込み・表示と、視聴後のヒント解放を担当する。
 final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
@@ -81,6 +25,8 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
     private var ad: LPMRewardedAd?
     private var isLoading = false
     private var pendingHintID: String?
+    /// 報酬を受け取ったか(閉じたときに「報酬なしで閉じた」を見分ける計測用)。
+    private var pendingRewarded = false
 
     private override init() { super.init() }
 
@@ -117,6 +63,22 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
         newAd.loadAd()
     }
 
+    /// 広告の結果を計測する。result: blocked_daily / blocked_cooldown / not_ready / no_ads /
+    /// shown / rewarded / display_failed / closed_no_reward / load_failed
+    private func logResult(_ result: String, hintID: String? = nil, extra: [String: Any] = [:]) {
+        var params: [String: Any] = ["result": result, "count_today": limiter.count()]
+        if let hintID { params.merge(Self.hintParams(hintID)) { a, _ in a } }
+        params.merge(extra) { a, _ in a }
+        GameAnalytics.log("hint_ad", params)
+    }
+
+    /// ヒント ID("<目標の番号>_<ヒントの番号>")を計測のパラメータにする。
+    static func hintParams(_ hintID: String) -> [String: Any] {
+        let parts = hintID.split(separator: "_").compactMap { Int($0) }
+        guard parts.count == 2 else { return ["hint_id": hintID] }
+        return ["milestone": parts[0], "hint": parts[1]]
+    }
+
     private func scheduleRetry() {
         DispatchQueue.main.asyncAfter(deadline: .now() + 30) { [weak self] in
             self?.preload()
@@ -130,33 +92,40 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
 
         switch limiter.availability() {
         case .dailyLimit:
+            logResult("blocked_daily", hintID: hintID)
             showAlert("本日の視聴上限です", "広告を見て解放できるのは1日\(RewardLimiter.dailyLimit)回までです。明日またお試しください。", on: presenter)
             return
         case .cooldown(let until):
+            logResult("blocked_cooldown", hintID: hintID, extra: ["minutes_left": max(0, Int(until.timeIntervalSinceNow / 60))])
             let time = DateFormatter.localizedString(from: until, dateStyle: .none, timeStyle: .short)
-            showAlert("インターバル中です", "広告は\(RewardLimiter.burstSize)回視聴するごとに3時間あけてください。\n\(time)以降に視聴できます。", on: presenter)
+            showAlert("インターバル中です", "広告は\(RewardLimiter.burstSize)回視聴するごとに\(RewardLimiter.cooldownText)あけてください。\n\(time)以降に視聴できます。", on: presenter)
             return
         case .available:
             break
         }
 
         guard usesRealAds else {
+            logResult("no_ads", hintID: hintID)
             grant(hintID)
             return
         }
 
         guard let ad, ad.isAdReady() else {
+            logResult("not_ready", hintID: hintID)
             preload()
             showAlert("広告を準備中です", "しばらくしてからもう一度お試しください。", on: presenter)
             return
         }
 
         pendingHintID = hintID
+        pendingRewarded = false
         ad.showAd(viewController: presenter, placementName: nil)
     }
 
     private func grant(_ hintID: String) {
-        limiter.recordReward()
+        if limiter.recordReward() {
+            GameAnalytics.log("hint_ad_cooldown_start", ["count_today": limiter.count()])
+        }
         onUnlock?(hintID)
         onStatusChange?()
     }
@@ -178,21 +147,26 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
         isLoading = false
         ad = nil
         print("[Rewarded] load failed (\(adUnitId)): \(error)")
+        GameAnalytics.log("hint_ad", ["result": "load_failed", "error_code": (error as NSError).code])
         scheduleRetry()
     }
 
     func didDisplayAd(with adInfo: LPMAdInfo) {
         print("[Rewarded] displayed")
+        if let hintID = pendingHintID { logResult("shown", hintID: hintID) }
     }
 
     func didRewardAd(with adInfo: LPMAdInfo, reward: LPMReward) {
         guard let hintID = pendingHintID else { return }
         pendingHintID = nil
+        pendingRewarded = true
+        logResult("rewarded", hintID: hintID)
         grant(hintID)
     }
 
     func didFailToDisplayAd(with adInfo: LPMAdInfo, error: Error) {
         print("[Rewarded] display failed: \(error)")
+        if let hintID = pendingHintID { logResult("display_failed", hintID: hintID, extra: ["error_code": (error as NSError).code]) }
         pendingHintID = nil
         ad = nil
         preload()
@@ -206,7 +180,11 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
         preload()
         onFinish?()
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
-            self?.pendingHintID = nil
+            guard let self else { return }
+            if let hintID = self.pendingHintID, !self.pendingRewarded {
+                self.logResult("closed_no_reward", hintID: hintID)
+            }
+            self.pendingHintID = nil
         }
     }
 }
