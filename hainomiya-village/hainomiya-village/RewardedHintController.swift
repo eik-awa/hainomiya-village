@@ -8,6 +8,18 @@
 
 import UIKit
 import IronSource
+#if canImport(FirebaseAnalytics)
+import FirebaseAnalytics
+#endif
+
+/// 報酬広告の計測。視聴完了(reward_ad_completed)と、報酬を渡せた(reward_granted)・
+/// 渡せなかった(reward_lost)を送り、レポートで「見たのに報酬が付かない」を検知する。
+/// Firebase が入っていないビルドでは何もしない。
+private func logRewardEvent(_ name: String, _ params: [String: Any]) {
+    #if canImport(FirebaseAnalytics)
+    Analytics.logEvent(name, parameters: params)
+    #endif
+}
 
 /// 視聴回数の制限を管理する。状態は UserDefaults に保存し、日付が変わると回数・インターバルともリセットする。
 struct RewardLimiter {
@@ -81,6 +93,10 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
     private var ad: LPMRewardedAd?
     private var isLoading = false
     private var pendingHintID: String?
+    /// 表示中の広告の強参照。閉じてからも少しのあいだ保持する。didRewardAd は didCloseAd より
+    /// 後に届くことがあり(LevelPlay の公式ドキュメントに明記)、閉じた瞬間に `ad = nil` で手放すと
+    /// その通知が届かず、最後まで見たのにヒントが解放されないことがありうるため。
+    private var showingAd: LPMRewardedAd?
 
     private override init() { super.init() }
 
@@ -152,6 +168,7 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
         }
 
         pendingHintID = hintID
+        showingAd = ad
         ad.showAd(viewController: presenter, placementName: nil)
     }
 
@@ -186,14 +203,20 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
     }
 
     func didRewardAd(with adInfo: LPMAdInfo, reward: LPMReward) {
-        guard let hintID = pendingHintID else { return }
+        logRewardEvent("reward_ad_completed", ["context": "hint"])
+        guard let hintID = pendingHintID else {
+            logRewardEvent("reward_lost", ["context": "hint", "reason": "not_pending"])
+            return
+        }
         pendingHintID = nil
         grant(hintID)
+        logRewardEvent("reward_granted", ["context": "hint"])
     }
 
     func didFailToDisplayAd(with adInfo: LPMAdInfo, error: Error) {
         print("[Rewarded] display failed: \(error)")
         pendingHintID = nil
+        showingAd = nil
         ad = nil
         preload()
         onFinish?()
@@ -205,8 +228,9 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
         ad = nil
         preload()
         onFinish?()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
             self?.pendingHintID = nil
+            self?.showingAd = nil
         }
     }
 }
