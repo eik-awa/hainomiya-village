@@ -8,6 +8,18 @@
 
 import UIKit
 import IronSource
+#if canImport(FirebaseAnalytics)
+import FirebaseAnalytics
+#endif
+
+/// 報酬広告の計測。視聴完了(reward_ad_completed)と、報酬を渡せた(reward_granted)・
+/// 渡せなかった(reward_lost)を送り、レポートで「見たのに報酬が付かない」を検知する。
+/// Firebase が入っていないビルドでは何もしない。
+private func logRewardEvent(_ name: String, _ params: [String: Any]) {
+    #if canImport(FirebaseAnalytics)
+    Analytics.logEvent(name, parameters: params)
+    #endif
+}
 
 /// リワード広告の読み込み・表示と、視聴後のヒント解放を担当する。
 final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
@@ -27,6 +39,10 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
     private var pendingHintID: String?
     /// 報酬を受け取ったか(閉じたときに「報酬なしで閉じた」を見分ける計測用)。
     private var pendingRewarded = false
+    /// 表示中の広告の強参照。閉じてからも少しのあいだ保持する。didRewardAd は didCloseAd より
+    /// 後に届くことがあり(LevelPlay の公式ドキュメントに明記)、閉じた瞬間に `ad = nil` で手放すと
+    /// その通知が届かず、最後まで見たのにヒントが解放されないことがありうるため。
+    private var showingAd: LPMRewardedAd?
 
     private override init() { super.init() }
 
@@ -119,6 +135,7 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
 
         pendingHintID = hintID
         pendingRewarded = false
+        showingAd = ad
         ad.showAd(viewController: presenter, placementName: nil)
     }
 
@@ -157,17 +174,23 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
     }
 
     func didRewardAd(with adInfo: LPMAdInfo, reward: LPMReward) {
-        guard let hintID = pendingHintID else { return }
+        logRewardEvent("reward_ad_completed", ["context": "hint"])
+        guard let hintID = pendingHintID else {
+            logRewardEvent("reward_lost", ["context": "hint", "reason": "not_pending"])
+            return
+        }
         pendingHintID = nil
         pendingRewarded = true
         logResult("rewarded", hintID: hintID)
         grant(hintID)
+        logRewardEvent("reward_granted", ["context": "hint"])
     }
 
     func didFailToDisplayAd(with adInfo: LPMAdInfo, error: Error) {
         print("[Rewarded] display failed: \(error)")
         if let hintID = pendingHintID { logResult("display_failed", hintID: hintID, extra: ["error_code": (error as NSError).code]) }
         pendingHintID = nil
+        showingAd = nil
         ad = nil
         preload()
         onFinish?()
@@ -179,12 +202,13 @@ final class RewardedHintController: NSObject, LPMRewardedAdDelegate {
         ad = nil
         preload()
         onFinish?()
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.5) { [weak self] in
             guard let self else { return }
             if let hintID = self.pendingHintID, !self.pendingRewarded {
                 self.logResult("closed_no_reward", hintID: hintID)
             }
             self.pendingHintID = nil
+            self.showingAd = nil
         }
     }
 }
