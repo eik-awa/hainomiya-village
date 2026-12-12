@@ -1,3 +1,6 @@
 # デバイスID
 **/debug-config.js
 hainomiya-village/hainomiya-village/DebugDeviceConfig.swift
+
+# Firebase 設定ファイル
+**/GoogleService-Info.plist
