@@ -4,3 +4,6 @@ hainomiya-village/hainomiya-village/DebugDeviceConfig.swift
 
 # Firebase 設定ファイル
 **/GoogleService-Info.plist
+
+# テスト(npm)
+node_modules/

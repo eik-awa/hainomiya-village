@@ -1090,7 +1090,7 @@ function doSearch(qstr, historyMode){
       if(S.yamainu>3 && seen("p49") && !S.ending){ toast("……もう、よぶな。"); }
     }
     if(S.playerName && nq===norm(S.playerName) && seen("p42")){
-      if(has("c2end")){ openPage("p97"); return false; }
+      if(ch2Open() && has("c2end")){ openPage("p97"); return false; }
       if(!(ch2Open() && has("c2deep"))){ openPage("p50"); return false; }
       toast("……その名は、いま 淵に あずけて あります。");
     }

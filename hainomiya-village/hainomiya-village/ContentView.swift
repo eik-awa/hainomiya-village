@@ -106,13 +106,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
 
     /// 第二章を持っているか、価格、デバッグ端末か、手続き中かをページ側に渡す。
     private func pushChapter2State(busy: Bool = false) {
-        let store = ChapterStore.shared
-        let state: [String: Any] = [
-            "owned": store.owned,
-            "price": store.product?.displayPrice ?? "",
-            "debug": DebugDeviceConfig.isDebugDevice,
-            "busy": busy,
-        ]
+        let state = ChapterStore.shared.pageState(busy: busy)
         guard let data = try? JSONSerialization.data(withJSONObject: state),
               let json = String(data: data, encoding: .utf8) else { return }
         webView.evaluateJavaScript("typeof setChapter2State==='function'&&setChapter2State(\(json))")

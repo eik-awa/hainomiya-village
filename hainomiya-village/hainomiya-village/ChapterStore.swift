@@ -16,7 +16,17 @@ final class ChapterStore {
 
     /// App Store Connect で作る「非消耗型」の商品 ID。商品を作るときはこの ID に合わせる。
     static let productID = "hainomiya_village.chapter2"
-    private static let debugUnlockKey = "chapter2_debug_unlocked"
+    static let debugUnlockKey = "chapter2_debug_unlocked"
+
+    /// デバッグ用の解放フラグの保存先。テストでは使い捨ての UserDefaults を渡す。
+    private let defaults: UserDefaults
+    /// デバッグ端末かどうか。テストでは固定の値を返すものを渡す。
+    private let isDebugDevice: () -> Bool
+
+    init(defaults: UserDefaults = .standard, isDebugDevice: @escaping () -> Bool = { DebugDeviceConfig.isDebugDevice }) {
+        self.defaults = defaults
+        self.isDebugDevice = isDebugDevice
+    }
 
     private(set) var owned = false
     private(set) var product: Product?
@@ -55,7 +65,7 @@ final class ChapterStore {
     }
 
     func refresh() async {
-        var has = DebugDeviceConfig.isDebugDevice && UserDefaults.standard.bool(forKey: Self.debugUnlockKey)
+        var has = isDebugDevice() && defaults.bool(forKey: Self.debugUnlockKey)
         for await result in Transaction.currentEntitlements {
             if case .verified(let transaction) = result,
                transaction.productID == Self.productID,
@@ -100,10 +110,20 @@ final class ChapterStore {
         return owned
     }
 
+    /// ページ(index.html の setChapter2State)へ渡す状態。キーはページ側と合わせる。
+    func pageState(busy: Bool = false) -> [String: Any] {
+        [
+            "owned": owned,
+            "price": product?.displayPrice ?? "",
+            "debug": isDebugDevice(),
+            "busy": busy,
+        ]
+    }
+
     /// デバッグ端末だけ、購入せずに開く。
     func debugUnlock() async {
-        guard DebugDeviceConfig.isDebugDevice else { return }
-        UserDefaults.standard.set(true, forKey: Self.debugUnlockKey)
+        guard isDebugDevice() else { return }
+        defaults.set(true, forKey: Self.debugUnlockKey)
         await refresh()
     }
 }
