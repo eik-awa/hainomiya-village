@@ -60,6 +60,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         contentController.add(self, name: "adSlot")
         contentController.add(self, name: "audio")
         contentController.add(self, name: "track")
+        contentController.add(self, name: "openURL")
         let config = WKWebViewConfiguration()
         config.userContentController = contentController
         config.mediaTypesRequiringUserActionForPlayback = []
@@ -168,6 +169,12 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
             NativeAudioController.shared.handle(message.body)
         case "requestReview":
             requestReviewOncePerVersion()
+        case "openURL":
+            // 結末のあとの「ほかのゲーム」(App Store)と、調査ノートの「このアプリのプライバシーポリシー」から。
+            // 決まった行き先だけを開く(ほかの URL は無視する)。
+            guard let text = message.body as? String, let url = URL(string: text), url.scheme == "https",
+                  url.host == "apps.apple.com" || url.absoluteString.hasPrefix("https://eik-awa.github.io/privacy_policy/") else { return }
+            UIApplication.shared.open(url)
         case "hintReward":
             guard let hintID = message.body as? String else { return }
             RewardedHintController.shared.requestHint(hintID, from: self)
