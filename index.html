@@ -295,6 +295,11 @@ details.hint div{background:var(--paper);border:1px dashed var(--line);border-ra
 .foundlist .got{color:var(--ink)}
 .foundlist .got.q{display:block;text-decoration:none;color:var(--ink)}
 .foundlist .got.q:hover{color:var(--shu)}
+/* 未発見のページ: 押すと2段のヒントが開く */
+.foundlist .pghint{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.foundlist .pghint span{margin-left:auto;font-size:11px;color:var(--link);border:1px solid var(--line);border-radius:10px;padding:0 8px;line-height:18px}
+.foundlist .unk.open .pghint span{color:var(--shu);border-color:var(--shu)}
+.foundlist .pghints{line-height:1.6;margin:2px 0 10px}
 #noteclose{position:absolute;top:16px;right:16px;border:none;background:none;font-size:20px;cursor:pointer;color:var(--ink-soft)}
 .progressbar{height:6px;background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin:6px 0 2px}
 .progressbar i{display:block;height:100%;background:var(--shu);transition:width .6s ease}
@@ -466,6 +471,8 @@ function track(name,params){
 }
 function hintParams(hid){
   const p=String(hid).split("_");
+  // 未発見のページのヒントは "pg<記録 No.>_<段>"
+  if(p[0].startsWith("pg")) return {page:+p[0].slice(2),hint:+p[1]};
   return {milestone:+p[0],hint:+p[1]};
 }
 
@@ -765,9 +772,11 @@ function renderNote(){
   // 発見済みのページはタップで読み返せる
   document.getElementById("note-found").innerHTML=order.map(p=>{
     const label=String(p.num).padStart(2,"0")+". ";
-    return seen(p.id)
-      ? '<span class="got q" data-q="__open:'+p.id+'">'+label+esc(p.title)+'</span>'
-      : '<div>'+label+'?????</div>';
+    if(seen(p.id)) return '<span class="got q" data-q="__open:'+p.id+'">'+label+esc(p.title)+'</span>';
+    if(!PAGE_HINTS[p.id]||!pageHintReady(p)) return '<div>'+label+'?????</div>';
+    const open=PG_OPEN===p.id;
+    return '<div class="unk'+(open?" open":"")+'"><button type="button" class="pghint" data-pg="'+p.id+'">'+label+'?????<span>ヒント</span></button>'+
+      (open?'<div class="pghints">'+pageHintsHtml(p)+'</div>':'')+'</div>';
   }).join("");
 }
 
@@ -835,6 +844,42 @@ function requestAppReview(){
   setTimeout(()=>window.webkit.messageHandlers.requestReview.postMessage("ending"),3000);
 }
 
+/* 未発見のページのヒント欄(2段)。先の段は順番に開ける */
+let PG_OPEN="";
+/* ヒントを出すのは、今の進み具合でたどり着けるページだけ(ページの出る条件を満たしているもの)。
+   物語の先のページまで答えが見えて、謎解きの手応えを損なわないようにする。
+   No.49・50 は検索の仕掛けで開くので、その前提(No.7 / No.42 と よびな)で見る。 */
+function pageHintReady(p){
+  if(p.id==="p49") return seen("p07");
+  if(p.id==="p50") return seen("p42")&&!!S.playerName;
+  try{ return !p.req||!!p.req(S); }catch(e){ return false; }
+}
+function pageHintsHtml(p){
+  const hs=PAGE_HINTS[p.id]||[];
+  let h="", anyLocked=false;
+  for(let i=0;i<hs.length;i++){
+    const hid="pg"+p.num+"_"+i;
+    const label=PAGE_HINT_LABELS[i]||("ヒント"+(i+1));
+    if(S.hintUnlocked[hid]){
+      h+='<details class="hint" open><summary>'+label+'</summary><div>'+hs[i]+'</div></details>';
+      continue;
+    }
+    const pending=HINT_PENDING===hid;
+    h+='<div class="hint locked"><div class="hintlabel">'+label+'</div>'+
+       '<button type="button" class="hintunlock" data-hint="'+hid+'"'+(pending?" disabled":"")+'>'+
+       (pending?"広告を読み込み中…":(isNativeApp()?"🎬 広告を見て解放する":"ヒントを見る"))+'</button></div>';
+    anyLocked=true;
+    break;
+  }
+  return anyLocked ? h+adStatusHtml() : h;
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".pghint");
+  if(!b) return;
+  PG_OPEN = PG_OPEN===b.dataset.pg ? "" : b.dataset.pg;
+  renderNote();
+});
+
 /* ---------- hint unlock (rewarded ad in the app / instant in the browser) ----------
    広告の回数制限(1日10回・3回ごとに3時間)の判定はネイティブ側。ここは表示用の状態だけ持つ。 */
 const AD={remaining:null,until:0};
@@ -883,7 +928,7 @@ document.addEventListener("click",e=>{
   const btn=e.target.closest(".hintunlock");
   if(!btn||btn.disabled) return;
   const hid=btn.dataset.hint;
-  track("hint_tap",Object.assign(hintParams(hid),{from:btn.closest("#stuck-hints")?"stuck":"note"}));
+  track("hint_tap",Object.assign(hintParams(hid),{from:btn.closest("#stuck-hints")?"stuck":btn.closest(".pghints")?"page":"note"}));
   if(isNativeApp()){
     setHintPending(hid);
     window.webkit.messageHandlers.hintReward.postMessage(hid);
@@ -2097,6 +2142,66 @@ const MILESTONES=[
 {done:()=>!!S.ending,goal:"選ぶ。返すか、わすれるか。どちらも、まちがいではない。",
  hints:["儀式のページでどちらかのボタンを。","選んだ後も、もう一方の結末は読めます。","選び終えたら——感謝の言葉をひとつ、検索してあげてください。"]},
 ];
+
+/* ---------- 未発見のページのヒント ----------
+   調査ノートの「発見したページ」で、まだ見つけていないページ(?????)を押すと出る2段のヒント。
+   1段目は「どこに手がかりがあるか」、2段目は「何と検索するか(こたえ)」。
+   すべての目標を終えたあとのページ埋めで行き詰まる、という声を受けて足した。
+   出すのは、今たどり着けるページだけ(pageHintReady)。
+   解放は目標のヒントと同じ(アプリは広告、ブラウザはその場)。ヒント ID は "pg<記録 No.>_<段>"。 */
+const PAGE_HINT_LABELS=["ヒント1(どこを見るか)","ヒント2(こたえ)"];
+const PAGE_HINTS={
+ p01:["届いたメールの下線の言葉が入口です。","「灰宮村」と検索。"],
+ p02:["No.1 まとめ記事の下線の言葉から。","「灰宮村スレ」と検索。"],
+ p03:["No.2 スレの最後の書き込みに次スレの名前があります。","「灰宮村スレ2」と検索。"],
+ p04:["No.1 まとめ記事に、村を沈めたものの名前があります。","「御津川ダム」と検索。"],
+ p05:["No.2・No.3 のスレで、ダムがどう呼ばれているか。","「心霊スポット」と検索。"],
+ p06:["No.1 まとめ記事の最後に、郷土百科の項目の話があります。","「灰宮村 歴史」と検索。"],
+ p07:["No.6 郷土百科「灰宮村」の信仰の節から。","「ヤマイヌ様」と検索。"],
+ p08:["No.7 郷土百科「ヤマイヌ様」の出典に、研究者の名前があります。","「姫野汀」と検索。"],
+ p09:["No.8 研究室のページに、論文の題があります。","「忌み名」と検索。"],
+ p10:["No.2 スレに、村を追っていた記者の名前があります。","「有村圭一」と検索。"],
+ p11:["No.10 有村のブログの連載の一覧から。","「取材開始」と検索。"],
+ p12:["連載の第1回(No.11)の続きです。","「神谷インタビュー」と検索。"],
+ p13:["連載の第2回(No.12)を読んだあと、No.10 ブログの連載の一覧から。","「渇水のダムへ」と検索。"],
+ p14:["連載の第3回(No.13)を読んだあと、No.10 ブログの最新の記事を。","「最後の記事」と検索。"],
+ p15:["No.12 で話を聞いた元村長の、その後を調べます。","「神谷 訃報」と検索。"],
+ p16:["No.15 訃報の記事の中に、遺された物の話があります。","「神谷手記」と検索。"],
+ p17:["No.12 神谷インタビューに、村の人たちの記録の話があります。","「移転名簿」と検索。"],
+ p18:["No.16 手記に、村を取り仕切っていた家の名前があります。","「六条家」と検索。"],
+ p19:["No.3 スレ2に、麓の町の施設の話があります。","「郷土資料館」と検索。"],
+ p20:["No.19 資料館の公式ページから、スタッフのブログへ。","「学芸員だより」と検索。"],
+ p21:["No.18 六条家・No.20 学芸員だよりに、ある年の出来事が出てきます。","「昭和六年」と検索。"],
+ p22:["No.21 昭和六年の新聞記事に、供養された犬のことが書かれています。","「白い犬」と検索。"],
+ p23:["No.3 スレ2に、深夜ラジオの話があります。","「オカルトラジオ」と検索。"],
+ p24:["No.23 ラジオの書き起こしに、してはいけない検索が書かれています。","「4:44」と検索。"],
+ p25:["No.14 有村の最後の記事のあと、スレがどうなったかを。","「灰宮村スレ5」と検索。"],
+ p26:["No.14・No.25 のあと、有村本人がどうなったかを新聞で。","「有村 失踪」と検索。"],
+ p27:["No.14 最後の記事のコメント欄に、家族からの書き込みがあります。","「兄を探しています」と検索。"],
+ p28:["No.27 美咲のブログに、兄の下書きの話があります。","「非公開下書き」と検索。パスワードは彼岸花の別名(曼珠沙華)。"],
+ p29:["No.28 下書きを開いたあと(パスワードを解いたあと)、そこに出てくる地図を。","「古地図」と検索。"],
+ p30:["No.29 古地図で、戌が指す方位名を調べます(現実の検索エンジンで「戌の方角」)。","「西北西」と検索。"],
+ p31:["No.30 索引に、社に伝わる文の話があります。","「祝詞」と検索。"],
+ p32:["No.19 資料館・No.13 渇水のダムへ に、資料をネットで見る入口の話があります。","「デジタルアーカイブ」と検索。"],
+ p33:["No.32 の合言葉を解いたあと(No.20 学芸員だより・六曜の「仏滅」)、収蔵資料を。","「石碑拓本」と検索。"],
+ p34:["No.32 の合言葉を解いたあと、石碑のほかの収蔵資料を。","「写真乾板」と検索。"],
+ p35:["No.8 姫野研究室の先生の、その後を学会のページで。","「姫野遺稿」と検索。"],
+ p36:["No.24(4:44)のあと、この検索エンジンそのものを調べます。","「サグリ検索」と検索。"],
+ p37:["No.36 サグリ検索についてのページから。","「沿革」と検索。"],
+ p38:["No.36 サグリ検索についてのページの下のほうに、規約があります。","「プライバシーポリシー」と検索。"],
+ p39:["No.38 プライバシーポリシーの第6条6項。","「robots.txt」と検索。"],
+ p40:["No.39 robots.txt に並んだ、機械の入れない部屋の1つ目。","「/inu/」と検索。"],
+ p41:["No.39 robots.txt に並んだ、機械の入れない部屋の2つ目。","「/minago/」と検索。"],
+ p42:["No.39 robots.txt に並んだ、機械の入れない部屋の3つ目。","「/namae/」と検索。"],
+ p43:["No.27 美咲のブログの続報に、兄の録音の話があります。","「音声」と検索。"],
+ p44:["No.43 録音のモールス信号を解いたあと(こたえは「カエレ」)。","「最後の入口」と検索。"],
+ p45:["No.44 最後の入口の作法どおりに。犬の名(No.22)と社の名(No.30)が要ります。","「シロミカゲ」と検索。"],
+ p46:["結末を選んだあとに開けます。返す方の結末です。","結末を選んだあと「名を返す」と検索。"],
+ p47:["結末を選んだあとに開けます。わすれる方の結末です。","結末を選んだあと「検索をやめる」と検索。"],
+ p48:["結末を選んだあと、感謝の言葉をひとつ。","結末を選んだあと「ありがとう」と検索。"],
+ p49:["No.7 のあの方の名前を、むやみに呼びつづけると……。","No.7 を読んだあと「ヤマイヌ様」と3回検索。"],
+ p50:["No.42 名の間で、あなたの よびな を記帳したあとに。","No.42 で記帳した自分の よびな を検索。"],
+};
 
 /* ---------- veil ---------- */
 function showVeil(html,btn){
