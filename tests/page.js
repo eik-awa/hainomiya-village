@@ -40,7 +40,7 @@ function openGame({ native = true, localSave } = {}) {
         const handler = (name) => ({ postMessage: (body) => messages.push({ name, body: JSON.parse(JSON.stringify(body)) }) });
         window.webkit = {
           messageHandlers: Object.fromEntries(
-            ['hintReward', 'saveState', 'clearSave', 'requestReview', 'adSlot', 'audio', 'track']
+            ['hintReward', 'saveState', 'clearSave', 'requestReview', 'adSlot', 'audio', 'track', 'openURL']
               .map((n) => [n, handler(n)]),
           ),
         };
