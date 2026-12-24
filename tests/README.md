@@ -20,8 +20,8 @@ npm test      # JS のテストのあと、Swift のテストも動かす
 | `search-and-pages.test.js` | 記録 No.1〜50 が1つずつある/目標とヒント3段の形/表記ゆれの正規化/「灰宮村」から1ページ目が見つかり、数と保存が進む/条件を満たさないページは出ない/0件が2回続くとその場にヒントが出る |
 | `save.test.js` | アプリの自動保存→自動復元で続きから/壊れたコードで落ちない/復元で目標を「いま達成」と数えない/ブラウザ版の localStorage/しおりのコードの作成と読み込み |
 | `hints-and-gates.test.js` | アプリはヒントで広告を頼み、届くまで二重に頼まない/解放は1回分だけ保存/ブラウザはその場で開く/残り回数の表示/**ページの案内の文(n回ごとに◯時間)と Swift の値が一致する**/3つの合言葉が表記ゆれ込みで開き、違う答えでは開かない |
-| `other-games.test.js` | 「ありがとう」のページにほかのゲームが並ぶ/アプリは App Store の URL をネイティブへ送り、計測を1回送る/検索として扱わない/ブラウザは新しいタブ/受け口の無い古い版でも落ちない/調査ノートの「このアプリのプライバシーポリシー」が開く(アプリはネイティブへ、ブラウザは新しいタブ) |
 | `tracking.test.js` | 計測のイベント(下の表)が、正しい値で1回ずつ送られる/戻る操作の再描画で二重に送らない/GA4 で扱える形/ブラウザ版では送らない/受け口の無い古いアプリでも落ちない |
+| `other-games.test.js` | 「ありがとう」のページにほかのゲームが並ぶ/アプリは App Store の URL をネイティブへ送り、計測を1回送る/検索として扱わない/ブラウザは新しいタブ/受け口の無い古い版でも落ちない/調査ノートの「このアプリのプライバシーポリシー」が開く(アプリはネイティブへ、ブラウザは新しいタブ) |
 | `swift/main.swift` | 回数制限(3回でインターバル、終わりの時刻、1日の上限、日付が変わると戻る、再起動しても残る)/計測の名前と値の整形 |
 
 ## 計測のイベント(Firebase Analytics)
@@ -38,6 +38,6 @@ npm test      # JS のテストのあと、Swift のテストも動かす
 | `gate_solved` / `gate_wrong` | 合言葉が合った/違った | `gate` |
 | `ending` | 結末を選んだ | `type`(`kaesu` / `wasureru`)、`found` |
 | `reset` | 最初からやり直した | `found` |
-| `other_app_open` | 結末のあとの「ありがとう」のページで、ほかのゲームを押した | `app`(`dungeon-rogue` / `deep-sea`)、`from`(`credits`) |
 | `hint_ad` | ヒントの広告の結果(ネイティブ) | `result`(`shown` / `rewarded` / `closed_no_reward` / `blocked_daily` / `blocked_cooldown` / `not_ready` / `display_failed` / `load_failed` / `no_ads`)、`count_today`、`milestone`、`hint`、`minutes_left`(インターバルの残り分) |
 | `hint_ad_cooldown_start` | 3回見てインターバルが始まった(ネイティブ) | `count_today` |
+| `other_app_open` | 結末のあとの「ありがとう」のページで、ほかのゲームを押した | `app`(`dungeon-rogue` / `deep-sea`)、`from`(`credits`) |
