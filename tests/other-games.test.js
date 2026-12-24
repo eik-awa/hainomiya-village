@@ -59,3 +59,25 @@ test('アプリに openURL の受け口が無い古い版でも、落ちずに W
     assert.deepEqual(g.errors, []);
   } finally { g.close(); }
 });
+
+test('調査ノートの「このアプリのプライバシーポリシー」: アプリはネイティブへ URL を送る。物語の中のページは開かない', () => {
+  const g = openGame();
+  try {
+    g.clear();
+    g.document.querySelector('.appinfo button').click();
+    assert.deepEqual(g.sent('openURL'), ['https://eik-awa.github.io/privacy_policy/']);
+    assert.equal(g.tracked('page_found').length, 0);
+    assert.deepEqual(g.errors, []);
+  } finally { g.close(); }
+});
+
+test('調査ノートの「このアプリのプライバシーポリシー」: ブラウザ版は新しいタブで開く', () => {
+  const g = openGame({ native: false });
+  try {
+    const opened = [];
+    g.window.open = (url) => { opened.push(url); return null; };
+    g.document.querySelector('.appinfo button').click();
+    assert.deepEqual(opened, ['https://eik-awa.github.io/privacy_policy/']);
+    assert.deepEqual(g.messages, []);
+  } finally { g.close(); }
+});
