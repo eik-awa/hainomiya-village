@@ -127,10 +127,16 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
 
     // MARK: - Review
 
-    /// エンディング到達後のレビュー依頼。同じバージョンでは一度だけ依頼する(表示可否は iOS が判断する)。
-    private func requestReviewOncePerVersion() {
+    /// レビュー依頼。場面は中盤の山場("milestone")とエンディング到達後("ending")。
+    /// 同じバージョンでは場面ごとに一度だけ依頼する(表示可否と年間の回数は iOS が判断する)。
+    /// エンディングの記録の名前は前の版と同じにして、すでに頼んだ人に同じ版で二度頼まない。
+    private func requestReviewOncePerVersion(reason: String) {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
-        let key = "review_requested_version"
+        let key: String
+        switch reason {
+        case "milestone": key = "review_requested_version_milestone"
+        default: key = "review_requested_version"
+        }
         guard UserDefaults.standard.string(forKey: key) != version,
               let scene = view.window?.windowScene else { return }
         UserDefaults.standard.set(version, forKey: key)
@@ -167,7 +173,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         case "audio":
             NativeAudioController.shared.handle(message.body)
         case "requestReview":
-            requestReviewOncePerVersion()
+            requestReviewOncePerVersion(reason: message.body as? String ?? "ending")
         case "hintReward":
             guard let hintID = message.body as? String else { return }
             RewardedHintController.shared.requestHint(hintID, from: self)
