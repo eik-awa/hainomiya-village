@@ -609,6 +609,7 @@ function checkMilestones(silent){
       if(!silent){
         playAchievementSfx();
         track("milestone_done",{milestone:i,found:countVisited()});
+        if(i===REVIEW_MILESTONE) requestAppReview("milestone");
       }
     }
   });
@@ -828,11 +829,16 @@ function syncAdSlot(){
 })();
 
 /* ---------- App Store review prompt ----------
-   最後のページ(ありがとう)を読み終えた余韻のあとに、ネイティブ側へレビュー依頼を頼む。
-   表示するかどうかはiOS側が決める(年間回数の上限あり)。ブラウザでは何もしない。 */
-function requestAppReview(){
+   ネイティブ側へレビュー依頼を頼む。頼む場面は2つ:
+   - "milestone": 中盤の山場(【名前①】犬の名を突き止めた目標)を達成した直後。結末まで行かない人にも頼めるように
+   - "ending": 最後のページ(ありがとう)を読み終えた余韻のあと
+   同じ版では場面ごとに一度だけ(ネイティブ側で判定)。表示するかどうかはiOS側が決める(年間回数の上限あり)。
+   ブラウザでは何もしない。 */
+const REVIEW_MILESTONE=5; // MILESTONES の【名前①】(犬の名「シロ」を突き止める)
+function requestAppReview(reason){
   if(!isNativeApp()||!window.webkit.messageHandlers.requestReview) return;
-  setTimeout(()=>window.webkit.messageHandlers.requestReview.postMessage("ending"),3000);
+  const why=reason||"ending";
+  setTimeout(()=>window.webkit.messageHandlers.requestReview.postMessage(why),3000);
 }
 
 /* ---------- hint unlock (rewarded ad in the app / instant in the browser) ----------
