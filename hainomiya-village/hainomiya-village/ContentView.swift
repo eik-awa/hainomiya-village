@@ -10,14 +10,24 @@ import WebKit
 import StoreKit
 
 struct ContentView: View {
+    @ObservedObject private var trackingIntro = TrackingIntro.shared
+
     var body: some View {
-        VStack(spacing: 0) {
-            WebView(url: Bundle.main.url(forResource: "index", withExtension: "html"))
-                .ignoresSafeArea(edges: [.top, .horizontal])
-            AdBannerView(adUnitID: LevelPlayConfig.bannerAdUnitID)
-                .frame(height: 50)
+        ZStack {
+            VStack(spacing: 0) {
+                WebView(url: Bundle.main.url(forResource: "index", withExtension: "html"))
+                    .ignoresSafeArea(edges: [.top, .horizontal])
+                AdBannerView(adUnitID: LevelPlayConfig.bannerAdUnitID)
+                    .frame(height: 50)
+            }
+            .ignoresSafeArea(edges: .top)
+
+            if trackingIntro.isPresented {
+                TrackingIntroView(onNext: trackingIntro.proceed)
+                    .transition(.opacity)
+            }
         }
-        .ignoresSafeArea(edges: .top)
+        .animation(.easeOut(duration: 0.25), value: trackingIntro.isPresented)
     }
 }
 

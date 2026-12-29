@@ -42,6 +42,8 @@ struct hainomiya_villageApp: App {
         Task {
             // UI が完全にアクティブになるまで少し待ってからダイアログを表示する。
             try? await Task.sleep(nanoseconds: 500_000_000)
+            // まだ答えていない人には、何のための許可かを先に1画面で伝える。
+            await TrackingIntro.shared.presentIfNeeded()
             await ATTrackingManager.requestTrackingAuthorization()
             GameAnalytics.enableCollection()
 
