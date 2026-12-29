@@ -105,8 +105,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ironsource-mobile/LevelPlay-Swift-Package",
       "state" : {
-        "revision" : "3093cf731af059a3819ef62c4c0dafe34e8e2d28",
-        "version" : "9.6.0"
+        "revision" : "c5dc798c3db4ee94f2c0c69fe6777be20ed795b5",
+        "version" : "9.8.0"
       }
     },
     {
@@ -114,8 +114,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/ironsource-mobile/LevelPlay-UnityAds-Adapter-Swift-Package",
       "state" : {
-        "revision" : "db9bc9af75e8eb39c3566642df349198cbaf9716",
-        "version" : "5.13.0"
+        "revision" : "3bd84f6e5445e7a1dc79ed95946d0f23710345b6",
+        "version" : "5.14.0"
       }
     },
     {
@@ -150,8 +150,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/Unity-Technologies/Unity-Ads-Swift-Package",
       "state" : {
-        "revision" : "09bdf0e27186667f381196f57ceece714c8917a2",
-        "version" : "4.21.0"
+        "revision" : "0e6a0bb207582a954de5d076a20c28d9d5d0686f",
+        "version" : "4.22.0"
       }
     }
   ],
