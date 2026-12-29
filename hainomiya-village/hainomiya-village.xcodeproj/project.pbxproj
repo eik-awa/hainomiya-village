@@ -396,7 +396,7 @@
 			repositoryURL = "https://github.com/ironsource-mobile/LevelPlay-UnityAds-Adapter-Swift-Package";
 			requirement = {
 				kind = exactVersion;
-				version = 5.13.0;
+				version = 5.14.0;
 			};
 		};
 		BBFBED7F4D4C3644DF10D72B /* XCRemoteSwiftPackageReference "LevelPlay-Swift-Package" */ = {
