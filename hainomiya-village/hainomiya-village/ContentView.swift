@@ -60,6 +60,8 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         contentController.add(self, name: "adSlot")
         contentController.add(self, name: "audio")
         contentController.add(self, name: "track")
+        contentController.add(self, name: "openURL")
+        contentController.add(self, name: "chapter2")
         let config = WKWebViewConfiguration()
         config.userContentController = contentController
         config.mediaTypesRequiringUserActionForPlayback = []
@@ -88,6 +90,10 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         }
         rewarded.onStatusChange = { [weak self] in self?.pushAdStatus() }
         rewarded.onFinish = { [weak self] in self?.webView.evaluateJavaScript("resumeAudio()") }
+        let store = ChapterStore.shared
+        store.onChange = { [weak self] in self?.pushChapter2State() }
+        store.start()
+
         // 日付またはインターバルが変わっている可能性があるので、前面に戻るたびに状態を送り直す。
         NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
             self?.pushAdStatus()
@@ -100,10 +106,52 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         webView.evaluateJavaScript("setAdStatus(\(status.remaining),\(status.cooldownUntilMs))")
     }
 
+    /// 第二章を持っているか、価格、デバッグ端末か、手続き中かをページ側に渡す。
+    private func pushChapter2State(busy: Bool = false) {
+        let state = ChapterStore.shared.pageState(busy: busy)
+        guard let data = try? JSONSerialization.data(withJSONObject: state),
+              let json = String(data: data, encoding: .utf8) else { return }
+        webView.evaluateJavaScript("typeof setChapter2State==='function'&&setChapter2State(\(json))")
+    }
+
+    private func handleChapter2(_ action: String) {
+        Task { @MainActor in
+            let store = ChapterStore.shared
+            switch action {
+            case "purchase":
+                switch await store.purchase() {
+                case .failed(let message):
+                    showAlert("購入できませんでした", message)
+                case .pending:
+                    showAlert("購入の承認待ちです", "承認されると、自動で第二章が開きます。")
+                case .purchased, .cancelled:
+                    break
+                }
+            case "restore":
+                if await !store.restore() {
+                    showAlert("復元できる購入がありません", "この Apple アカウントで第二章を購入した記録が見つかりませんでした。")
+                }
+            case "debugUnlock":
+                await store.debugUnlock()
+            default:
+                break
+            }
+            pushChapter2State()
+            webView.evaluateJavaScript("resumeAudio()", completionHandler: nil)
+        }
+    }
+
+    private func showAlert(_ title: String, _ message: String) {
+        let alert = UIAlertController(title: title, message: message, preferredStyle: .alert)
+        alert.addAction(UIAlertAction(title: "OK", style: .default))
+        present(alert, animated: true)
+    }
+
     // MARK: - WKNavigationDelegate
 
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         pushAdStatus()
+        pushChapter2State()
         if let savedCode = UserDefaults.standard.string(forKey: Self.saveKey), !savedCode.isEmpty {
             let safe = savedCode
                 .replacingOccurrences(of: "\\", with: "\\\\")
@@ -174,6 +222,13 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
             NativeAudioController.shared.handle(message.body)
         case "requestReview":
             requestReviewOncePerVersion(reason: message.body as? String ?? "ending")
+        case "openURL":
+            // 調査ノートの「ほかのアプリ」から、App Store のページを開く(https だけを通す)
+            guard let s = message.body as? String, let url = URL(string: s), url.scheme == "https" else { return }
+            UIApplication.shared.open(url)
+        case "chapter2":
+            guard let action = message.body as? String else { return }
+            handleChapter2(action)
         case "hintReward":
             guard let hintID = message.body as? String else { return }
             RewardedHintController.shared.requestHint(hintID, from: self)

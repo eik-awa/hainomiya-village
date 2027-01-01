@@ -21,6 +21,8 @@ npm test      # JS のテストのあと、Swift のテストも動かす
 | `save.test.js` | アプリの自動保存→自動復元で続きから/壊れたコードで落ちない/復元で目標を「いま達成」と数えない/ブラウザ版の localStorage/しおりのコードの作成と読み込み |
 | `hints-and-gates.test.js` | アプリはヒントで広告を頼み、届くまで二重に頼まない/解放は1回分だけ保存/ブラウザはその場で開く/残り回数の表示/**ページの案内の文(n回ごとに◯時間)と Swift の値が一致する**/3つの合言葉が表記ゆれ込みで開き、違う答えでは開かない |
 | `tracking.test.js` | 計測のイベント(下の表)が、正しい値で1回ずつ送られる/戻る操作の再描画で二重に送らない/GA4 で扱える形/ブラウザ版では送らない/受け口の無い古いアプリでも落ちない |
+| `chapter2-purchase.test.js` | 第二章(買い切り)の出し分け: 未購入・結末前・しおりの改ざん・返金では開かない/購入・復元ボタンからアプリへ送る内容/公開しているブラウザ版では開けない |
+| `chapter2-playthrough.test.js` | 第二章を検索と合言葉で最後まで自動で遊び、50ページすべてに着く/各ページの検索語がゲーム内に書かれている/三つの結末/しおりからの再開。検索語をそのまま書かずに推して打ってもらうページは、`INFERRED` に手がかりの文と一緒に書く |
 | `review.test.js` | レビューのお願い: 【名前①】の目標の達成で `"milestone"` を1回だけ/ほかの目標・続きからの読み込み・ブラウザ版では頼まない/結末では今までどおり `"ending"` |
 | `swift/main.swift` | 回数制限(3回でインターバル、終わりの時刻、1日の上限、日付が変わると戻る、再起動しても残る)/計測の名前と値の整形 |
 
@@ -40,3 +42,16 @@ npm test      # JS のテストのあと、Swift のテストも動かす
 | `reset` | 最初からやり直した | `found` |
 | `hint_ad` | ヒントの広告の結果(ネイティブ) | `result`(`shown` / `rewarded` / `closed_no_reward` / `blocked_daily` / `blocked_cooldown` / `not_ready` / `display_failed` / `load_failed` / `no_ads`)、`count_today`、`milestone`、`hint`、`minutes_left`(インターバルの残り分) |
 | `hint_ad_cooldown_start` | 3回見てインターバルが始まった(ネイティブ) | `count_today` |
+
+## アプリ(ChapterStore.swift)のテスト
+
+Xcode で `⌘U`、またはコマンドラインで次を実行する。
+
+```bash
+cd hainomiya-village
+xcodebuild test -project hainomiya-village.xcodeproj -scheme hainomiya-village -destination 'platform=iOS Simulator,name=iPhone 17'
+```
+
+`hainomiya-villageTests/Chapter2.storekit`(StoreKit のテスト環境)を使うので、App Store Connect に商品がなくても動く。購入・失敗・承認待ち・返金・ほかの端末での購入・復元・デバッグ端末での解放を確かめる。テストの実行中は、アプリはゲーム画面・BGM・広告を起動しない。
+
+「承認が断られたら開かない」は、StoreKit のテスト環境が断ったあとも購入済みの記録を返すため、既知の問題として記録している。実機の Sandbox で確かめる。

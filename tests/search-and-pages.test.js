@@ -3,12 +3,14 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { openGame } = require('./page');
 
-test('ページの定義: 記録 No.1〜50 がちょうど1つずつあり、TOTAL と合う', () => {
+test('ページの定義: 記録 No.1〜100 がちょうど1つずつあり、第一章(1〜50)だけが TOTAL に数えられる', () => {
   const g = openGame();
   try {
     const nums = g.eval('Object.values(PAGES).filter(p=>p.num).map(p=>p.num).sort((a,b)=>a-b)');
-    assert.equal(g.eval('TOTAL'), 50);
-    assert.deepEqual(nums, Array.from({ length: 50 }, (_, i) => i + 1));
+    const ch1 = g.eval('Object.values(PAGES).filter(p=>p.num&&p.chapter!==2).map(p=>p.num).sort((a,b)=>a-b)');
+    assert.equal(g.eval('TOTAL'), 50); // 第二章を開いていないときは50
+    assert.deepEqual(nums, Array.from({ length: 100 }, (_, i) => i + 1));
+    assert.deepEqual(ch1, Array.from({ length: 50 }, (_, i) => i + 1));
   } finally { g.close(); }
 });
 
