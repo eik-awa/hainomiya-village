@@ -233,6 +233,41 @@ body[data-phase="deep"] .skin-uni h1{border-color:#4d6d94}
 .pagebody.skin-dark{background:#0d0e10;color:#bdb7a6}
 .pagebody.skin-dark .q{color:#c98a83}
 
+/* 01-01: 第二章の「向こう側」を、実在しそうな資料の閲覧画面に見せる */
+.pagebody.skin-note,.pagebody.skin-film{padding:0;background:#3a3b3e}
+.viewer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#242528;color:#b9bbbf;font:11px/1.4 var(--mono);padding:7px 12px;border-bottom:1px solid #111}
+.viewer-bar b{color:#e6e6e6;font-weight:normal}
+.viewer-bar>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.viewer-bar .tools{white-space:nowrap;flex:none}
+.viewer-bar .tools span{display:inline-block;border:1px solid #4a4c50;border-radius:3px;padding:1px 6px;margin-left:4px;color:#d0d0d0}
+.viewer-foot{background:#242528;color:#8d8f94;font:10.5px/1.6 var(--mono);padding:6px 12px;border-top:1px solid #111}
+.scanpage{--ink-soft:#6f6650;--line:#c4b896;position:relative;margin:18px 14px 22px;padding:30px 24px 30px 46px;color:#262638;font-family:var(--serif);letter-spacing:.05em;transform:rotate(-.35deg);
+  background:
+   radial-gradient(ellipse 120px 80px at 82% 14%,rgba(150,110,50,.16),transparent 70%),
+   radial-gradient(ellipse 200px 140px at 12% 88%,rgba(120,90,40,.12),transparent 70%),
+   linear-gradient(90deg,transparent 33px,rgba(190,70,60,.45) 33px 34px,transparent 34px),
+   repeating-linear-gradient(180deg,transparent 0 27px,rgba(70,100,150,.2) 27px 28px),
+   linear-gradient(135deg,#f1e8d0,#e8dcbd 60%,#e2d3b0);
+  box-shadow:0 2px 0 #cfc2a2,0 10px 26px rgba(0,0,0,.55);border-radius:2px}
+.scanpage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background:repeating-radial-gradient(circle at 30% 40%,rgba(0,0,0,.04) 0 1px,transparent 1px 3px)}
+.scanpage::after{content:"";position:absolute;top:-9px;left:42%;width:90px;height:22px;background:rgba(235,228,200,.75);box-shadow:0 1px 2px rgba(0,0,0,.2);transform:rotate(2deg)}
+.scanpage h1{font-size:21px;font-weight:normal;letter-spacing:.2em;color:#1f2740;border-bottom:1px solid rgba(31,39,64,.5);padding-bottom:6px;margin-bottom:16px}
+.scanpage p{margin-bottom:12px;line-height:28px}
+.scanpage .q{color:#8a2d22}
+.scanpage .say{line-height:28px}
+.scanpage .tobira .tt{background:rgba(90,70,30,.08);border-color:#9c8c68}
+.scanpage .stampmark{position:absolute;right:16px;bottom:14px;color:rgba(170,40,30,.7);border:2px solid rgba(170,40,30,.6);border-radius:50%;width:62px;height:62px;display:flex;align-items:center;justify-content:center;text-align:center;font:10px/1.3 var(--serif);transform:rotate(-12deg)}
+.filmwrap{position:relative;margin:16px 10px;padding:22px 30px;background:#0c0d0c;color:#d9dccf;font-family:var(--serif);letter-spacing:.05em;
+  box-shadow:inset 0 0 60px rgba(0,0,0,.9)}
+.filmwrap::before,.filmwrap::after{content:"";position:absolute;top:0;bottom:0;width:16px;background:repeating-linear-gradient(180deg,#0c0d0c 0 7px,#d8d4c2 7px 17px,#0c0d0c 17px 24px);opacity:.85}
+.filmwrap::before{left:5px}.filmwrap::after{right:5px}
+.filmwrap .grain{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);animation:filmflick 4s infinite steps(1)}
+@keyframes filmflick{0%,100%{opacity:1}42%{opacity:.6}44%{opacity:1}71%{opacity:.8}}
+.filmwrap .fno{font:10px var(--mono);color:#9fa394;letter-spacing:.1em;margin-bottom:10px;display:flex;justify-content:space-between}
+.filmwrap h1{font-size:20px;font-weight:normal;letter-spacing:.25em;color:#f0eee2;margin-bottom:14px}
+.filmwrap p{margin-bottom:12px;text-shadow:0 0 2px rgba(255,255,240,.25)}
+.filmwrap .q{color:#e8b0a4}
 .skin-broken{font-family:var(--mono);font-size:13px}
 .skin-broken p{margin-bottom:10px}
 .glitchtx{animation:gsk 3.5s infinite steps(1)}
@@ -1040,6 +1075,22 @@ function goHome(historyMode){
   m.innerHTML=LANDING();
   window.scrollTo(0,0);
 }
+/* 01-01: 資料の閲覧画面の枠。第二章の「向こう側」を、野帳のスキャンとマイクロフィルムに見せる */
+function skinWrap(p,html){
+  const no=String(p.num).padStart(3,"0");
+  if(p.skin==="skin-note"){
+    const arch=/^http/.test(p.url);
+    return '<div class="viewer-bar"><span><b>'+(arch?"県立文書館 デジタルアーカイブ":"野帳スキャン 姫野旧蔵資料")+'</b>　資料番号 HM2-'+no+'</span><span class="tools"><span>－</span><span>＋</span></span></div>'+
+      '<div class="scanpage">'+html+'<div class="stampmark">'+(arch?"県立<br>文書館<br>所蔵":"灰宮村<br>郷土<br>資料館")+'</div></div>'+
+      '<div class="viewer-foot">画像 1/1　'+(arch?"原本は和紙。虫損あり。":"寄贈資料をスキャンしたものです。判読しにくい箇所があります。")+'</div>';
+  }
+  if(p.skin==="skin-film"){
+    return '<div class="viewer-bar"><span><b>マイクロフィルム読取機</b>　リール 7</span><span class="tools"><span>◀</span><span>▶</span></span></div>'+
+      '<div class="filmwrap"><div class="grain"></div><div class="fno"><span>FRAME '+no+'</span><span>撮影年 不明</span></div>'+html+'</div>'+
+      '<div class="viewer-foot">読み取った画像は白黒を反転して表示しています。</div>';
+  }
+  return html;
+}
 function openPage(id, historyMode){
   historyMode = historyMode || "push";
   const p=PAGES[id];
@@ -1051,7 +1102,7 @@ function openPage(id, historyMode){
   const m=document.getElementById("main");
   m.innerHTML =
     '<div class="pageframe"><div class="urlbar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">'+esc(p.url)+'</span></div>'+
-    '<div class="pagebody '+(p.skin||"")+'">'+p.body(S)+'</div></div>'+
+    '<div class="pagebody '+(p.skin||"")+'">'+skinWrap(p,p.body(S))+'</div></div>'+
     '<div class="backrow"><span class="links"><span class="q" data-q="__back">← もどる</span><span class="q" data-q="__home">トップへ</span></span><span class="pagenum">記録 No.'+String(p.num).padStart(2,"0")+' / '+TOTAL+'</span></div>';
   window.scrollTo(0,0);
   if(first){
@@ -2393,7 +2444,7 @@ body:s=>`
 <p>口ぐせは「シロが番を降りたら、次の番を探さねばならん」だったという<sup>[誰によって?]</sup>。</p>
 <p class="note">この項目の最終編集者:6jou_kaname(本人による編集は禁止されています)</p>`});
 
-def({id:"p61",num:61,chapter:2,skin:"skin-dark",
+def({id:"p61",num:61,chapter:2,skin:"skin-note",
 title:"名を置く",
 url:"saguri://oku/fuchi",
 keys:["名を置く","なをおく","名ヲ置キテ入ルベシ"],
@@ -2433,7 +2484,7 @@ function placeName(btn){
   openPage("p62");
 }
 
-def({id:"p62",num:62,chapter:2,skin:"skin-dark",
+def({id:"p62",num:62,chapter:2,skin:"skin-note",
 title:"奥灰の帳場",
 url:"saguri://oku/",
 keys:["奥灰の帳場","帳場"],
@@ -2482,7 +2533,7 @@ function chooseEnd2(e){
    第二幕「七つの家」 p63 - p74
    ここから先は、下線の言葉(q)を減らし、読んだことから自分で検索してもらう
    ========================================================= */
-def({id:"p63",num:63,chapter:2,skin:"skin-dark",
+def({id:"p63",num:63,chapter:2,skin:"skin-note",
 title:"七つの家",
 url:"saguri://oku/nanatsu",
 keys:["七つの家","ななつのいえ","奥灰 七つの家"],
@@ -2496,7 +2547,7 @@ body:s=>`
 <p>まずは → ${q("ひの家")}</p>
 <p style="font-size:12px;color:var(--ink-soft)">昔の数え方は、サグリではなく、いつもお使いの検索エンジンで調べられます。<br>ここから先は、ページの中の下線の言葉が少なくなります。読んだことから言葉を選んで、自分で検索窓に打ってください。</p>`});
 
-def({id:"p64",num:64,chapter:2,skin:"skin-dark",
+def({id:"p64",num:64,chapter:2,skin:"skin-note",
 title:"ひの家",
 url:"saguri://oku/1",
 keys:["ひの家","ひのいえ"],
@@ -2513,7 +2564,7 @@ body:s=>`
 <p class="say">『七の家の戸口には、数のかわりに扇が彫ってあります。要さんらしいでしょう』</p>
 ${tobira("一","まもりのいえ")}`});
 
-def({id:"p65",num:65,chapter:2,skin:"skin-dark",
+def({id:"p65",num:65,chapter:2,skin:"skin-note",
 title:"ふの家",
 url:"saguri://oku/2",
 keys:["ふの家","ふのいえ"],
@@ -2528,7 +2579,7 @@ body:s=>`
 <p class="say">『測っていて気づいたんです。ここの家は、ただ並んでいるんじゃない。七の家を根もとにして、ほかの家がそこから放射状に並んでいる。扇を開いたみたいに』</p>
 ${tobira("二","かどのあかり")}`});
 
-def({id:"p66",num:66,chapter:2,skin:"skin-dark",
+def({id:"p66",num:66,chapter:2,skin:"skin-note",
 title:"みの家",
 url:"saguri://oku/3",
 keys:["みの家","みのいえ"],
@@ -2548,7 +2599,7 @@ body:s=>(S.ending==="kaesu"?`
 <p class="say">『ひとつ教えておく。四の家のばあさんは、七の家の主のことを、ときどき別の名で呼びかけて、すぐに口をつぐむ。二音目までしか聞き取れなかった』</p>
 <p>男の人はまた目を閉じました。ノートの最後の頁には「録音、届いたか」とだけ書いてあります。</p>`)+tobira("三","みずのそこ")});
 
-def({id:"p67",num:67,chapter:2,skin:"skin-dark",
+def({id:"p67",num:67,chapter:2,skin:"skin-note",
 title:"よの家",
 url:"saguri://oku/4",
 keys:["よの家","よのいえ"],
@@ -2564,7 +2615,7 @@ body:s=>`
 <p class="say">『この写真の本物は、乾板いうガラスの板でな。父さまが、それを納めた箱の<b>裏書</b>に、家の者の名を書いとった。あれが残っとったら……』</p>
 ${tobira("四","なをあむ")}`});
 
-def({id:"p68",num:68,chapter:2,skin:"skin-dark",
+def({id:"p68",num:68,chapter:2,skin:"skin-note",
 title:"いの家",
 url:"saguri://oku/5",
 keys:["いの家","いのいえ"],
@@ -2579,7 +2630,7 @@ body:s=>`
 <p class="say">『裏の<b>シロの小屋</b>は、そのままにしてある。それと、六の家には近寄らんほうがええ。戸が、内側から引っかかれとる』</p>
 ${tobira("五","ねむりのこえ")}`});
 
-def({id:"p69",num:69,chapter:2,skin:"skin-dark",
+def({id:"p69",num:69,chapter:2,skin:"skin-note",
 title:"むの家",
 url:"saguri://oku/6",
 keys:["むの家","むのいえ"],
@@ -2597,7 +2648,7 @@ ${words.length?`<p>壁に、爪で彫った新しい字があります。</p><di
 ${tobira("六","あずかりもうす")}
 <p style="font-size:12.5px">戸口の彫り物も、爪で上から引っかかれています。それでも、どうにか読めます。</p>`}});
 
-def({id:"p70",num:70,chapter:2,skin:"skin-dark",
+def({id:"p70",num:70,chapter:2,skin:"skin-note",
 title:"なの家",
 url:"saguri://oku/7",
 keys:["なの家","なのいえ","名の家","ななの家"],
@@ -2620,7 +2671,7 @@ body:s=>{
 <p class="say">『机の <b>名預り帳</b>も 見て いけ。窓に その 言葉を 打てば、向こうへ 行ける。わしは 綴じ目から 動けん』</p>
 <p style="font-size:12px;color:var(--ink-soft)">ここから、第三幕「窓の向こう」です。</p>`}});
 
-def({id:"p71",num:71,chapter:2,skin:"skin-dark",
+def({id:"p71",num:71,chapter:2,skin:"skin-note",
 title:"名預り帳(奥灰本)",
 url:"saguri://oku/7/chou",
 keys:["名預り帳","なあずかりちょう","奥灰の帳面","名預り帳 奥灰"],
@@ -2634,7 +2685,7 @@ body:s=>`
 <p>扇のいちばん外側には、ほかより太い骨が左右に一本ずつあります。どちらも先のほうが、部屋の壁の窓の穴へ吸いこまれるように伸びていて、ここからは見えません。左の太い骨の根もとに、犬の足あとがひとつ、朱で捺してあります。右の太い骨は、根もとまで表面がざらざらに削れています。</p>
 <p style="font-size:12.5px;color:var(--ink-soft)">扇の骨には、部分ごとに呼び名があります。とくに、外側の太い二本には。</p>`});
 
-def({id:"p72",num:72,chapter:2,skin:"skin-dark",
+def({id:"p72",num:72,chapter:2,skin:"skin-note",
 title:"ひの家 — 名を呼ぶ",
 url:"saguri://oku/1/name",
 keys:["姫野汀","ひめのみぎわ","姫野"],
@@ -2669,7 +2720,7 @@ body:s=>`
 <p>図の余白の書き込み:「要の家を根もとに、家が扇の骨のように並ぶ。外側の太い二本の骨の位置には家がない。片方には犬小屋、片方には何もない。骨のあいだの紙にあたるところは、霧で測れない」</p>
 <p class="note">学芸員注:外側の骨の呼び名は、鉛筆がかすれて読めません。差出人に心当たりのある方は、ご連絡ください。</p>`});
 
-def({id:"p74",num:74,chapter:2,skin:"skin-dark",
+def({id:"p74",num:74,chapter:2,skin:"skin-note",
 title:"シロの小屋",
 url:"saguri://oku/5/kennel",
 keys:["シロの小屋","犬小屋","シロ 小屋"],
@@ -2686,7 +2737,7 @@ body:s=>`
 /* =========================================================
    第三幕「窓の向こう」 p75 - p88
    ========================================================= */
-def({id:"p75",num:75,chapter:2,skin:"skin-dark",
+def({id:"p75",num:75,chapter:2,skin:"skin-film",
 title:"窓の向こう",
 url:"saguri://mado/",
 keys:["窓の向こう","まどのむこう","窓のむこう"],
@@ -2744,7 +2795,7 @@ body:s=>{
 <p><span class="stamp">受付済</span> 骨の呼び名を確認しました。四十四番目の紙は、左の${q("親骨")}に綴じられています。</p>
 <p>なお、返却そのものは窓口ではお受けできません。綴じ目にいる者の判断によります。</p>`}});
 
-def({id:"p78",num:78,chapter:2,skin:"skin-dark",
+def({id:"p78",num:78,chapter:2,skin:"skin-film",
 title:"親骨",
 url:"saguri://mado/oyabone",
 keys:["親骨","おやぼね"],
@@ -2845,7 +2896,7 @@ body:s=>`
 よぶなら いちど</div></div>
 <div class="res"><div class="rh">45 <span class="nm">あなたのうしろの名無しさん</span> 26/12/03 04:45 ID:Zu9kOp4</div><div class="rb">&gt;&gt;44 出た</div></div>`});
 
-def({id:"p83",num:83,chapter:2,skin:"skin-dark",
+def({id:"p83",num:83,chapter:2,skin:"skin-film",
 title:"地紙",
 url:"saguri://mado/jigami",
 keys:["地紙","じがみ"],
@@ -2877,7 +2928,7 @@ body:s=>`
 </table>
 <p class="note">ご辞退の場合は、綴じ目の者へお申し出ください。前任者(シロ)からの引き継ぎはありません。</p>`});
 
-def({id:"p85",num:85,chapter:2,skin:"skin-dark",
+def({id:"p85",num:85,chapter:2,skin:"skin-film",
 title:"六ツ目",
 url:"saguri://////6",
 keys:["六ツ目","六つ目","六ツ目乃名ヲ封ス","六つ目の名","むつめ"],
@@ -2921,7 +2972,7 @@ body:s=>`
 <div class="quote">六条ノ長男 生マレ年ヲ以テ開ク</div>
 <p>錠のかかった表紙の写真は、アーカイブに上げてあります。お心当たりのある方は、ぜひ。</p>`});
 
-def({id:"p88",num:88,chapter:2,skin:"skin-dark",
+def({id:"p88",num:88,chapter:2,skin:"skin-note",
 title:"綴じ目",
 url:"saguri://oku/7/toji",
 keys:["綴じ目","とじめ","窓の綴じ目"],
@@ -2984,7 +3035,7 @@ body:s=>`
 <p style="font-size:12.5px">学芸員Mのメモ:「肖リテ」は「あやかりて」と読みます。長男の名の欄は、墨ではなく、内側から滲み出した黒で塗られています。2026.12 M</p>
 </div>`});
 
-def({id:"p91",num:91,chapter:2,skin:"skin-dark",
+def({id:"p91",num:91,chapter:2,skin:"skin-note",
 title:"み影社祝詞 二番(六条家伝)",
 url:"http://pref-archives.example/digital/norito2.html",
 keys:["祝詞 二番","祝詞二番","み影社祝詞 二番","二番"],
@@ -3128,7 +3179,7 @@ body:s=>{
 <p>この名の記録は、持ち主様にお返ししました。当館でおあずかりしているものは、ありません。</p>
 <p style="font-family:var(--serif);font-size:15px;text-align:center;margin-top:22px">(子どもの字で)また 呼びに こい</p>`}});
 
-def({id:"p98",num:98,chapter:2,skin:"skin-dark",
+def({id:"p98",num:98,chapter:2,skin:"skin-note",
 title:"七つの家 その後",
 url:"saguri://oku/after",
 keys:["七つの家 その後","奥灰 その後","その後"],
