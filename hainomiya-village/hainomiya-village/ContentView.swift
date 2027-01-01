@@ -10,12 +10,17 @@ import WebKit
 import StoreKit
 
 struct ContentView: View {
+    /// 第二章を購入した人には、画面下のバナー広告を出さない(購入の特典)。
+    @ObservedObject private var store = ChapterStore.shared
+
     var body: some View {
         VStack(spacing: 0) {
             WebView(url: Bundle.main.url(forResource: "index", withExtension: "html"))
                 .ignoresSafeArea(edges: [.top, .horizontal])
-            AdBannerView(adUnitID: LevelPlayConfig.bannerAdUnitID)
-                .frame(height: 50)
+            if !store.owned {
+                AdBannerView(adUnitID: LevelPlayConfig.bannerAdUnitID)
+                    .frame(height: 50)
+            }
         }
         .ignoresSafeArea(edges: .top)
     }
@@ -62,6 +67,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         contentController.add(self, name: "track")
         contentController.add(self, name: "openURL")
         contentController.add(self, name: "chapter2")
+        contentController.add(self, name: "haptic")
         let config = WKWebViewConfiguration()
         config.userContentController = contentController
         config.mediaTypesRequiringUserActionForPlayback = []
@@ -229,6 +235,15 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         case "chapter2":
             guard let action = message.body as? String else { return }
             handleChapter2(action)
+        case "haptic":
+            // ページの発見・合言葉の正解/不正解・0件の手応え。端末の設定で振動を切っていれば鳴らない。
+            switch message.body as? String {
+            case "found": UIImpactFeedbackGenerator(style: .light).impactOccurred()
+            case "ok": UINotificationFeedbackGenerator().notificationOccurred(.success)
+            case "ng": UINotificationFeedbackGenerator().notificationOccurred(.error)
+            case "miss": UIImpactFeedbackGenerator(style: .soft).impactOccurred(intensity: 0.5)
+            default: break
+            }
         case "hintReward":
             guard let hintID = message.body as? String else { return }
             RewardedHintController.shared.requestHint(hintID, from: self)

@@ -29,9 +29,13 @@ function unpaidAfterEnding(opts = {}) {
 test('ページの定義: 第二章は p51〜p100 の50ページで、すべて chapter:2 が付いている', (t) => {
   const game = loadGame();
   t.after(() => game.close());
-  const ch2 = game.run('Object.values(PAGES).filter(p=>p.chapter===2).map(p=>p.id)');
+  const ch2 = game.run('Object.values(PAGES).filter(p=>p.chapter===2&&p.num).map(p=>p.id)');
   assert.deepEqual([...ch2].sort(), [...CH2_IDS].sort());
-  const nums = game.run('Object.values(PAGES).filter(p=>p.chapter===2).map(p=>p.num)');
+  // やりこみ(名を呼ぶ・五つ目の段落)のページは記録番号を持たず、総ページ数に数えない
+  const bonus = JSON.parse(game.run('JSON.stringify(Object.values(PAGES).filter(p=>p.bonus).map(p=>({id:p.id,num:p.num||0,chapter:p.chapter})))'));
+  assert.deepEqual(bonus.map((b) => b.id).sort(), ['n_fu', 'n_go', 'n_i', 'n_mi', 'n_yo']);
+  assert.ok(bonus.every((b) => b.num === 0 && b.chapter === 2));
+  const nums = game.run('Object.values(PAGES).filter(p=>p.chapter===2&&p.num).map(p=>p.num)');
   assert.deepEqual([...nums].sort((a, b) => a - b), Array.from({ length: 50 }, (_, i) => 51 + i));
   // 第一章のページに chapter:2 を付け忘れても、付けすぎてもいない
   const ch1 = game.run('Object.values(PAGES).filter(p=>p.num&&p.num<=50).map(p=>p.chapter||1)');
@@ -71,11 +75,12 @@ test('購入済みでも、第一章の結末を見るまでは第二章は開�
   save.e = '';
   game.run(`nativeAutoRestore(${JSON.stringify(encodeSave(save))})`);
   game.setChapter2State({ owned: true, price: '¥480', debug: false, busy: false });
+  // 結末前の持ち主には、購入の案内ではなく「第二章から始める」を出す(入れ直しでしおりを無くした人のため)
+  assert.equal(game.win.document.querySelector('#main .c2box [data-ch2="purchase"]'), null);
+  assert.equal(game.win.document.querySelectorAll('#main [data-ch2start]').length, 2);
   assert.equal(game.ch2Open(), false);
   assert.equal(game.total(), 50);
   assert.deepEqual(searchableChapter2Pages(game), []);
-  // 結末前はトップに購入の案内も出さない
-  assert.equal(game.win.document.getElementById('ch2box'), null);
 });
 
 for (const ending of ['kaesu', 'wasureru']) {
@@ -122,7 +127,7 @@ test('しおりに購入状態を入れない(しおりのコードから第二�
   t.after(() => game.close());
   game.open('p51');
   const saved = decodeSave(game.lastSave());
-  assert.deepEqual(Object.keys(saved).sort(), ['e', 'f', 'h', 'k', 'n', 'ql', 'v', 'y']);
+  assert.deepEqual(Object.keys(saved).sort(), ['e', 'f', 'h', 'k', 'n', 'ql', 'st', 'v', 'y']);
   assert.doesNotMatch(JSON.stringify(saved), /owned|price|debug/);
 });
 
@@ -147,15 +152,15 @@ test('購入の流れ(アプリ): ボタンを押すとアプリへ purchase を
   const game = unpaidAfterEnding();
   t.after(() => game.close());
   const doc = game.win.document;
-  const buy = doc.querySelector('#ch2box [data-ch2="purchase"]');
+  const buy = doc.querySelector('#main .c2box [data-ch2="purchase"]');
   assert.ok(buy, 'トップに購入ボタンがない');
   assert.equal(buy.textContent, '第二章を開く(¥480)');
-  assert.ok(doc.querySelector('#ch2box [data-ch2="restore"]'), '購入を復元のボタンがない');
-  assert.equal(doc.querySelector('#ch2box [data-ch2="debugUnlock"]'), null, 'デバッグ用のボタンが出ている');
+  assert.ok(doc.querySelector('#main .c2box [data-ch2="restore"]'), '購入を復元のボタンがない');
+  assert.equal(doc.querySelector('#main .c2box [data-ch2="debugUnlock"]'), null, 'デバッグ用のボタンが出ている');
 
   game.click(buy);
   assert.deepEqual(game.posts.filter((p) => p.name === 'chapter2'), [{ name: 'chapter2', body: 'purchase' }]);
-  const busy = doc.querySelector('#ch2box [data-ch2="purchase"]');
+  const busy = doc.querySelector('#main .c2box [data-ch2="purchase"]');
   assert.equal(busy.disabled, true);
   assert.equal(busy.textContent, '手続き中…');
   // 手続き中は二度押しできない
@@ -165,7 +170,7 @@ test('購入の流れ(アプリ): ボタンを押すとアプリへ purchase を
   game.setChapter2State({ owned: true, price: '¥480', debug: false, busy: false });
   assert.equal(game.ch2Open(), true);
   assert.ok(game.toasts().includes('第二章を解放しました'));
-  assert.equal(doc.getElementById('ch2box'), null, '購入後も購入の案内が残っている');
+  assert.equal(doc.querySelector('#main .c2box [data-ch2="purchase"]'), null, '購入後も購入の案内が残っている');
   assert.match(game.mainText(), /四十四番目/);
 });
 
@@ -173,9 +178,9 @@ test('購入の流れ(アプリ): キャンセル・失敗のときは手続き�
   const game = unpaidAfterEnding();
   t.after(() => game.close());
   const doc = game.win.document;
-  game.click(doc.querySelector('#ch2box [data-ch2="purchase"]'));
+  game.click(doc.querySelector('#main .c2box [data-ch2="purchase"]'));
   game.setChapter2State({ owned: false, price: '¥480', debug: false, busy: false });
-  const buy = doc.querySelector('#ch2box [data-ch2="purchase"]');
+  const buy = doc.querySelector('#main .c2box [data-ch2="purchase"]');
   assert.equal(buy.disabled, false);
   assert.equal(buy.textContent, '第二章を開く(¥480)');
   assert.equal(game.ch2Open(), false);
@@ -185,7 +190,7 @@ test('購入の流れ(アプリ): キャンセル・失敗のときは手続き�
 test('購入を復元: アプリへ restore を送る', (t) => {
   const game = unpaidAfterEnding();
   t.after(() => game.close());
-  game.click(game.win.document.querySelector('#ch2box [data-ch2="restore"]'));
+  game.click(game.win.document.querySelector('#main .c2box [data-ch2="restore"]'));
   assert.deepEqual(game.posts.filter((p) => p.name === 'chapter2').map((p) => p.body), ['restore']);
 });
 
@@ -195,7 +200,7 @@ test('起動時に購入記録を読み終えて開いたときは、解放の�
   game.setChapter2State({ owned: true, price: '¥480', debug: false, busy: false });
   assert.equal(game.ch2Open(), true);
   assert.ok(!game.toasts().includes('第二章を解放しました'));
-  assert.equal(game.win.document.getElementById('ch2box'), null);
+  assert.equal(game.win.document.querySelector('#main .c2box [data-ch2="purchase"]'), null);
 });
 
 test('価格を読み込めないときは、ボタンに値段を出さない', (t) => {
@@ -203,14 +208,14 @@ test('価格を読み込めないときは、ボタンに値段を出さない',
   t.after(() => game.close());
   game.run(`nativeAutoRestore(${JSON.stringify(chapter1ClearedSave())})`);
   game.setChapter2State({ owned: false, price: '', debug: false, busy: false });
-  assert.equal(game.win.document.querySelector('#ch2box [data-ch2="purchase"]').textContent, '第二章を開く');
+  assert.equal(game.win.document.querySelector('#main .c2box [data-ch2="purchase"]').textContent, '第二章を開く');
 });
 
 test('価格の文字列はエスケープして表示する', (t) => {
   const game = unpaidAfterEnding();
   t.after(() => game.close());
   game.setChapter2State({ owned: false, price: '<img src=x onerror=alert(1)>', debug: false, busy: false });
-  const box = game.win.document.getElementById('ch2box');
+  const box = game.win.document.querySelector('#main .c2box [data-ch2="purchase"]');
   assert.equal(box.querySelector('img'), null);
   assert.match(box.textContent, /<img src=x/);
 });
@@ -218,7 +223,7 @@ test('価格の文字列はエスケープして表示する', (t) => {
 test('購入の仕組みがない古いアプリでは、押しても送らずに案内を出す', (t) => {
   const game = unpaidAfterEnding({ withoutChapter2Handler: true });
   t.after(() => game.close());
-  game.click(game.win.document.querySelector('#ch2box [data-ch2="purchase"]'));
+  game.click(game.win.document.querySelector('#main .c2box [data-ch2="purchase"]'));
   assert.ok(game.toasts().includes('このバージョンでは購入できません'));
   assert.equal(game.posts.filter((p) => p.name === 'chapter2').length, 0);
 });
@@ -227,7 +232,7 @@ test('デバッグ端末(アプリ): 「購入せずに開く」が出て、押�
   const game = unpaidAfterEnding();
   t.after(() => game.close());
   game.setChapter2State({ owned: false, price: '¥480', debug: true, busy: false });
-  const dbg = game.win.document.querySelector('#ch2box [data-ch2="debugUnlock"]');
+  const dbg = game.win.document.querySelector('#main .c2box [data-ch2="debugUnlock"]');
   assert.ok(dbg);
   game.click(dbg);
   assert.deepEqual(game.posts.filter((p) => p.name === 'chapter2').map((p) => p.body), ['debugUnlock']);
@@ -237,7 +242,7 @@ test('デバッグ端末(アプリ): 「購入せずに開く」が出て、押�
 test('公開しているブラウザ版: 購入ボタンを出さず、どの操作でも第二章を開かない', (t) => {
   const game = loadGame({ localSave: chapter1ClearedSave() });
   t.after(() => game.close());
-  const box = game.win.document.getElementById('ch2box');
+  const box = game.win.document.querySelector('#main .c2box');
   assert.ok(box, '結末のあとに第二章の案内がない');
   assert.equal(box.querySelector('button'), null);
   assert.match(box.textContent, /iPhone アプリ版/);
@@ -249,7 +254,7 @@ test('公開しているブラウザ版: 購入ボタンを出さず、どの操
 test('ブラウザの開発環境(debug-config.js あり): 「購入せずに開く」で開き、再読み込み後も開いたまま', (t) => {
   const game = loadGame({ debug: true, localSave: chapter1ClearedSave() });
   t.after(() => game.close());
-  game.click(game.win.document.querySelector('#ch2box [data-ch2="debugUnlock"]'));
+  game.click(game.win.document.querySelector('#main .c2box [data-ch2="debugUnlock"]'));
   assert.equal(game.ch2Open(), true);
   assert.equal(game.win.localStorage.getItem('hainomiya_ch2_debug'), '1');
 

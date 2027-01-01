@@ -16,7 +16,7 @@ const INDEX_HTML = path.join(__dirname, '..', 'index.html');
 const HTML = fs.readFileSync(INDEX_HTML, 'utf8');
 
 const NATIVE_HANDLERS = [
-  'hintReward', 'saveState', 'clearSave', 'requestReview', 'adSlot', 'audio', 'track', 'openURL', 'chapter2',
+  'hintReward', 'saveState', 'clearSave', 'requestReview', 'adSlot', 'audio', 'track', 'openURL', 'chapter2', 'haptic',
 ];
 
 function loadGame({ native = false, debug = false, localSave = null, storage = {}, withoutChapter2Handler = false } = {}) {

@@ -9,9 +9,10 @@
 
 import Foundation
 import StoreKit
+import Combine
 
 @MainActor
-final class ChapterStore {
+final class ChapterStore: ObservableObject {
     static let shared = ChapterStore()
 
     /// App Store Connect で作る「非消耗型」の商品 ID。商品を作るときはこの ID に合わせる。
@@ -28,7 +29,8 @@ final class ChapterStore {
         self.isDebugDevice = isDebugDevice
     }
 
-    private(set) var owned = false
+    /// 持っているか。購入した人には画面下のバナー広告を出さない(ContentView が見ている)。
+    @Published private(set) var owned = false
     private(set) var product: Product?
     /// 持っているかどうかや価格が変わったときに呼ぶ(ページ側へ知らせる)。
     var onChange: (() -> Void)?

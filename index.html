@@ -448,6 +448,14 @@ body[data-phase="abyss"] #main{animation:sway 9s ease-in-out infinite}
 .c2buy:disabled,.c2sub:disabled{opacity:.55;cursor:default}
 .c2note{font-size:12.5px;color:var(--ink-soft);margin:0}
 .mailcard.mail2{border-color:var(--shu)}
+.dym{margin-top:14px;font-size:13.5px}
+.dym .q{margin:0 4px}
+.gatebox.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.unlocked-block,.stamp{animation:fadein 1.2s ease}
+.c2own{font-size:13px;margin:0 0 10px}
+.c2start{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.c2start button{flex:1;min-width:130px;border:1px solid var(--shu);background:var(--card);color:var(--shu);padding:9px 8px;border-radius:20px;font-size:13px;cursor:pointer;touch-action:manipulation}
 </style>
 </head>
 <body data-phase="day">
@@ -457,7 +465,7 @@ body[data-phase="abyss"] #main{animation:sway 9s ease-in-out infinite}
     <div id="logo" onclick="goHome()">サグリ<b>検索</b><small>SAGURI SEARCH</small></div>
     <form id="searchform" onsubmit="return doSearch()">
       <button id="backbtn" type="button" onclick="goBack()" aria-label="ひとつ前の画面にもどる" title="もどる" disabled>←</button>
-      <input id="qbox" type="text" autocomplete="off" placeholder="調べたい言葉を入力">
+      <input id="qbox" type="text" autocomplete="off" list="kwlist" enterkeyhint="search" placeholder="調べたい言葉を入力"><datalist id="kwlist"></datalist>
       <button id="qbtn" type="submit">検索</button>
     </form>
     <div id="hud">
@@ -483,6 +491,8 @@ body[data-phase="abyss"] #main{animation:sway 9s ease-in-out infinite}
   <h4>発見したページ <span id="note-count" style="font-family:var(--mono)"></span></h4>
   <div class="progressbar"><i id="note-bar" style="width:0%"></i></div>
   <div id="note-found" class="foundlist"></div>
+  <div id="note-names"></div>
+  <div id="note-ch2"></div>
   <h4>しおり(セーブ)</h4>
   <textarea id="savearea" class="savearea" spellcheck="false" placeholder="ここにしおりコードが出ます / 貼り付けて「開く」で再開"></textarea>
   <div class="noterow">
@@ -517,7 +527,8 @@ const S = {
   history:[],
   hintUnlocked:{},    // hint id ("<milestoneIndex>_<hintIndex>") -> true
   milestoneDone:[],   // milestone index -> already-fired flag (for achievement SFX)
-  qlog:[]             // 検索窓に打った言葉(第二章「検索記録」で見せる。最新40件)
+  qlog:[],            // 検索窓に打った言葉(第二章「検索記録」で見せる。最新40件)
+  stat:{q:0,z:0}      // 検索した回数と、そのうち0件だった回数(最後のページの調査の記録)
 };
 
 /* ---------- platform detection ----------
@@ -707,6 +718,14 @@ function checkMilestones(silent){
   });
 }
 
+/* ---------- 振動(アプリ版のみ) ----------
+   found: ページの発見(軽く)/ok: 合言葉が合った(成功)/ng: 合言葉が違った(失敗)/miss: 0件(ごく軽く)。
+   受け口(haptic)の無い古いアプリやブラウザでは何もしない。 */
+function haptic(kind){
+  if(!isNativeApp()||!window.webkit.messageHandlers.haptic) return;
+  try{ window.webkit.messageHandlers.haptic.postMessage(kind); }catch(e){}
+}
+
 /* ---------- utils ---------- */
 function norm(s){
   if(!s) return "";
@@ -733,9 +752,14 @@ function toast(msg){
   requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add("on")));
   setTimeout(()=>{ t.classList.remove("on"); setTimeout(()=>t.remove(),500); },2600);
 }
+/* 検索窓の入力候補(手に入れた手がかり)を作り直す */
+function syncKwList(){
+  const dl=document.getElementById("kwlist");
+  if(dl) dl.innerHTML=S.keywords.slice().reverse().map(k=>'<option value="'+esc(k).replace(/"/g,"&quot;")+'">').join("");
+}
 function addKw(kw){
   if(!S.keywords.includes(kw)){
-    S.keywords.push(kw); S.newKw[kw]=true;
+    S.keywords.push(kw); S.newKw[kw]=true; syncKwList();
     toast("手がかりを入手:「"+kw+"」");
     const nb=document.getElementById("notebtn");
     nb.classList.add("pulse"); setTimeout(()=>nb.classList.remove("pulse"),4000);
@@ -757,22 +781,36 @@ if(!isNativeApp() && window.__DEBUG_CONFIG__){
 function ch2Open(){ return CH2.owned && !!S.ending; }
 function pageAvailable(p){ return p.chapter!==2 || ch2Open(); }
 function milestoneActive(m){ return m.chapter!==2 || ch2Open(); }
-function currentMilestoneIndex(){ return MILESTONES.findIndex(m=>milestoneActive(m)&&!m.done()); }
+function currentMilestoneIndex(){
+  if(ch2Open()){
+    const i=MILESTONES.findIndex(m=>m.chapter===2&&!m.done());
+    if(i>=0||has("c1skip")) return i;
+  }
+  return MILESTONES.findIndex(m=>milestoneActive(m)&&!m.done());
+}
 function setChapter2State(st){
-  const was=ch2Open(), wasBusy=CH2.busy;
+  const was=ch2Open(), wasOwned=CH2.owned, wasBusy=CH2.busy;
   Object.assign(CH2,st||{});
   refreshPhase(); updateHud();
-  // 購入・復元の操作で開いたときだけ知らせる。起動時に購入記録を読み終えて開いたときは、トップを描き直すだけ
-  if(!was && ch2Open() && wasBusy){ toast("第二章を解放しました"); goHome(); return; }
-  if(was!==ch2Open() && document.getElementById("landing")){ document.getElementById("main").innerHTML=LANDING(); return; }
-  const el=document.getElementById("ch2box");
-  if(el) el.outerHTML=ch2BoxHtml();
+  // 購入した人には広告を出さない。いま出ている広告枠も消す
+  if(CH2.owned){ const slot=document.getElementById("mrec-slot"); if(slot){ slot.remove(); syncAdSlot(); } }
+  if(CH2.owned!==wasOwned){ refreshHintViews(); track("ch2_owned",{owned:CH2.owned?1:0,busy:wasBusy?1:0}); }
+  if(document.getElementById("note").classList.contains("on")) renderNote();
+  // 購入・復元の操作で持ち主になったときだけ知らせる。起動時に購入記録を読み終えて開いたときは、トップを描き直すだけ
+  if(!wasOwned && CH2.owned && wasBusy){
+    toast(ch2Open()?"第二章を解放しました":"購入ありがとうございます。第二章が遊べます");
+    toggleNote(false); goHome(); return;
+  }
+  if((was!==ch2Open()||wasOwned!==CH2.owned) && document.getElementById("landing")){ document.getElementById("main").innerHTML=LANDING(); return; }
+  renderCh2Boxes();
 }
+function renderCh2Boxes(){ document.querySelectorAll(".c2box").forEach(el=>{ el.outerHTML=ch2BoxHtml(); }); }
 function ch2Action(action){
   if(isNativeApp()){
     if(!window.webkit.messageHandlers.chapter2){ toast("このバージョンでは購入できません"); return; }
     CH2.busy=true;
-    const el=document.getElementById("ch2box"); if(el) el.outerHTML=ch2BoxHtml();
+    renderCh2Boxes();
+    track("ch2_tap",{action:action});
     window.webkit.messageHandlers.chapter2.postMessage(action);
   }else if(CH2.debug && action==="debugUnlock"){
     try{ localStorage.setItem("hainomiya_ch2_debug","1"); }catch(e){}
@@ -783,19 +821,49 @@ function ch2Action(action){
 document.addEventListener("click",e=>{
   const b=e.target.closest("[data-ch2]");
   if(b && !b.disabled) ch2Action(b.dataset.ch2);
+  const st=e.target.closest("[data-ch2start]");
+  if(st){ CH2_START_ASK=st.dataset.ch2start; renderCh2Boxes(); }
+  const go=e.target.closest("[data-ch2go]");
+  if(go){ const v=go.dataset.ch2go; CH2_START_ASK=""; if(v) ch2QuickStart(v); else renderCh2Boxes(); }
 });
+/* 「第二章から始める」は取り消せないので、ページの中で一度たしかめる(アプリの確認ダイアログは「やり直す」用の文言のため使わない) */
+let CH2_START_ASK="";
+/* 購入した人が、第一章の結末を見ずに(機種変更・入れ直しでしおりを無くした、など)第二章から始める。
+   第一章の結末は本人に選んでもらう(第二章の文面が変わるため)。第一章のページはあとからでも読める。 */
+function ch2QuickStart(ending){
+  if(!CH2.owned||S.ending||!["kaesu","wasureru"].includes(ending)) return;
+  S.ending=ending;
+  flag("c1skip");
+  track("ch2_quickstart",{type:ending});
+  updateHud(); refreshPhase(); autoSave();
+  toggleNote(false); goHome();
+  toast("第二章を始めます。トップのメールから");
+}
+const CH2_PITCH='本編と同じくらいの長さ(50ページ)の、物語のつづきです。新しい謎、三つの結末、住人の名を呼ぶやりこみがあります。一度買えば、ずっと遊べます。<b>購入すると、広告が消え、ヒントも広告なしで開けます。</b>';
 function ch2BoxHtml(){
   let inner;
   if(!isNativeApp() && !CH2.debug){
     inner='<p class="c2note">第二章は、iPhone アプリ版「灰宮村」で遊べます。</p>';
+  }else if(CH2.owned){
+    inner='<p class="c2own">購入済みです。広告は表示されず、ヒントは広告なしで開けます。</p>'+
+      (S.ending?'':CH2_START_ASK
+        ?'<p class="c2note">第一章をとばして、第二章から始めます。第一章の結末は「'+(CH2_START_ASK==="kaesu"?"名を返す":"わすれる")+'」を選んだことになり、あとから変えられません。よろしいですか?</p>'+
+          '<div class="c2start"><button type="button" data-ch2go="'+CH2_START_ASK+'">第二章から始める</button><button type="button" data-ch2go="">やめる</button></div>'
+        :'<p class="c2note">第二章は、第一章の結末を見たあとに始まります。機種変更などで記録が消えた人は、第一章をとばして始められます。第一章で選んだ結末を選んでください。</p>'+
+          '<div class="c2start"><button type="button" data-ch2start="kaesu">名を返した、として始める</button><button type="button" data-ch2start="wasureru">わすれた、として始める</button></div>');
   }else{
     const dis=CH2.busy?' disabled':'';
     inner='<button type="button" class="c2buy" data-ch2="purchase"'+dis+'>'+(CH2.busy?'手続き中…':'第二章を開く'+(CH2.price?'('+esc(CH2.price)+')':''))+'</button>'+
       '<button type="button" class="c2sub" data-ch2="restore"'+dis+'>購入を復元</button>'+
       (CH2.debug?'<button type="button" class="c2sub" data-ch2="debugUnlock">デバッグ:購入せずに開く</button>':'');
   }
-  return '<div id="ch2box" class="c2box"><div class="c2t">第二章「四十四番目の名」</div>'+
-    '<p class="c2d">本編と同じくらいの長さの、物語のつづきです。新しい謎と、新しい結末があります。一度買えば、ずっと遊べます。</p>'+inner+'</div>';
+  return '<div class="c2box"><div class="c2t">第二章「四十四番目の名」</div>'+
+    (CH2.owned?'':'<p class="c2d">'+CH2_PITCH+'</p>')+inner+'</div>';
+}
+/* 調査ノートの「第二章」欄。アプリでは、いつでも購入・復元できるようにする(機種変更や入れ直しのあとでも) */
+function noteCh2Html(){
+  if(!isNativeApp() && !CH2.debug) return "";
+  return '<h4>第二章・購入</h4>'+ch2BoxHtml();
 }
 /* 結末を見たあと、トップに届く二通目のメール。買う前は途中まで読めて、続きは購入の案内になる */
 function mail2Html(){
@@ -842,9 +910,19 @@ function refreshPhase(){
 }
 
 /* ---------- save / load ---------- */
+/* しおりのコードに入れる中身と、読み込み。購入状態(CH2)は入れない */
+function saveCode(){
+  const data={v:S.visited,f:S.flags,k:S.keywords,y:S.yamainu,n:S.playerName,e:S.ending,h:S.hintUnlocked,ql:S.qlog,st:S.stat};
+  return "HAINOMIYA-"+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+function applySaveData(data){
+  S.visited=data.v||{}; S.flags=data.f||{}; S.keywords=data.k||[];
+  S.yamainu=data.y||0; S.playerName=data.n||""; S.ending=data.e||""; S.newKw={}; S.hintUnlocked=data.h||{}; S.qlog=data.ql||[];
+  S.stat=Object.assign({q:0,z:0},data.st||{});
+  S.milestoneDone=[]; checkMilestones(true); // 読み込んだ時点で達成済みの目標はSEを鳴らさず記録するだけ
+}
 function makeSave(){
-  const data={v:S.visited,f:S.flags,k:S.keywords,y:S.yamainu,n:S.playerName,e:S.ending,h:S.hintUnlocked,ql:S.qlog};
-  const code="HAINOMIYA-"+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  const code=saveCode();
   document.getElementById("savearea").value=code;
   document.getElementById("savearea").select();
   try{document.execCommand("copy");toast("しおりを作成(コピー済み)");}catch(e){toast("しおりを作成しました");}
@@ -854,9 +932,7 @@ function loadSave(){
   if(!raw.startsWith("HAINOMIYA-")){toast("しおりコードが違うようです");return;}
   try{
     const data=JSON.parse(decodeURIComponent(escape(atob(raw.slice(10)))));
-    S.visited=data.v||{}; S.flags=data.f||{}; S.keywords=data.k||[];
-    S.yamainu=data.y||0; S.playerName=data.n||""; S.ending=data.e||""; S.newKw={}; S.hintUnlocked=data.h||{}; S.qlog=data.ql||[];
-    S.milestoneDone=[]; checkMilestones(true); // 読み込んだ時点で達成済みの目標はSEを鳴らさず記録するだけ
+    applySaveData(data);
     refreshPhase(); updateHud(); goHome(); toggleNote(false);
     toast("しおりから再開しました");
   }catch(e){toast("しおりを読めませんでした");}
@@ -875,8 +951,7 @@ function hardReset(){
 
 /* ---------- auto-save / auto-restore ---------- */
 function autoSave(){
-  const data={v:S.visited,f:S.flags,k:S.keywords,y:S.yamainu,n:S.playerName,e:S.ending,h:S.hintUnlocked,ql:S.qlog};
-  const code="HAINOMIYA-"+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  const code=saveCode();
   if(isNativeApp()){
     try{ window.webkit.messageHandlers.saveState.postMessage(code); }catch(e){}
   } else {
@@ -889,9 +964,7 @@ function nativeAutoRestore(code){
   try{
     const data=JSON.parse(decodeURIComponent(escape(atob(code.slice(10)))));
     if(!data.v||!Object.keys(data.v).length) return;
-    S.visited=data.v||{}; S.flags=data.f||{}; S.keywords=data.k||[];
-    S.yamainu=data.y||0; S.playerName=data.n||""; S.ending=data.e||""; S.newKw={}; S.hintUnlocked=data.h||{}; S.qlog=data.ql||[];
-    S.milestoneDone=[]; checkMilestones(true);
+    applySaveData(data);
     refreshPhase(); updateHud(); goHome("replace");
     toast("前回の進行状況を読み込みました");
   }catch(e){}
@@ -902,7 +975,7 @@ let TOTAL=50;
 function syncTotal(){ TOTAL = ch2Open() ? 100 : 50; }
 function countVisited(){ return Object.keys(S.visited).filter(k=>PAGES[k]&&PAGES[k].num&&PAGES[k].num<=TOTAL).length }
 function updateHud(){
-  syncTotal();
+  syncTotal(); syncKwList();
   document.getElementById("pagecount").textContent=countVisited()+"/"+TOTAL;
 }
 function toggleNote(on){
@@ -929,6 +1002,8 @@ function renderNote(){
   const n=countVisited();
   document.getElementById("note-count").textContent=n+"/"+TOTAL;
   document.getElementById("note-bar").style.width=(n/TOTAL*100)+"%";
+  document.getElementById("note-names").innerHTML=residentsNoteHtml();
+  document.getElementById("note-ch2").innerHTML=noteCh2Html();
   const order=Object.values(PAGES).filter(p=>p.num&&p.num<=TOTAL).sort((a,b)=>a.num-b.num);
   // 発見済みのページはタップで読み返せる
   document.getElementById("note-found").innerHTML=order.map(p=>{
@@ -956,7 +1031,7 @@ function hintsHtml(mi,compact){
       const pending=HINT_PENDING===hid;
       h+='<div class="hint locked"><div class="hintlabel">'+label+'</div>'+
          '<button type="button" class="hintunlock" data-hint="'+hid+'"'+(pending?" disabled":"")+'>'+
-         (pending?"広告を読み込み中…":(isNativeApp()?"🎬 広告を見て解放する":"ヒントを見る"))+'</button></div>';
+         (pending?"広告を読み込み中…":(isNativeApp()&&!CH2.owned?"🎬 広告を見て解放する":"ヒントを見る"))+'</button></div>';
       if(compact) break; // 先のヒントは順番に開ける
     }
   }
@@ -969,6 +1044,7 @@ function hintsHtml(mi,compact){
    ノートや黒画面が開いている間、拡大表示中、没入感を保ちたい最終フェーズでは枠ごと隠す。 */
 function adSlotHtml(){
   if(!isNativeApp()||!window.webkit.messageHandlers.adSlot) return "";
+  if(CH2.owned) return ""; // 第二章を購入した人には広告を出さない
   if(document.body.dataset.phase==="abyss") return "";
   return '<div id="mrec-slot" class="mrec-slot"></div>';
 }
@@ -1016,7 +1092,7 @@ function setAdStatus(remaining,until){
   refreshHintViews();
 }
 function adStatusHtml(){
-  if(!isNativeApp()||AD.remaining===null) return "";
+  if(!isNativeApp()||AD.remaining===null||CH2.owned) return "";
   let t;
   if(AD.remaining<=0){
     t="本日の広告視聴は上限に達しました。明日またお試しください。";
@@ -1057,11 +1133,11 @@ document.addEventListener("click",e=>{
   if(!btn||btn.disabled) return;
   const hid=btn.dataset.hint;
   track("hint_tap",Object.assign(hintParams(hid),{from:btn.closest("#stuck-hints")?"stuck":"note"}));
-  if(isNativeApp()){
+  if(isNativeApp() && !CH2.owned){
     setHintPending(hid);
     window.webkit.messageHandlers.hintReward.postMessage(hid);
   }else{
-    unlockHint(hid);
+    unlockHint(hid); // ブラウザ版と、第二章を購入した人は広告なし
   }
 });
 
@@ -1127,12 +1203,17 @@ function openPage(id, historyMode){
   m.innerHTML =
     '<div class="pageframe"><div class="urlbar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">'+esc(p.url)+'</span></div>'+
     '<div class="pagebody '+(p.skin||"")+'">'+skinWrap(p,p.body(S))+'</div></div>'+
-    '<div class="backrow"><span class="links"><span class="q" data-q="__back">← もどる</span><span class="q" data-q="__home">トップへ</span></span><span class="pagenum">記録 No.'+String(p.num).padStart(2,"0")+' / '+TOTAL+'</span></div>';
+    '<div class="backrow"><span class="links"><span class="q" data-q="__back">← もどる</span><span class="q" data-q="__home">トップへ</span></span><span class="pagenum">'+(p.num?'記録 No.'+String(p.num).padStart(2,"0")+' / '+TOTAL:'記録外')+'</span></div>';
   window.scrollTo(0,0);
   if(first){
     playAchievementSfx();
-    toast("ページを発見 ("+countVisited()+"/"+TOTAL+")");
-    track("page_found",{page:p.num,found:countVisited()});
+    haptic("found");
+    if(p.num){
+      toast("ページを発見 ("+countVisited()+"/"+TOTAL+")");
+      track("page_found",{page:p.num,found:countVisited()});
+    }else{
+      toast(p.id==="n_go" ? "記録外のページを発見" : "名を呼びました(呼んだ名 "+residentsCalled()+"/"+RESIDENTS.length+")");
+    }
     (p.gives||[]).forEach(addKw);
   }
   updateHud(); refreshPhase();
@@ -1152,9 +1233,12 @@ function doSearch(qstr, historyMode){
   lastQuery=raw;
 
   writeHistory(historyMode,{type:"search",q:raw});
-  if(historyMode!=="none" && S.qlog[S.qlog.length-1]!==raw){
-    S.qlog.push(raw.slice(0,30));
-    if(S.qlog.length>40) S.qlog.splice(0,S.qlog.length-40);
+  if(historyMode!=="none"){
+    S.stat.q++;
+    if(S.qlog[S.qlog.length-1]!==raw){
+      S.qlog.push(raw.slice(0,30));
+      if(S.qlog.length>40) S.qlog.splice(0,S.qlog.length-40);
+    }
   }
 
   /* special interceptors (skipped when replaying history: no double side-effects) */
@@ -1165,7 +1249,7 @@ function doSearch(qstr, historyMode){
       if(S.yamainu>=3 && seen("p07") && !seen("p49")){ openPage("p49"); return false; }
       if(S.yamainu>3 && seen("p49") && !S.ending){ toast("……もう、よぶな。"); }
     }
-    if(S.playerName && nq===norm(S.playerName) && seen("p42")){
+    if(S.playerName && nq===norm(S.playerName) && (seen("p42")||has("c1skip"))){
       if(ch2Open() && has("c2end")){ openPage("p97"); return false; }
       if(!(ch2Open() && has("c2deep"))){ openPage("p50"); return false; }
       toast("……その名は、いま 淵に あずけて あります。");
@@ -1191,6 +1275,8 @@ function doSearch(qstr, historyMode){
   if(hits.length===0){
     m.innerHTML=noResult(raw,nq)+adSlotHtml();
     if(historyMode!=="none"){
+      S.stat.z++;
+      haptic("miss");
       const sh=document.getElementById("stuck-hints");
       track("search_zero",{streak:missStreak,found:countVisited(),stuck:sh?1:0,milestone:sh?+sh.dataset.mi:-1});
     }
@@ -1206,6 +1292,7 @@ function doSearch(qstr, historyMode){
     m.innerHTML=html+adSlotHtml();
   }
   window.scrollTo(0,0);
+  if(historyMode!=="none") autoSave(); // 検索記録と調査の記録を残す
   return false;
 }
 function noResult(raw,nq){
@@ -1222,7 +1309,25 @@ function noResult(raw,nq){
     ];
     line=fl[Math.floor(Math.random()*fl.length)];
   }
-  return '<div class="noresult"><div class="zero">0 件</div><p>「'+esc(raw)+'」 — '+line+'</p></div>'+stuckHtml();
+  return '<div class="noresult"><div class="zero">0 件</div><p>「'+esc(raw)+'」 — '+line+'</p>'+didYouMeanHtml(nq)+'</div>'+stuckHtml();
+}
+/* 「もしかして」: 打った言葉の中に、いま開けるページの検索語がまるごと入っているとき(「灰宮村 ダム 歴史」など)と、
+   読んだことのあるページの検索語の一部を打ったとき(読み返したい)だけ出す。まだ知らないページの名前は明かさない。 */
+function didYouMeanHtml(nq){
+  if(nq.length<2) return "";
+  const out=[];
+  Object.values(PAGES).forEach(p=>{
+    if(!p.keys||!pageAvailable(p)||(p.req&&!p.req(S))) return;
+    p.keys.forEach(k=>{
+      const nk=norm(k);
+      if(nk.length<2||nk===nq||out.some(x=>norm(x)===nk)) return;
+      const inQuery = nk.length>=3 && nq.includes(nk);
+      const reread = seen(p.id) && nq.length>=3 && nk.includes(nq);
+      if(inQuery||reread) out.push(k);
+    });
+  });
+  if(!out.length) return "";
+  return '<p class="dym">もしかして:'+out.slice(0,3).map(k=>'<span class="q" data-q="'+esc(k)+'">'+esc(k)+'</span>').join("　")+'</p>';
 }
 /* 0件が続いたら、いまの目標・次のヒント・手持ちの手がかりをその場に出す。
    ノートを開きに行かなくても、詰まったその場でヒントを開ける。 */
@@ -1272,6 +1377,7 @@ document.addEventListener("click",async e=>{
   const hash=await sha256hex(val);
   if(G.hashes.includes(hash)){
     track("gate_solved",{gate:g});
+    haptic("ok");
     flag(G.flag);
     toast(G.toast||"解錠しました");
     if(G.gives) G.gives.forEach(addKw);
@@ -1279,6 +1385,8 @@ document.addEventListener("click",async e=>{
     autoSave();
   }else{
     track("gate_wrong",{gate:g});
+    haptic("ng");
+    wrap.classList.remove("shake"); void wrap.offsetWidth; wrap.classList.add("shake");
     msg.textContent=G.wrongMsg||"……違うようです。";
     input.value="";
     input.focus();
@@ -1337,6 +1445,7 @@ function LANDING(){
   '<div class="biglogo">サグリ<b>検索</b></div><div class="tag">SAGURI SEARCH — 1974'+(ch2Open()&&has("c2e_kaname")?'–2026':'')+'</div>'+
   resumeHtml()+
   mail2Html()+
+  (CH2.owned&&!S.ending?'<div class="mailcard" style="margin-bottom:22px">'+ch2BoxHtml()+'</div>':'')+
   '<div class="mailcard">'+
   '<div class="from">From: 匿名 &lt;no-reply@saguri.example&gt;<br>Subject: たすけてほしい</div>'+
   '<p>突然のメールを許してください。あなたが「調べもの」が得意だと聞いて、これを送っています。</p>'+
@@ -2431,7 +2540,7 @@ body:s=>`
 源流:標高不明(測量隊が二度、測量値を書き忘れている)<br>
 備考:上流部に淵一か所。地元での呼び名は「${q("よびだし淵")}」。淵の手前に、立ち入る人へ氏名の記入を求める標識あり(設置者不明)。
 </div>
-<p class="note">台帳の更新は1974年以降ありません。2007年に一度「測量員一名、名簿から消える」と書き込まれ、抹消線が引かれています。</p>`});
+<p class="note">台帳の更新は1974年以降ありません。2007年に一度「測量員 ハヤ▓▓ 名簿から消える」と書き込まれ、抹消線が引かれています。名前の後ろ半分は、抹消線の下で読めません。</p>`});
 
 def({id:"p59",num:59,chapter:2,skin:"skin-2000s",
 title:"じゅんの山歩き日記 — 名無川の沢登り(※途中で引き返しました)",
@@ -2608,6 +2717,7 @@ body:s=>`
 <p>中にいたのは、作業着の若い男の人でした。胸の名札は、字の部分だけが白く抜けています。</p>
 <p class="say">『県の仕事で、名無川の源流を測りに来たんです。2007年の春でした。標高を野帳に書こうとしたら、数字のかわりに自分の名前が出てきて……書き終えたら、名前のほうがなくなっていました』</p>
 <p class="say">『ここでは「ふた」と呼ばれてます。することがないので、奥灰を測って<b>見取り図</b>を描きました。下の資料館に郵便で送ったんですが、届いたかどうか』</p>
+<p class="say">『自分の名字、川の言葉だった気がするんです。浅いところを、水が速く流れていく場所のこと。測量のときに、よくからかわれました。「お前の名字みたいな流れだな」って』</p>
 <p class="say">『測っていて気づいたんです。ここの家は、ただ並んでいるんじゃない。七の家を根もとにして、ほかの家がそこから放射状に並んでいる。扇を開いたみたいに』</p>
 ${tobira("二","かどのあかり")}`});
 
@@ -2644,7 +2754,7 @@ body:s=>`
 <p class="say">『弟は、その年の暮れに奥へ上げられた。九つじゃった。わたしは村に残って、村が沈むときに、ここへ上がってきた。あの子のそばに、おってやりたくてな』</p>
 <p class="say">『弟の名かね。……あの子が生まれたとき、丈夫に育つようにと、<b>犬にあやかって</b>付けた名じゃ。わたしが一番よう呼んだ。九つまで、毎朝な』</p>
 <p class="say">『じゃが、口には出せん。忌み名は、一生に二度しか口にせんもの。あずけるときと、返すときだけじゃ。それに、ここで口にしたら、窓の向こうのものに聞かれる』</p>
-<p class="say">『この写真の本物は、乾板いうガラスの板でな。父さまが、それを納めた箱の<b>裏書</b>に、家の者の名を書いとった。あれが残っとったら……』</p>
+<p class="say">『この写真の本物は、乾板いうガラスの板でな。父さまが、それを納めた箱の<b>裏書</b>に、家の者の名を書いとった。あれが残っとったら……弟の名も、わたしの名も、分かるじゃろうに。わたしも、もう長いこと、だれにも名を呼ばれとらん』</p>
 ${tobira("四","なをあむ")}`});
 
 def({id:"p68",num:68,chapter:2,skin:"skin-note",
@@ -2656,7 +2766,7 @@ snippet:"戸口の上に「五」。裏に、空っぽの犬小屋。",
 body:s=>`
 <h1>いの家</h1>
 <p>家の裏に、空っぽの犬小屋があります。土間では、腰の曲がったおじいさんが、藁で縄をなっています。</p>
-<p class="say">『わしは「いつ」。六条さまの家で、犬飼いをしとった。シロを仔犬から育てたのは、わしじゃ』</p>
+<p class="say">『わしは「いつ」。六条さまの家で、犬飼いをしとった。シロを仔犬から育てたのは、わしじゃ。村じゃ、犬を連れて歩いとるもんで、名字より先に犬のほうで呼ばれたもんよ』</p>
 <p class="say">『番いうのはな、名を置いた者しか継げん。シロは、淵で名を置いた犬じゃった。犬にも名はある。置けば、番になれる』</p>
 <p class="say">『……あんたも、置いてきたろう』</p>
 <p class="say">『裏の<b>シロの小屋</b>は、そのままにしてある。それと、六の家には近寄らんほうがええ。戸が、内側から引っかかれとる』</p>
@@ -2730,7 +2840,10 @@ body:s=>`
 <p class="say">『……ひめの、みぎわ。ああ、そう。そうでした。姫野汀』</p>
 <p>帳面の「1971」の字が、少しずつ濃くなっていきます。</p>
 <p class="say">『ありがとう。忌み名でなくても、呼ばれれば名は帰ってくるのね。……お礼に、覚えていることを話します』</p>
+<p class="say">『その前に、ひとつお願い。ほかの家の人たちも、みんな名を置いたまま忘れています。資料館の記録や、あの人たち自身の話の中に、きっと名のかけらが残っている。見つけたら、窓に打って、呼んであげて。<b>六の家のものだけは、呼ばないで</b>』</p>
+<p style="font-size:12.5px;color:var(--ink-soft)">調査ノートに「呼んだ名」の欄ができました。</p>
 <p class="say">『わたしの遺稿、書くたびに段落が消えたでしょう。消えた段落は、なくなったのではありません。窓の向こうに<b>あずけられて</b>いるはず。向こうへ行くことがあったら、探してみて』</p>
+<p class="say">『名が戻ったら、遺稿の続きが一行だけ浮かびました。忘れないうちに言っておきます。<b>${RESIDENT_LINE.hi}</b>』</p>
 <p class="say">『それから、要さんのこと。この村では、本当の名は<b>過去帳</b>にだけ書きました。お寺の、亡くなった人の名を記す帳面です。村が沈むとき、お寺のものは石の櫃に納めて、社の石段の下に埋めたと聞きました』</p>`});
 
 def({id:"p73",num:73,chapter:2,skin:"skin-gov",
@@ -2750,7 +2863,7 @@ body:s=>`
 <g font-size="10" fill="currentColor" text-anchor="middle" opacity=".7"><text x="4" y="122">犬小屋</text><text x="4" y="136">▒骨</text><text x="296" y="122">(なし)</text><text x="296" y="136">▒骨</text><text x="150" y="112">霧で測れず</text></g>
 </svg>
 <p>図の余白の書き込み:「要の家を根もとに、家が扇の骨のように並ぶ。外側の太い二本の骨の位置には家がない。片方には犬小屋、片方には何もない。骨のあいだの紙にあたるところは、霧で測れない」</p>
-<p class="note">学芸員注:外側の骨の呼び名は、鉛筆がかすれて読めません。差出人に心当たりのある方は、ご連絡ください。</p>`});
+<p class="note">学芸員注:外側の骨の呼び名は、鉛筆がかすれて読めません。野帳の裏の記名欄には「▓瀬 透」とあり、名字の一字目だけが擦り切れています。差出人に心当たりのある方は、ご連絡ください。</p>`});
 
 def({id:"p74",num:74,chapter:2,skin:"skin-note",
 title:"シロの小屋",
@@ -2762,7 +2875,7 @@ body:s=>`
 <h1>シロの小屋</h1>
 <p>いの家の裏の犬小屋は、からっぽでした。敷き藁はまだ新しく、白い毛が何本か残っています。</p>
 <p>板壁に、墨で書いた一覧があります。</p>
-<div class="c2q">番 次第<br>初代 シロ  昭和六年 名ヲ置ク<br>二代 ${has("c2e_tsugu")?esc(S.playerName||"")+"  令和八年 名ヲ置ク":"＿＿＿＿"}</div>
+<div class="c2q">番 次第<br>初代 シロ  昭和六年 名ヲ置ク  仔犬ヨリ育テ 五郎<br>二代 ${has("c2e_tsugu")?esc(S.playerName||"")+"  令和八年 名ヲ置ク":"＿＿＿＿"}</div>
 <p>${S.ending==="kaesu"?"シロは、あなたが名を返した夜に、番を降りて山へ駆けていったそうです。":"シロは、いまも下の湖の底で眠っているそうです。あなたがわすれてくれたので、しずかに。"}</p>
 <p>${has("c2e_tsugu")?"二代目の欄の墨は、まだ乾ききっていません。":"二代目の欄は空いたまま。墨壺のふたが、開けっぱなしになっています。"}</p>`});
 
@@ -2880,7 +2993,8 @@ body:s=>S.ending==="kaesu"?`
 <p>2007年の春から、記憶がない。……と書きかけて、やめた。記憶はある。ただ、それが現実のことだったと書く自信がない。</p>
 <p>山の上の、表札のない家にいた。三番目の家だ。隣の四番目の家に、小柄なおばあさんがいた。毎朝、沢に向かって誰かの名を呼びかけて、二音目で口をつぐむ。「い、ぬ……」。それ以上は決して言わなかった。犬を呼んでいるのだと思っていた。いまは違うと思う。</p>
 <p>「四十四番目」という言葉を、最近ネットで見かける。もしあなたがそれなら、ひとつだけ。あの家の主に名前を返してやれる人がいるとしたら、それは、彼の名を毎朝呼んでいた人と同じくらい、彼のことを知った人だ。</p>
-<p>妹は元気だ。録音は、ちゃんと届いていた。</p>`:`
+<p>妹は元気だ。録音は、ちゃんと届いていた。</p>
+<p>もうひとつ。あの家にいたあいだ、姫野という先生の原稿の一行を、なぜか毎晩思い出していた。書き留めておく。「${RESIDENT_LINE.mi}」</p>`:`
 <div class="banner">兄を探しています|有村美咲</div>
 <h1>2026年の近況</h1>
 <div class="blogmeta">2026/12/02</div>
@@ -2904,7 +3018,7 @@ body:s=>`
 <p>〔三〕要の名は、もう長いあいだ誰にも呼ばれていない。いずれ削りきられる。そのとき帳面は、番ひとりでは支えきれない。</p>
 <p>〔四〕忌み名は、正しく呼ばれたとき、持ち主に帰る。帰った名は、もう喰えない。呼ぶのは一度でいい。何度も呼べば薄くなるのは、神の名も人の名も同じである。</p>
 </div>
-<p style="font-size:12px;color:var(--ink-soft)">保管庫注:五つ目の段落は、まだ書かれていません。</p>`});
+<p style="font-size:12px;color:var(--ink-soft)">保管庫注:五つ目の段落は、まだ書かれていません。${has("c2deep")?"書き手は、奥灰の住人たちがひとりずつ名を呼ばれるのを待っている、と伝言を残しています。":""}</p>`});
 
 def({id:"p82",num:82,chapter:2,skin:"skin-bbs",
 title:"【御津川】灰宮村について知ってることを書くスレ6【サグリ】|オカルト超常現象板",
@@ -2937,7 +3051,7 @@ snippet:"骨と骨のあいだに張られた紙。村の人が互いを呼ん�
 body:s=>`
 <h1>地紙</h1>
 <p>骨と骨のあいだに張られた紙。扇の、絵や字を書く部分です。</p>
-<p>名預り帳の地紙には、四十三の家の、ふだんの呼び名がびっしり書かれています。「相川のばあちゃん」「浅利んとこの坊」「神谷の若旦那」……忌み名ではなく、村の人が互いを呼んでいた名です。</p>
+<p>名預り帳の地紙には、四十三の家の、ふだんの呼び名がびっしり書かれています。「相川のばあちゃん」「浅利んとこの坊」「神谷の若旦那」「犬連れの五郎さ(青柳)」……忌み名ではなく、村の人が互いを呼んでいた名です。</p>
 <p>${S.ending==="kaesu"?"呼び名の墨は、どれも新しく見えます。名を返されて下へ帰った人たちが、いまもどこかで呼ばれているからでしょう。":"呼び名の墨は、ところどころ薄れています。だれにも呼ばれなくなった名から、かじられたあとがあります。"}</p>
 <p>地紙の端、六条家のところに、ひとつだけ子どもの字の書き込みがあります。「ねえさま」。その隣の欄は、かじりとられて穴が開いています。</p>`});
 
@@ -3222,10 +3336,10 @@ body:s=>{
   return `
 <h1>七つの家 その後</h1>
 <p><b>ひの家</b> —— ${has("c2_himeno")?"名を呼ばれた姫野汀は、帳面に「1971」の続きを書きはじめました。こんどは、字が薄くなりません。":"「ひと」は、いまも自分の名を思い出せません。窓の外で、だれかが彼女の名を打ってくれるのを、待っています。"}</p>
-<p><b>ふの家</b> —— ${home?"測量員は、名を取り戻して下山しました。資料館の見取り図の差出人の欄に、その名が書き足されています。":"「ふた」は、見取り図の差出人の欄に名前を書ける日を待っています。"}</p>
-<p><b>みの家</b> —— ${S.ending==="kaesu"?"有村圭一は、もうここにはいません。2026年、ブログを再開しました。":home?"眠っていた男の人は、帳面がほどけた朝、湖畔で目を覚ましました。第一声は「録音、届いたか」。":"「み」は、いまも眠っています。妹の夢の中で、ときどき寝言を言います。"}</p>
-<p><b>よの家</b> —— 弟の名が呼ばれた朝、「よ」は沢に向かって、はじめて最後まで、その名を呼びました。</p>
-<p><b>いの家</b> —— 「いつ」は、${home?"シロの小屋の藁を、新しいものに替えました。シロが、むの家の戸口にいるからです。":"シロの小屋の藁を、いつ帰ってきてもいいように、毎朝替えています。"}</p>
+<p><b>ふの家</b> —— ${has("c2n_fu")?"早瀬透は、名を取り戻して下山しました。資料館の見取り図の差出人の欄に、その名が書き足されています。いまは県の河川課で、名無川の台帳を書き直しています。":home?"測量員は、帳面がほどけた朝に下山しました。けれど自分の名字を思い出せず、見取り図の差出人の欄は空いたままです。":"「ふた」は、見取り図の差出人の欄に名前を書ける日を待っています。"}</p>
+<p><b>みの家</b> —— ${S.ending==="kaesu"?"有村圭一は、もうここにはいません。2026年、ブログを再開しました。":has("c2n_mi")?"名を呼ばれた有村圭一は、目を覚まして下山しました。湖畔で妹に会ったときの第一声は「録音、届いたか」。":home?"眠っていた男の人は、帳面がほどけた朝、湖畔で目を覚ましました。自分の名前は、まだ言えません。":"「み」は、いまも眠っています。妹の夢の中で、ときどき寝言を言います。"}</p>
+<p><b>よの家</b> —— 弟の名が呼ばれた朝、${has("c2n_yo")?"ふみは":"「よ」は"}沢に向かって、はじめて最後まで、その名を呼びました。${has("c2n_yo")?"弟は、ちゃんと「ねえさま」と返事をしたそうです。":""}</p>
+<p><b>いの家</b> —— ${has("c2n_i")?"青柳五郎":"「いつ」"}は、${home?"シロの小屋の藁を、新しいものに替えました。シロが、むの家の戸口にいるからです。":"シロの小屋の藁を、いつ帰ってきてもいいように、毎朝替えています。"}</p>
 <p><b>むの家</b> —— ${home?"戸は閉じられ、戸口に白い犬が伏せています。内側から引っかく音は、もうしません。":"戸は半分開いたまま。けれど、背の高い影は、もう窓に近づいてきません。"}</p>
 <p><b>なの家</b> —— ${e==="tsugu"?"綴じ目に、犬千代と、あなた。":e==="kaname"?"空き家になりました。机の上に、閉じた扇がひとつ。":"綴じ目に、犬千代がひとり。ときどき、名を呼ばれるのを楽しみに、窓を見上げています。"}</p>`}});
 
@@ -3265,12 +3379,152 @@ body:s=>{
 <p style="font-size:15px;letter-spacing:.5em">おかえり</p>
 <p class="cr-h">灰宮村 第二章 —— 四十四番目の名</p>
 <p style="font-size:13px">第二章 全${order.length}ページ/発見:${found}ページ<br>探索者:${nm}</p>
+${statsHtml()}
 <p style="font-size:13px;line-height:2.2;margin-top:18px">名前は、帰る場所。<br>だれかに呼ばれているかぎり、<br>名は、だれにも喰われません。<br><b>きょう、だれかの名前を呼んであげてください。</b></p>
 <p class="cr-h" style="font-size:14px">第二章 発見記録</p>
 <div class="kw-index">${list}</div>
 <p style="font-size:12px;color:var(--ink-soft)">◇の残りは、まだ窓の向こうに。ほかの結末(${q("名を取り戻す")}/${q("番を継ぐ")}/${q("要に名を返す")})も読めます。</p>
+<p style="font-size:12.5px;margin-top:14px">${residentsCalled()>=RESIDENTS.length?"奥灰の五人の名を、すべて呼びました。姫野汀の遺稿に、"+q("五つ目の段落")+"が書きこまれています。":"奥灰には、まだ名を呼ばれていない人がいます(呼んだ名 "+residentsCalled()+"/"+RESIDENTS.length+")。五人すべての名を呼ぶと、姫野汀の遺稿の、五つ目の段落が読めます。"}</p>
 </div>`}});
 
+
+
+/* =========================================================
+   第二章 やりこみ「名を呼ぶ」(記録番号のないページ。TOTAL には数えない)
+   奥灰の五つの家の住人の、本当の名を資料と本人の話から推して、窓に打つ。
+   五人とも呼んで結末を選ぶと、姫野汀の遺稿の「五つ目の段落」が読める。
+   ========================================================= */
+const RESIDENT_LINE={
+  hi:"〔五〕名を喰うものから名を守るすべは、ひとつしかない。",
+  fu:"だれかの名を、呼びつづけることである。",
+  yo:"呼ぶ声が絶えたとき、名は喰われるのではない。まず、帰り道を忘れるのだ。",
+  mi:"呼ぶ者がいるかぎり、名は水の底でも、窓の向こうでも、帰り道を覚えている。",
+  i:"だから帳面をほんとうに守っているのは、番でも要でもない。"
+};
+/* 呼んだかどうか。第一章で名を返した人には有村圭一はもう下にいるので、ブログ(p80)で一行を受け取れば呼んだことにする */
+const RESIDENTS=[
+  {k:"hi",house:"ひの家",name:"姫野汀",done:()=>has("c2_himeno")},
+  {k:"fu",house:"ふの家",name:"早瀬透",done:()=>has("c2n_fu")},
+  {k:"mi",house:"みの家",name:"有村圭一",done:()=>S.ending==="kaesu"?seen("p80"):has("c2n_mi")},
+  {k:"yo",house:"よの家",name:"六条ふみ",done:()=>has("c2n_yo")},
+  {k:"i", house:"いの家",name:"青柳五郎",done:()=>has("c2n_i")}
+];
+function residentsCalled(){ return RESIDENTS.filter(r=>r.done()).length; }
+/* 調査ノートの「呼んだ名」。奥灰に入ってから出す */
+function residentsNoteHtml(){
+  if(!ch2Open()||!has("c2_himeno")) return "";
+  const rows=RESIDENTS.map(r=>'<div>'+r.house+' —— '+(r.done()?'<b>'+r.name+'</b>':'<span style="color:var(--ink-soft)">(まだ呼んでいない)</span>')+'</div>').join("")+
+    '<div style="color:var(--shu)">むの家 —— 呼んではいけない</div>';
+  return '<h4>呼んだ名 '+residentsCalled()+'/'+RESIDENTS.length+'</h4><div class="foundlist">'+rows+'</div>';
+}
+/* 遺稿の五つ目の段落。まだ受け取っていない行は塗りつぶす */
+function fifthParagraphHtml(){
+  return ["hi","fu","yo","mi","i"].map(k=>{
+    const r=RESIDENTS.find(x=>x.k===k);
+    return r.done()?RESIDENT_LINE[k]:'<span style="color:var(--ink-soft)">'+"▓".repeat(Math.min(18,RESIDENT_LINE[k].length))+'</span>';
+  }).join("");
+}
+/* 調査の記録(第二章の最後と、五つ目の段落で出す) */
+function statsHtml(){
+  const st=S.stat||{};
+  const hints=Object.keys(S.hintUnlocked||{}).length;
+  return '<p style="font-size:12.5px;line-height:2.1;margin-top:10px">窓に打った言葉 '+(st.q||0)+' 回/そのうち0件 '+(st.z||0)+' 回<br>開いたヒント '+hints+'/呼んだ名 '+residentsCalled()+'/'+RESIDENTS.length+'</p>';
+}
+function callPage(o){
+  def(Object.assign({chapter:2,bonus:true,skin:"skin-note",
+    onOpen:(first)=>{ if(first){ flag(o.flag); track("name_called",{who:o.k,found:residentsCalled()}); } }},o));
+}
+
+callPage({id:"n_fu",k:"fu",flag:"c2n_fu",
+title:"ふの家 — 名を呼ぶ",
+url:"saguri://oku/2/name",
+keys:["早瀬透","はやせとおる","早瀬 透","速瀬透","速瀬 透"],
+req:s=>has("c2deep")&&seen("p65"),
+snippet:"窓にその名を打つと、ふの家の測量員が、ポールを取り落とした。",
+body:s=>`
+<h1>ふの家 — 名を呼ぶ</h1>
+<p>窓にその名を打つと、ふの家の土間で、測量用のポールが倒れる音がしました。</p>
+<p class="say">『……はやせ。早瀬、透。そうだ、早瀬です。浅くて速い流れの、早瀬』</p>
+<p>胸の名札の白く抜けていたところに、少しずつ字が浮かんできます。</p>
+<p class="say">『あの日、源流の標高を書こうとしたら、名前が出てきたって言ったでしょう。あれ、書いたんじゃなくて、<b>取られた</b>んです。名前を書く欄のない紙に、名前を書いた者から持っていかれる。この沢はそういう場所でした』</p>
+<p class="say">『お礼に。野帳の最後のページに、どこで覚えたのか分からない一行がありました。姫野っていう先生の字に似ています。「<b>${RESIDENT_LINE.fu}</b>」』</p>
+<p style="font-size:12.5px;color:var(--ink-soft)">五つ目の段落の一行を受け取りました。(呼んだ名 ${residentsCalled()}/${RESIDENTS.length})</p>`});
+
+callPage({id:"n_mi",k:"mi",flag:"c2n_mi",
+title:"みの家 — 名を呼ぶ",
+url:"saguri://oku/3/name",
+keys:["有村圭一","ありむらけいいち","有村 圭一"],
+req:s=>has("c2deep")&&seen("p66")&&S.ending!=="kaesu",
+snippet:"窓にその名を打つと、みの家で眠っていた男が、目を開けた。",
+body:s=>`
+<h1>みの家 — 名を呼ぶ</h1>
+<p>窓にその名を打つと、みの家の板の間で、眠っていた男の人が、はっきりと目を開けました。</p>
+<p class="say">『……有村。有村圭一。妹は、美咲。美咲だ』</p>
+<p>男の人は起き上がって、取材ノートをめくりました。何も書いていなかった頁に、十九年ぶんの日付が、一行ずつ浮かんできます。</p>
+<p class="say">『ずっと、だれかに呼ばれてる気がしてたんだ。毎年、同じ日に。……そうか、あいつ、ブログを続けてたのか』</p>
+<p class="say">『記者の癖でな、夢の中で聞いた言葉もメモしてた。姫野先生の声だったと思う。「<b>${RESIDENT_LINE.mi}</b>」』</p>
+<p style="font-size:12.5px;color:var(--ink-soft)">五つ目の段落の一行を受け取りました。(呼んだ名 ${residentsCalled()}/${RESIDENTS.length})</p>`});
+
+callPage({id:"n_yo",k:"yo",flag:"c2n_yo",
+title:"よの家 — 名を呼ぶ",
+url:"saguri://oku/4/name",
+keys:["六条ふみ","ろくじょうふみ","六条 ふみ","ふみ"],
+req:s=>has("c2deep")&&seen("p67"),
+snippet:"窓にその名を打つと、よの家の縁側で、おばあさんが写真を取り落とした。",
+body:s=>`
+<h1>よの家 — 名を呼ぶ</h1>
+<p>窓にその名を打つと、よの家の縁側で、おばあさんが写真を膝から取り落としました。</p>
+<p class="say">『……ふみ。ああ、ふみじゃ。わたしの名じゃ』</p>
+<p>おばあさんは、しばらく両手で顔をおおっていました。</p>
+<p class="say">『最後にこの名を呼んだんは、弟じゃった。奥へ上げられる朝にな、「ふみねえさま、行ってまいります」。あの子は、わたしを名で呼んでくれた、最後の人じゃ』</p>
+<p class="say">『……${has("c2call")?"あんたが、弟の名を呼んでくれたんじゃな。綴じ目のほうで、あの子が笑うとる声がした。九つの冬と、同じ声じゃった":"弟の名は、まだ言えん。じゃが、あんたならきっと見つけてくれる。あの子はな、生まれた年も、名も、犬にゆかりがあるんよ"}』</p>
+<p class="say">『姫野先生がここにおったころ、縁側でよう話してくれた言葉がある。「<b>${RESIDENT_LINE.yo}</b>」。……そのとおりじゃった』</p>
+<p style="font-size:12.5px;color:var(--ink-soft)">五つ目の段落の一行を受け取りました。(呼んだ名 ${residentsCalled()}/${RESIDENTS.length})</p>`});
+
+callPage({id:"n_i",k:"i",flag:"c2n_i",
+title:"いの家 — 名を呼ぶ",
+url:"saguri://oku/5/name",
+keys:["青柳五郎","あおやぎごろう","青柳 五郎","五郎"],
+req:s=>has("c2deep")&&seen("p68"),
+snippet:"窓にその名を打つと、いの家のおじいさんが、縄をなう手を止めた。",
+body:s=>`
+<h1>いの家 — 名を呼ぶ</h1>
+<p>窓にその名を打つと、いの家の土間で、おじいさんが縄をなう手を止めました。</p>
+<p class="say">『……青柳の、五郎。犬連れの五郎さ。ははあ、久しぶりに聞いたわ』</p>
+<p>おじいさんは、裏の犬小屋のほうを見ました。</p>
+<p class="say">『シロはな、名を置くとき、淵に向かって一声だけ吠えた。あれが、あいつの名の置き方じゃった。わしは、それを横で聞いとった。だから、あいつの名を覚えとるのは、この世でわしだけじゃ。……教えてはやらんぞ。あいつの名は、あいつのもんじゃ』</p>
+<p class="say">『五人目の一行、言うてやろうか。姫野先生が、シロの頭をなでながら言うとった。「<b>${RESIDENT_LINE.i}</b>」。その先は、先生も言わんかった。あんたが書け、いうことじゃろう』</p>
+<p style="font-size:12.5px;color:var(--ink-soft)">五つ目の段落の一行を受け取りました。(呼んだ名 ${residentsCalled()}/${RESIDENTS.length})</p>`});
+
+def({id:"n_go",chapter:2,bonus:true,skin:"skin-uni",
+title:"姫野汀 遺稿「名を喰うものについて」五つ目の段落|SAGURI SEARCH 保管庫",
+url:"saguri://mado/himeno/5",
+keys:["五つ目の段落","遺稿 五つ目の段落","五つめの段落","第五段落","五つ目"],
+req:s=>has("c2end")&&residentsCalled()>=RESIDENTS.length,
+snippet:"最後まで書かれなかった段落。五人の住人が、一行ずつ覚えていた。",
+onOpen:(first)=>{ if(first){ flag("c2true"); track("true_ending",{type:c2End()}); } },
+after:(first)=>{ if(first) showVeil('<div class="vtx">よんで くれて<br><br>ありがとう</div>',"目をあける"); },
+body:s=>{
+  const e=c2End(), nm=c2nm();
+  const scene = e==="tsugu"
+    ? "綴じ目のそばで、あなたと犬千代が、窓の外から届く名を数えています。一日に何百もの名が打たれ、そのどれもが、だれかに呼ばれています。犬千代が言います。『番いうのは、こういう 仕事じゃったんじゃな』。"
+    : e==="kaname"
+    ? "閉じた窓の外、湖畔の道を、白い犬と九つの男の子が歩いています。道の先で、腰の曲がったおばあさんが手を振っています。男の子が走りだします。『ふみねえさま』。"
+    : "綴じ目に、犬千代がひとり。けれど、ひとりではありません。よの家から、ふみが毎朝、石段を上ってきて、弟の名を一度だけ呼びます。犬千代は、そのたびに『はい』と返事をします。";
+  return `
+<h1>遺稿「名を喰うものについて」——五つ目の段落</h1>
+<p class="note">奥灰の五人が一行ずつ覚えていた言葉を、順に綴じました。</p>
+<div class="abst"><p>${fifthParagraphHtml()}<b>名を呼ぶ人である。</b></p></div>
+<p style="font-size:12.5px;text-align:right;font-family:var(--serif)">——姫野汀(一九七一年に書きはじめ、二〇二六年に、${nm}の手を借りて書き終える)</p>
+<h2>その後</h2>
+<p>${scene}</p>
+<p>ひの家では、姫野汀が帳面に最後の一行を書き足しました。字は、もう薄くなりません。</p>
+<div class="credits" style="margin-top:26px">
+<p class="cr-h" style="font-size:16px">完全調査 —— 灰宮村 第二章</p>
+<p style="font-size:13px">探索者:${nm}</p>
+${statsHtml()}
+<p style="font-size:13px;line-height:2.2;margin-top:14px">名を喰うものから名を守るすべは、ひとつしかない。<br><b>きょう、だれかの名前を呼んであげてください。</b><br>最後まで遊んでくださって、ありがとうございました。</p>
+</div>`}});
 
 /* =========================================================
    MILESTONES (guaranteed progression + 3-step hints)
@@ -3340,7 +3594,9 @@ MILESTONES.push(
 {chapter:2,done:()=>seen("p92"),goal:"【現実検索】要の忌み名を突き止め、窓に打つ。",
  hints:["過去帳には「▓千代」、親骨には「▓▓代」。よの家のおばあさんの言葉と、写真乾板の「裏書」、有村兄妹の2026年のブログも手がかりです。","犬にあやかって付けた幼名で、二字目と三字目が「千代」。現実の検索エンジンで「幼名 犬 千代」などと調べると、戦国武将の幼名が見つかります。","忌み名は「犬千代(いぬちよ)」。検索窓に「犬千代」と打ちます。"]},
 {chapter:2,done:()=>has("c2end"),goal:"選ぶ。名を取り戻すか、番を継ぐか、要に名を返すか。",
- hints:["「よびな」のページで、三つのうちひとつを選びます。","選んだあとも、ほかの結末は検索で読めます。","選び終えたら、家に帰ってきた人がいう言葉を検索してください。(「ただいま」)"]}
+ hints:["「よびな」のページで、三つのうちひとつを選びます。","選んだあとも、ほかの結末は検索で読めます。","選び終えたら、家に帰ってきた人がいう言葉を検索してください。(「ただいま」)"]},
+{chapter:2,done:()=>has("c2true"),goal:"【やりこみ】奥灰の五つの家の人の名を呼び、姫野汀の遺稿の「五つ目の段落」を読む。",
+ hints:["姫野汀のように、名を呼ばれた人は名を取り戻します。家の人の話と、資料館や百科事典の記録を照らし合わせてください。調査ノートの「呼んだ名」で、残りが分かります。","ふの家は河川台帳の「ハヤ▓▓」、見取り図の「▓瀬 透」、本人の言う川の言葉。みの家は第一章の記者(第一章で名を返した人は、2026年のブログへ)。よの家は写真乾板の裏書の長女。いの家は地紙の「犬連れの五郎さ」。","「早瀬透」「有村圭一」「六条ふみ」「青柳五郎」と検索します。五人とも呼んだら「五つ目の段落」と検索してください。"]}
 );
 
 /* ---------- veil ---------- */
@@ -3376,11 +3632,7 @@ function closeVeil(){
       const code=localStorage.getItem("hainomiya_save");
       if(code&&code.startsWith("HAINOMIYA-")){
         const data=JSON.parse(decodeURIComponent(escape(atob(code.slice(10)))));
-        if(data.v&&Object.keys(data.v).length>0){
-          S.visited=data.v||{}; S.flags=data.f||{}; S.keywords=data.k||[];
-          S.yamainu=data.y||0; S.playerName=data.n||""; S.ending=data.e||""; S.newKw={}; S.hintUnlocked=data.h||{}; S.qlog=data.ql||[];
-          S.milestoneDone=[]; checkMilestones(true);
-        }
+        if(data.v&&Object.keys(data.v).length>0) applySaveData(data);
       }
     }catch(e){}
   }
