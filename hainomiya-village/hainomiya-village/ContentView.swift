@@ -45,7 +45,9 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
     private var webView: WKWebView!
     private let htmlURL: URL?
     private var inlineAd: InlineAdSlotController?
-    private static let saveKey = "hainomiya_save"
+    private static let saveKey = SaveSync.key
+    /// iCloud のしおり。iCloud の権限がない・サインインしていないときは、この端末の中だけで動く(害はない)。
+    private let cloud = NSUbiquitousKeyValueStore.default
 
     init(htmlURL: URL?) {
         self.htmlURL = htmlURL
@@ -68,6 +70,7 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         contentController.add(self, name: "openURL")
         contentController.add(self, name: "chapter2")
         contentController.add(self, name: "haptic")
+        contentController.add(self, name: "shareSave")
         let config = WKWebViewConfiguration()
         config.userContentController = contentController
         config.mediaTypesRequiringUserActionForPlayback = []
@@ -99,6 +102,12 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         let store = ChapterStore.shared
         store.onChange = { [weak self] in self?.pushChapter2State() }
         store.start()
+
+        // 入れ直した直後などは、iCloud のしおりが起動よりあとに届く。まだ何も見つけていなければ、それで続きから始める。
+        NotificationCenter.default.addObserver(forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification, object: cloud, queue: .main) { [weak self] _ in
+            self?.adoptLateCloudSave()
+        }
+        cloud.synchronize()
 
         // 日付またはインターバルが変わっている可能性があるので、前面に戻るたびに状態を送り直す。
         NotificationCenter.default.addObserver(forName: UIApplication.didBecomeActiveNotification, object: nil, queue: .main) { [weak self] _ in
@@ -158,13 +167,39 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
     func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
         pushAdStatus()
         pushChapter2State()
-        if let savedCode = UserDefaults.standard.string(forKey: Self.saveKey), !savedCode.isEmpty {
-            let safe = savedCode
-                .replacingOccurrences(of: "\\", with: "\\\\")
-                .replacingOccurrences(of: "'", with: "\\'")
-            webView.evaluateJavaScript("nativeAutoRestore('\(safe)')")
+        // この端末と iCloud のしおりのうち、進んでいるほうで続きから
+        if let savedCode = SaveSync.pick(local: UserDefaults.standard.string(forKey: Self.saveKey),
+                                         cloud: cloud.string(forKey: Self.saveKey)) {
+            restore(savedCode)
         }
         webView.evaluateJavaScript("startAudioIfNeeded()")
+    }
+
+    private func restore(_ code: String) {
+        let safe = code
+            .replacingOccurrences(of: "\\", with: "\\\\")
+            .replacingOccurrences(of: "'", with: "\\'")
+        webView.evaluateJavaScript("nativeAutoRestore('\(safe)')")
+    }
+
+    private func adoptLateCloudSave() {
+        let local = UserDefaults.standard.string(forKey: Self.saveKey)
+        guard let remote = cloud.string(forKey: Self.saveKey),
+              SaveSync.shouldAdoptLate(local: local, cloud: remote) else { return }
+        UserDefaults.standard.set(remote, forKey: Self.saveKey)
+        restore(remote)
+    }
+
+    /// しおりを共有シートで送る(メモ・メール・ファイルなど、好きな場所に保存できる)。
+    private func shareSave(_ text: String) {
+        let sheet = UIActivityViewController(activityItems: [text], applicationActivities: nil)
+        // iPad では、共有シートを画面の右上から出す
+        sheet.popoverPresentationController?.sourceView = view
+        sheet.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.maxX - 60, y: view.safeAreaInsets.top + 20, width: 1, height: 1)
+        sheet.completionWithItemsHandler = { [weak self] _, _, _, _ in
+            self?.webView.evaluateJavaScript("resumeAudio()")
+        }
+        present(sheet, animated: true)
     }
 
     // MARK: - WKUIDelegate
@@ -204,9 +239,15 @@ final class WebViewController: UIViewController, WKScriptMessageHandler, WKNavig
         case "saveState":
             if let code = message.body as? String {
                 UserDefaults.standard.set(code, forKey: Self.saveKey)
+                cloud.set(code, forKey: Self.saveKey)
             }
         case "clearSave":
+            // 「最初からやり直す」。iCloud のしおりも消す(ほかの端末で続きが出てこないように)
             UserDefaults.standard.removeObject(forKey: Self.saveKey)
+            cloud.removeObject(forKey: Self.saveKey)
+            cloud.synchronize()
+        case "shareSave":
+            if let text = message.body as? String { shareSave(text) }
         case "adSlot":
             // ページ内の広告枠の位置(ドキュメント座標)。visible=false か不正な値なら隠す。
             guard let dict = message.body as? [String: Any],

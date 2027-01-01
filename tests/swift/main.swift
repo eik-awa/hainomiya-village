@@ -113,5 +113,32 @@ do {
     check(AnalyticsEvent(messageBody: many)?.parameters.count == AnalyticsEvent.maxParameters, "パラメータは25個まで")
 }
 
+// --- SaveSync(この端末と iCloud のしおりの選び方) ---
+func saveCode(pages: Int, flags: Int) -> String {
+    var v: [String: Bool] = [:], f: [String: Bool] = [:]
+    for i in 0..<pages { v["p\(i)"] = true }
+    for i in 0..<flags { f["f\(i)"] = true }
+    let json = try! JSONSerialization.data(withJSONObject: ["v": v, "f": f, "n": "ためし"])
+    return "HAINOMIYA-" + json.base64EncodedString()
+}
+do {
+    let a = saveCode(pages: 10, flags: 3), b = saveCode(pages: 12, flags: 0), c = saveCode(pages: 10, flags: 5)
+    check(SaveSync.progress(of: a) == 10_003, "進み具合はページ数を優先して数える")
+    check(SaveSync.progress(of: "こわれた") == -1 && SaveSync.progress(of: nil) == -1, "読めないしおりは -1")
+    check(SaveSync.pick(local: a, cloud: b) == b, "iCloud のほうが進んでいれば iCloud")
+    check(SaveSync.pick(local: b, cloud: a) == b, "この端末のほうが進んでいればこの端末")
+    check(SaveSync.pick(local: a, cloud: c) == c, "ページ数が同じならフラグの多いほう")
+    check(SaveSync.pick(local: a, cloud: a) == a, "同じならこの端末")
+    check(SaveSync.pick(local: nil, cloud: a) == a, "入れ直して端末に無ければ iCloud")
+    check(SaveSync.pick(local: a, cloud: "こわれた") == a, "iCloud が壊れていればこの端末")
+    check(SaveSync.pick(local: nil, cloud: nil) == nil, "どちらも無ければ読み込まない")
+    check(SaveSync.shouldAdoptLate(local: nil, cloud: a), "まだ何も見つけていなければ、あとから届いた iCloud で始める")
+    check(SaveSync.shouldAdoptLate(local: saveCode(pages: 0, flags: 2), cloud: a), "ページ0なら置き換える")
+    check(!SaveSync.shouldAdoptLate(local: saveCode(pages: 1, flags: 0), cloud: b), "遊んでいる途中なら置き換えない")
+    check(!SaveSync.shouldAdoptLate(local: nil, cloud: saveCode(pages: 0, flags: 1)), "iCloud にもページが無ければ置き換えない")
+    // ページ(JS)の makeSave と同じ作り方(UTF-8 を base64)で、日本語の名前が入っていても読める
+    check(SaveSync.progress(of: saveCode(pages: 2, flags: 0)) == 2000, "日本語を含むしおりも読める")
+}
+
 print("Swift: \(passed) 件通過、\(failures) 件失敗")
 exit(failures == 0 ? 0 : 1)

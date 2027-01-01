@@ -9,7 +9,7 @@ npm test      # JS のテストのあと、Swift のテストも動かす
 ```
 
 - `npm run test:js`: 実物の `../index.html` を jsdom で読み込み、本物の検索・クリックで確かめる(ロジックの書き直しではない)。アプリ(WKWebView)の中として動かすときは、ネイティブへの `postMessage` を記録して確かめる。
-- `npm run test:swift`(`run-swift.sh`): `RewardLimiter.swift` と `AnalyticsEvent.swift` を、そのまま macOS 向けにコンパイルして動かす。広告や Firebase の SDK は要らない。
+- `npm run test:swift`(`run-swift.sh`): `RewardLimiter.swift`・`AnalyticsEvent.swift`・`SaveSync.swift` を、そのまま macOS 向けにコンパイルして動かす。広告や Firebase の SDK は要らない。
 
 このフォルダは Xcode が自動で取り込むフォルダ(`hainomiya-village/hainomiya-village/`)の外に置く。中に置くと `node_modules` がアプリに入ってしまう。
 
@@ -24,8 +24,9 @@ npm test      # JS のテストのあと、Swift のテストも動かす
 | `chapter2-purchase.test.js` | 第二章(買い切り)の出し分け: 未購入・結末前・しおりの改ざん・返金では開かない/購入・復元ボタンからアプリへ送る内容/公開しているブラウザ版では開けない |
 | `chapter2-playthrough.test.js` | 第二章を検索と合言葉で最後まで自動で遊び、50ページすべてに着く/各ページの検索語がゲーム内に書かれている/三つの結末/しおりからの再開。検索語をそのまま書かずに推して打ってもらうページは、`INFERRED` に手がかりの文と一緒に書く |
 | `chapter2-extras.test.js` | 名を呼ぶ(記録外のページ・総ページ数に数えない・名を返した人の有村)/五つ目の段落は五人と結末がそろうまで開かない/購入した人は広告枠なし・ヒントは広告を頼まない/第二章から始める(確かめてから・持っていない人には出ない)/ノートから購入と復元/もしかして/入力候補/調査の記録/振動/古いしおり |
+| `ux.test.js` | 検索結果は行のどこを押しても開く/発見の判子は初めてのときだけ/いまの目標の1行(押すとノート、設定で消せる、助け舟と重ねない)/文字の大きさ(次に開いても残る)/しおりの共有と、共有した文をそのまま貼っても開ける |
 | `review.test.js` | レビューのお願い: 【名前①】の目標の達成で `"milestone"` を1回だけ/ほかの目標・続きからの読み込み・ブラウザ版では頼まない/結末では今までどおり `"ending"` |
-| `swift/main.swift` | 回数制限(3回でインターバル、終わりの時刻、1日の上限、日付が変わると戻る、再起動しても残る)/計測の名前と値の整形 |
+| `swift/main.swift` | 回数制限(3回でインターバル、終わりの時刻、1日の上限、日付が変わると戻る、再起動しても残る)/計測の名前と値の整形/しおりの選び方(この端末と iCloud の進んでいるほう、あとから届いた iCloud は未発見のときだけ取り込む) |
 
 ## 計測のイベント(Firebase Analytics)
 

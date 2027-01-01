@@ -41,6 +41,12 @@
 - 調査ノートの「第二章・購入」欄から、いつでも購入と「購入を復元」ができる(第一章の途中でも)。
 - 機種変更・入れ直しで記録が消えた人のため、購入済みで結末前なら「第二章から始める」を出す。第一章の結末(名を返す/わすれる)を選び、ページ内で一度たしかめてから始める(フラグ `c1skip`)。
 
+## しおりの iCloud 同期(2027-01 追加)
+- 自動保存のしおりは、この端末(UserDefaults)と iCloud(NSUbiquitousKeyValueStore)の両方に書く。起動時は進んでいるほうを読む(`SaveSync.pick`)。
+- 入れ直した直後は iCloud が起動よりあとに届くので、この端末でまだ1ページも見つけていなければ、届いた記録で続きから始める。
+- 「最初からやり直す」は iCloud のしおりも消す。
+- 権限は `hainomiya-village/hainomiya-village.entitlements`(iCloud の key-value storage)。実機で動かすには、App ID に iCloud の機能が要る(Xcode の自動署名なら、Signing & Capabilities で iCloud → Key-value storage が有効になっていればよい)。
+
 ## 難易度の方針
 - 第一幕は導入として、次に調べる言葉に下線(タップで検索)を付ける。
 - 第二幕からは下線を減らし、読んだ文章から自分で言葉を選んで検索窓に打ってもらう。p63 でそのことを案内する。

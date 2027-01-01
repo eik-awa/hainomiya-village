@@ -449,6 +449,32 @@ body[data-phase="abyss"] #main{animation:sway 9s ease-in-out infinite}
 .c2note{font-size:12.5px;color:var(--ink-soft);margin:0}
 .mailcard.mail2{border-color:var(--shu)}
 .dym{margin-top:14px;font-size:13.5px}
+/* 検索結果: 行全体がリンク */
+.hit{cursor:pointer;margin:0 -12px 14px;padding:8px 12px 10px;border-radius:6px;transition:background .15s;touch-action:manipulation}
+.hit:hover,.hit:active{background:rgba(163,53,44,.06)}
+.hit .tl{color:var(--link);text-decoration:underline}
+.hit:hover .tl{color:var(--shu)}
+/* いまの目標の1行 */
+.goalbar{font-size:12.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:4px;padding:6px 12px;margin-bottom:14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goalbar b{color:var(--shu);font-weight:600;margin-right:8px;letter-spacing:.1em}
+.goalbar:hover{border-color:var(--shu)}
+/* 発見の判子 */
+.pageframe{position:relative}
+.foundstamp{position:absolute;top:44px;right:16px;z-index:5;pointer-events:none;border:2px solid var(--shu);color:var(--shu);border-radius:4px;padding:4px 10px 3px;font-family:var(--serif);font-size:15px;letter-spacing:.12em;text-align:center;line-height:1.2;background:rgba(255,255,255,.55);animation:stampin .5s cubic-bezier(.2,1.6,.4,1) both, stampout .8s ease 2.6s forwards}
+.foundstamp small{display:block;font-size:10px;letter-spacing:.4em}
+body[data-phase="deep"] .foundstamp,body[data-phase="abyss"] .foundstamp{background:rgba(0,0,0,.5)}
+@keyframes stampin{0%{opacity:0;transform:scale(2.2) rotate(-18deg)}60%{opacity:1;transform:scale(.92) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+@keyframes stampout{to{opacity:0;transform:scale(1) rotate(-8deg)}}
+#pagecount.bump{animation:bump .6s ease}
+@keyframes bump{0%{transform:none}30%{transform:scale(1.35);color:var(--shu)}100%{transform:none}}
+#pagecount{display:inline-block}
+/* 文字の大きさ */
+body[data-font="l"] #main,body[data-font="l"] #note>*:not(#noteclose){zoom:1.12}
+body[data-font="xl"] #main,body[data-font="xl"] #note>*:not(#noteclose){zoom:1.25}
+.prefrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;margin-bottom:8px}
+.prefrow span{min-width:9em;color:var(--ink-soft)}
+.prefbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:4px 12px;border-radius:16px;font-size:12.5px;cursor:pointer;touch-action:manipulation}
+.prefbtn.on{border-color:var(--shu);color:var(--shu);font-weight:600}
 .dym .q{margin:0 4px}
 .gatebox.shake{animation:shake .4s ease}
 @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
@@ -493,10 +519,12 @@ body[data-phase="abyss"] #main{animation:sway 9s ease-in-out infinite}
   <div id="note-found" class="foundlist"></div>
   <div id="note-names"></div>
   <div id="note-ch2"></div>
+  <h4>表示</h4>
+  <div id="note-prefs"></div>
   <h4>しおり(セーブ)</h4>
   <textarea id="savearea" class="savearea" spellcheck="false" placeholder="ここにしおりコードが出ます / 貼り付けて「開く」で再開"></textarea>
   <div class="noterow">
-    <button onclick="makeSave()">しおりを作る</button>
+    <button onclick="makeSave()">しおりを作って保存</button>
     <button onclick="loadSave()">しおりを開く</button>
   </div>
   <div class="noterow"><button onclick="hardReset()" style="color:var(--shu)">最初からやり直す</button></div>
@@ -656,6 +684,32 @@ function applyVolume(){
 function cycleVolume(){
   volLevel=(volLevel+1)%VOL_LEVELS.length;
   applyVolume();
+}
+/* 端末ごとの表示の設定(しおりには入れない)。font: 標準 m / 大 l / 特大 xl */
+const PREF={font:"m",goalbar:true};
+const FONT_LABELS={m:"標準",l:"大",xl:"特大"};
+function loadPrefs(){
+  try{ Object.assign(PREF,JSON.parse(localStorage.getItem("hainomiya_pref")||"{}")); }catch(e){}
+  if(!FONT_LABELS[PREF.font]) PREF.font="m";
+  applyPrefs();
+}
+function applyPrefs(){
+  document.body.dataset.font=PREF.font;
+  try{ localStorage.setItem("hainomiya_pref",JSON.stringify(PREF)); }catch(e){}
+  syncAdSlot();
+}
+function setPref(k,v){
+  PREF[k]=v; applyPrefs();
+  renderNote();
+  const gb=document.querySelector("#main .goalbar");
+  if(gb&&PREF.goalbar===false) gb.remove();
+}
+function prefsHtml(){
+  return '<div class="prefrow"><span>文字の大きさ</span>'+Object.keys(FONT_LABELS).map(k=>
+      '<button type="button" class="prefbtn'+(PREF.font===k?' on':'')+'" onclick="setPref(\'font\',\''+k+'\')">'+FONT_LABELS[k]+'</button>').join("")+'</div>'+
+    '<div class="prefrow"><span>検索画面の上に目標</span>'+
+      '<button type="button" class="prefbtn'+(PREF.goalbar!==false?' on':'')+'" onclick="setPref(\'goalbar\',true)">出す</button>'+
+      '<button type="button" class="prefbtn'+(PREF.goalbar===false?' on':'')+'" onclick="setPref(\'goalbar\',false)">出さない</button></div>';
 }
 function initVolume(){
   try{
@@ -924,12 +978,24 @@ function applySaveData(data){
 function makeSave(){
   const code=saveCode();
   document.getElementById("savearea").value=code;
+  const text="灰宮村(サグリ検索)のしおり\n"+code;
+  if(isNativeApp() && window.webkit.messageHandlers.shareSave){
+    try{ window.webkit.messageHandlers.shareSave.postMessage(text); toast("しおりを作成しました"); return; }catch(e){}
+  }
+  if(!isNativeApp() && navigator.share){
+    navigator.share({text:text}).then(()=>toast("しおりを作成しました")).catch(()=>copySave());
+    return;
+  }
+  copySave();
+}
+function copySave(){
   document.getElementById("savearea").select();
   try{document.execCommand("copy");toast("しおりを作成(コピー済み)");}catch(e){toast("しおりを作成しました");}
 }
 function loadSave(){
-  const raw=document.getElementById("savearea").value.trim();
-  if(!raw.startsWith("HAINOMIYA-")){toast("しおりコードが違うようです");return;}
+  const found=document.getElementById("savearea").value.match(/HAINOMIYA-[A-Za-z0-9+\/=]+/);
+  const raw=found?found[0]:"";
+  if(!raw){toast("しおりコードが違うようです");return;}
   try{
     const data=JSON.parse(decodeURIComponent(escape(atob(raw.slice(10)))));
     applySaveData(data);
@@ -1004,6 +1070,7 @@ function renderNote(){
   document.getElementById("note-bar").style.width=(n/TOTAL*100)+"%";
   document.getElementById("note-names").innerHTML=residentsNoteHtml();
   document.getElementById("note-ch2").innerHTML=noteCh2Html();
+  document.getElementById("note-prefs").innerHTML=prefsHtml();
   const order=Object.values(PAGES).filter(p=>p.num&&p.num<=TOTAL).sort((a,b)=>a.num-b.num);
   // 発見済みのページはタップで読み返せる
   document.getElementById("note-found").innerHTML=order.map(p=>{
@@ -1206,6 +1273,7 @@ function openPage(id, historyMode){
     '<div class="backrow"><span class="links"><span class="q" data-q="__back">← もどる</span><span class="q" data-q="__home">トップへ</span></span><span class="pagenum">'+(p.num?'記録 No.'+String(p.num).padStart(2,"0")+' / '+TOTAL:'記録外')+'</span></div>';
   window.scrollTo(0,0);
   if(first){
+    foundStamp(p);
     playAchievementSfx();
     haptic("found");
     if(p.num){
@@ -1219,6 +1287,18 @@ function openPage(id, historyMode){
   updateHud(); refreshPhase();
   if(p.after) p.after(first);
   autoSave();
+}
+
+/* 初めて開いたページに「発見」の判子を押す。記録番号のないページ(名を呼ぶ)は「呼名」 */
+function foundStamp(p){
+  const f=document.querySelector("#main .pageframe");
+  if(!f) return;
+  const st=document.createElement("div");
+  st.className="foundstamp";
+  st.innerHTML=p.num?'<small>発見</small>No.'+String(p.num).padStart(2,"0"):'<small>記録外</small>'+(p.id==="n_go"?"完":"呼名");
+  f.appendChild(st);
+  const pc=document.getElementById("pagecount");
+  if(pc){ pc.classList.remove("bump"); void pc.offsetWidth; pc.classList.add("bump"); }
 }
 
 /* ---------- search ---------- */
@@ -1273,7 +1353,8 @@ function doSearch(qstr, historyMode){
 
   const m=document.getElementById("main");
   if(hits.length===0){
-    m.innerHTML=noResult(raw,nq)+adSlotHtml();
+    const nr=noResult(raw,nq);
+    m.innerHTML=(nr.includes('class="stuckbox"')?'':goalBarHtml())+nr+adSlotHtml(); // 助け舟に目標が出るときは重ねない
     if(historyMode!=="none"){
       S.stat.z++;
       haptic("miss");
@@ -1282,10 +1363,10 @@ function doSearch(qstr, historyMode){
     }
   }else{
     lastHit();
-    let html='<div class="serp-meta">「'+esc(raw)+'」の検索結果 '+hits.length+'件 ('+(Math.random()*0.4+0.08).toFixed(2)+'秒)</div>';
+    let html=goalBarHtml()+'<div class="serp-meta">「'+esc(raw)+'」の検索結果 '+hits.length+'件 ('+(Math.random()*0.4+0.08).toFixed(2)+'秒)</div>';
     hits.forEach(p=>{
-      html+='<div class="hit">'+
-        '<div class="t"><span class="q" data-q="__open:'+p.id+'">'+esc(p.title)+'</span>'+(seen(p.id)?'<span class="badge">既読</span>':'')+'</div>'+
+      html+='<div class="hit" data-q="__open:'+p.id+'" role="link" tabindex="0">'+
+        '<div class="t"><span class="tl">'+esc(p.title)+'</span>'+(seen(p.id)?'<span class="badge">既読</span>':'')+'</div>'+
         '<div class="u">'+esc(p.url)+'</div>'+
         '<div class="s">'+p.snippet+'</div></div>';
     });
@@ -1328,6 +1409,14 @@ function didYouMeanHtml(nq){
   });
   if(!out.length) return "";
   return '<p class="dym">もしかして:'+out.slice(0,3).map(k=>'<span class="q" data-q="'+esc(k)+'">'+esc(k)+'</span>').join("　")+'</p>';
+}
+/* 検索画面の上の1行:いまの目標。タップで調査ノート(ヒント)を開く。設定で消せる */
+function goalBarHtml(){
+  if(PREF.goalbar===false) return "";
+  const mi=currentMilestoneIndex();
+  if(mi<0) return "";
+  const g=MILESTONES[mi].goal.replace(/<[^>]*>/g,"");
+  return '<div class="goalbar" data-q="__note" role="button" tabindex="0"><b>いまの目標</b>'+esc(g)+'</div>';
 }
 /* 0件が続いたら、いまの目標・次のヒント・手持ちの手がかりをその場に出す。
    ノートを開きに行かなくても、詰まったその場でヒントを開ける。 */
@@ -1406,6 +1495,10 @@ window.addEventListener("popstate",e=>{
   // 描画後に、そのページを離れたときのスクロール位置へ戻す
   const y=(st&&st.y)||0;
   if(y) requestAnimationFrame(()=>window.scrollTo({top:y,behavior:"instant"}));
+});
+/* キーボードでも、行全体のリンクと目標の1行を開けるように */
+document.addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ") && e.target.matches && e.target.matches(".hit[data-q],.goalbar[data-q]")){ e.preventDefault(); e.target.click(); }
 });
 /* Esc でノートを閉じる(PC) */
 document.addEventListener("keydown",e=>{
@@ -3636,7 +3729,7 @@ function closeVeil(){
       }
     }catch(e){}
   }
-  initVolume();
+  initVolume(); loadPrefs();
   goHome("replace"); updateHud(); refreshPhase();
   const now=new Date();
   if(now.getHours()===4&&now.getMinutes()===44){
