@@ -15,7 +15,18 @@
 		C2B6FA913015939200413053 /* debug-config.js in Resources */ = {isa = PBXBuildFile; fileRef = C2B6FA903015939200413053 /* debug-config.js */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		E7A10000000000000000000A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C2B6FA6B3015939100413053 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C2B6FA723015939100413053;
+			remoteInfo = "hainomiya-village";
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		E7A100000000000000000001 /* hainomiya-villageTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "hainomiya-villageTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2B6FA733015939100413053 /* hainomiya-village.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "hainomiya-village.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		C2B6FA813015939200413053 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = index.html; path = ../index.html; sourceTree = "<group>"; };
 		C2B6FA903015939200413053 /* debug-config.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "debug-config.js"; path = "../debug-config.js"; sourceTree = "<group>"; };
@@ -32,6 +43,11 @@
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
+		E7A100000000000000000002 /* hainomiya-villageTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "hainomiya-villageTests";
+			sourceTree = "<group>";
+		};
 		C2B6FA753015939100413053 /* hainomiya-village */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
@@ -43,6 +59,13 @@
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
+		E7A100000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C2B6FA703015939100413053 /* Frameworks */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -61,6 +84,7 @@
 			isa = PBXGroup;
 			children = (
 				C2B6FA753015939100413053 /* hainomiya-village */,
+				E7A100000000000000000002 /* hainomiya-villageTests */,
 				C2B6FA813015939200413053 /* index.html */,
 				C2B6FA903015939200413053 /* debug-config.js */,
 				C2B6FA743015939100413053 /* Products */,
@@ -71,6 +95,7 @@
 			isa = PBXGroup;
 			children = (
 				C2B6FA733015939100413053 /* hainomiya-village.app */,
+				E7A100000000000000000001 /* hainomiya-villageTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -104,6 +129,29 @@
 			productReference = C2B6FA733015939100413053 /* hainomiya-village.app */;
 			productType = "com.apple.product-type.application";
 		};
+		E7A100000000000000000003 /* hainomiya-villageTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E7A100000000000000000007 /* Build configuration list for PBXNativeTarget "hainomiya-villageTests" */;
+			buildPhases = (
+				E7A100000000000000000004 /* Sources */,
+				E7A100000000000000000005 /* Frameworks */,
+				E7A100000000000000000006 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E7A10000000000000000000B /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				E7A100000000000000000002 /* hainomiya-villageTests */,
+			);
+			name = "hainomiya-villageTests";
+			packageProductDependencies = (
+			);
+			productName = "hainomiya-villageTests";
+			productReference = E7A100000000000000000001 /* hainomiya-villageTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -116,6 +164,10 @@
 				TargetAttributes = {
 					C2B6FA723015939100413053 = {
 						CreatedOnToolsVersion = 26.6;
+					};
+					E7A100000000000000000003 = {
+						CreatedOnToolsVersion = 26.6;
+						TestTargetID = C2B6FA723015939100413053;
 					};
 				};
 			};
@@ -139,11 +191,19 @@
 			projectRoot = "";
 			targets = (
 				C2B6FA723015939100413053 /* hainomiya-village */,
+				E7A100000000000000000003 /* hainomiya-villageTests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
+		E7A100000000000000000006 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C2B6FA713015939100413053 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -156,6 +216,13 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		E7A100000000000000000004 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		C2B6FA6F3015939100413053 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -164,6 +231,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E7A10000000000000000000B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C2B6FA723015939100413053 /* hainomiya-village */;
+			targetProxy = E7A10000000000000000000A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		C2B6FA7C3015939200413053 /* Debug */ = {
@@ -312,10 +387,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.7;
+				MARKETING_VERSION = 2.0;
 				OTHER_LDFLAGS = "";
 				"OTHER_LDFLAGS[arch=*]" = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = "eik-awa.hainomiya-village";
+				CODE_SIGN_ENTITLEMENTS = "hainomiya-village.entitlements";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -352,10 +428,11 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.7;
+				MARKETING_VERSION = 2.0;
 				OTHER_LDFLAGS = "";
 				"OTHER_LDFLAGS[arch=*]" = "-ObjC";
 				PRODUCT_BUNDLE_IDENTIFIER = "eik-awa.hainomiya-village";
+				CODE_SIGN_ENTITLEMENTS = "hainomiya-village.entitlements";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -364,6 +441,50 @@
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E7A100000000000000000008 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7PU4G736RJ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "eik-awa.hainomiya-villageTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/hainomiya-village.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/hainomiya-village";
+			};
+			name = Debug;
+		};
+		E7A100000000000000000009 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = 7PU4G736RJ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.6;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "eik-awa.hainomiya-villageTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/hainomiya-village.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/hainomiya-village";
 			};
 			name = Release;
 		};
@@ -384,6 +505,15 @@
 			buildConfigurations = (
 				C2B6FA7F3015939200413053 /* Debug */,
 				C2B6FA803015939200413053 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		E7A100000000000000000007 /* Build configuration list for PBXNativeTarget "hainomiya-villageTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E7A100000000000000000008 /* Debug */,
+				E7A100000000000000000009 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

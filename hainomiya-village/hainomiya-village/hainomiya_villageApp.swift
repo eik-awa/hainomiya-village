@@ -9,13 +9,21 @@ import SwiftUI
 import AVFoundation
 import AppTrackingTransparency
 import IronSource
+import FirebaseCore
 
 @main
 struct hainomiya_villageApp: App {
     @Environment(\.scenePhase) private var scenePhase
     @State private var didRequestTracking = false
 
+    /// 単体テストの実行中(テストの入れ物としてアプリが起動したとき)か。
+    /// このときはゲーム画面・BGM・広告・Firebase を起動しない(シミュレータで音が鳴らないように)。
+    static let isRunningTests = ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] != nil
+
     init() {
+        if Self.isRunningTests { return }
+        // GoogleService-Info.plist を読み込んで Firebase を初期化する。
+        FirebaseApp.configure()
         // BGM は環境音(ambient)として鳴らす。Now Playing に出ず、ほかのアプリの音楽も止めない。
         // カテゴリのみ設定し、setActive(true) は実際に鳴らすときまで呼ばない。
         NativeAudioController.configureSession()
@@ -26,10 +34,14 @@ struct hainomiya_villageApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            if Self.isRunningTests {
+                Color.clear
+            } else {
+                ContentView()
+            }
         }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .active {
+            if phase == .active && !Self.isRunningTests {
                 requestTrackingThenStartAds()
             }
         }

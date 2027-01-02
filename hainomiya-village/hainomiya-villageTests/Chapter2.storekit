@@ -1,0 +1,44 @@
+{
+  "appPolicies": {
+    "eula": "",
+    "policies": [
+      {
+        "locale": "en_US",
+        "policyText": "",
+        "policyURL": ""
+      }
+    ]
+  },
+  "identifier": "8B6E0C2A",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "500.0",
+      "familyShareable": false,
+      "internalID": "6740000044",
+      "localizations": [
+        {
+          "description": "第一章の結末のあとに遊べる、買い切りの追加章です。",
+          "displayName": "第二章「四十四番目の名」",
+          "locale": "ja"
+        }
+      ],
+      "productID": "hainomiya_village.chapter2",
+      "referenceName": "第二章 四十四番目の名",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "6740000001",
+    "_developerTeamID": "7PU4G736RJ",
+    "_failTransactionsEnabled": false,
+    "_locale": "ja",
+    "_storeKitErrors": [],
+    "_storefront": "JPN"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 3,
+    "minor": 0
+  }
+}

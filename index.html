@@ -233,6 +233,41 @@ body[data-phase="deep"] .skin-uni h1{border-color:#4d6d94}
 .pagebody.skin-dark{background:#0d0e10;color:#bdb7a6}
 .pagebody.skin-dark .q{color:#c98a83}
 
+/* 01-01: 第二章の「向こう側」を、実在しそうな資料の閲覧画面に見せる */
+.pagebody.skin-note,.pagebody.skin-film{padding:0;background:#3a3b3e}
+.viewer-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#242528;color:#b9bbbf;font:11px/1.4 var(--mono);padding:7px 12px;border-bottom:1px solid #111}
+.viewer-bar b{color:#e6e6e6;font-weight:normal}
+.viewer-bar>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.viewer-bar .tools{white-space:nowrap;flex:none}
+.viewer-bar .tools span{display:inline-block;border:1px solid #4a4c50;border-radius:3px;padding:1px 6px;margin-left:4px;color:#d0d0d0}
+.viewer-foot{background:#242528;color:#8d8f94;font:10.5px/1.6 var(--mono);padding:6px 12px;border-top:1px solid #111}
+.scanpage{--ink-soft:#6f6650;--line:#c4b896;position:relative;margin:18px 14px 22px;padding:30px 24px 30px 46px;color:#262638;font-family:var(--serif);letter-spacing:.05em;transform:rotate(-.35deg);
+  background:
+   radial-gradient(ellipse 120px 80px at 82% 14%,rgba(150,110,50,.16),transparent 70%),
+   radial-gradient(ellipse 200px 140px at 12% 88%,rgba(120,90,40,.12),transparent 70%),
+   linear-gradient(90deg,transparent 33px,rgba(190,70,60,.45) 33px 34px,transparent 34px),
+   repeating-linear-gradient(180deg,transparent 0 27px,rgba(70,100,150,.2) 27px 28px),
+   linear-gradient(135deg,#f1e8d0,#e8dcbd 60%,#e2d3b0);
+  box-shadow:0 2px 0 #cfc2a2,0 10px 26px rgba(0,0,0,.55);border-radius:2px}
+.scanpage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;
+  background:repeating-radial-gradient(circle at 30% 40%,rgba(0,0,0,.04) 0 1px,transparent 1px 3px)}
+.scanpage::after{content:"";position:absolute;top:-9px;left:42%;width:90px;height:22px;background:rgba(235,228,200,.75);box-shadow:0 1px 2px rgba(0,0,0,.2);transform:rotate(2deg)}
+.scanpage h1{font-size:21px;font-weight:normal;letter-spacing:.2em;color:#1f2740;border-bottom:1px solid rgba(31,39,64,.5);padding-bottom:6px;margin-bottom:16px}
+.scanpage p{margin-bottom:12px;line-height:28px}
+.scanpage .q{color:#8a2d22}
+.scanpage .say{line-height:28px}
+.scanpage .tobira .tt{background:rgba(90,70,30,.08);border-color:#9c8c68}
+.scanpage .stampmark{position:absolute;right:16px;bottom:14px;color:rgba(170,40,30,.7);border:2px solid rgba(170,40,30,.6);border-radius:50%;width:62px;height:62px;display:flex;align-items:center;justify-content:center;text-align:center;font:10px/1.3 var(--serif);transform:rotate(-12deg)}
+.filmwrap{position:relative;margin:16px 10px;padding:22px 30px;background:#0c0d0c;color:#d9dccf;font-family:var(--serif);letter-spacing:.05em;
+  box-shadow:inset 0 0 60px rgba(0,0,0,.9)}
+.filmwrap::before,.filmwrap::after{content:"";position:absolute;top:0;bottom:0;width:16px;background:repeating-linear-gradient(180deg,#0c0d0c 0 7px,#d8d4c2 7px 17px,#0c0d0c 17px 24px);opacity:.85}
+.filmwrap::before{left:5px}.filmwrap::after{right:5px}
+.filmwrap .grain{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);animation:filmflick 4s infinite steps(1)}
+@keyframes filmflick{0%,100%{opacity:1}42%{opacity:.6}44%{opacity:1}71%{opacity:.8}}
+.filmwrap .fno{font:10px var(--mono);color:#9fa394;letter-spacing:.1em;margin-bottom:10px;display:flex;justify-content:space-between}
+.filmwrap h1{font-size:20px;font-weight:normal;letter-spacing:.25em;color:#f0eee2;margin-bottom:14px}
+.filmwrap p{margin-bottom:12px;text-shadow:0 0 2px rgba(255,255,240,.25)}
+.filmwrap .q{color:#e8b0a4}
 .skin-broken{font-family:var(--mono);font-size:13px}
 .skin-broken p{margin-bottom:10px}
 .glitchtx{animation:gsk 3.5s infinite steps(1)}
@@ -268,6 +303,19 @@ body.strain .hidden-ink{color:var(--shu-soft)}
   overflow-y:auto;padding:22px 22px 40px;
 }
 #note.on{transform:none}
+/* 調査ノートの「ほかのアプリ」 */
+#note .oa-lead{font-size:12px;color:var(--ink-soft);margin:0 0 8px;line-height:1.6}
+.oa{display:block;width:100%;text-align:left;margin:0 0 10px;padding:12px;background:var(--paper);border:1px solid var(--line);border-radius:6px;color:var(--ink);font:inherit;cursor:pointer}
+.oa-head{display:flex;align-items:center;gap:10px}
+.oa-head img{width:44px;height:44px;border-radius:10px;flex:none}
+.oa-name{display:block;font-size:15px;font-weight:600}
+.oa-genre{display:block;font-size:11.5px;color:var(--ink-soft)}
+.oa-catch{font-size:13px;font-weight:600;margin:9px 0 5px;line-height:1.5;color:var(--shu)}
+.oa-body{display:flex;gap:10px;align-items:flex-start}
+.oa-points{flex:1;display:flex;flex-direction:column;gap:3px}
+.oa-points span{font-size:12px;line-height:1.6;color:var(--ink-soft)}
+.oa-shot{width:76px;border-radius:4px;flex:none;border:1px solid var(--line)}
+.oa-go{margin-top:10px;text-align:center;font-size:13px;border:1px solid var(--line);border-radius:4px;padding:7px 0}
 #note h3{font-family:var(--serif);letter-spacing:.25em;font-size:16px;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:14px}
 #note h4{font-size:12px;letter-spacing:.2em;color:var(--ink-soft);margin:20px 0 8px}
 .goalbox{background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:12px 14px;font-size:13.5px}
@@ -381,6 +429,59 @@ body[data-phase="abyss"] #main{animation:sway 9s ease-in-out infinite}
   *{animation:none!important;transition:none!important}
 }
 
+/* 第二章 第二幕以降 */
+.say{font-family:var(--serif);line-height:2.2;letter-spacing:.05em}
+.tobira{display:flex;align-items:center;gap:20px;justify-content:center;margin:26px 0 10px}
+.tobira .tn{font-size:12px;color:var(--ink-soft);letter-spacing:.2em;text-align:center;line-height:1.8}
+.tobira .tt{writing-mode:vertical-rl;font-family:var(--serif);font-size:22px;letter-spacing:.45em;border:1px solid var(--line);padding:16px 10px;background:rgba(0,0,0,.12)}
+.c2q{border:1px dashed var(--line);padding:12px 16px;margin:12px 0;font-size:13.5px;line-height:2;font-family:var(--serif)}
+.mirrorbox{border:1px solid var(--line);padding:10px 14px;margin:6px 0 16px;font-size:15px;color:var(--ink-soft);background:rgba(255,255,255,.04)}
+.mirror{display:inline-block;transform:scaleX(-1)}
+.c2log{font-family:var(--mono);font-size:12.5px;line-height:1.9;max-height:320px;overflow:auto;border:1px solid var(--line);padding:10px 12px;margin:10px 0}
+.fanmap{display:block;width:100%;max-width:420px;margin:12px auto;color:var(--ink)}
+.choice-row.c3 button{flex:1 1 28%}
+.c2box{border:1px solid var(--shu);border-radius:4px;padding:14px 16px;margin-top:14px;background:rgba(163,53,44,.05)}
+.c2t{font-family:var(--serif);font-size:16px;letter-spacing:.12em;color:var(--shu);margin-bottom:6px}
+.c2d{font-size:13px;margin:0 0 12px}
+.c2buy{display:block;width:100%;border:1px solid var(--shu);background:var(--shu);color:#fff;padding:11px;border-radius:22px;font-size:14px;cursor:pointer;touch-action:manipulation}
+.c2sub{border:none;background:none;color:var(--link);font-size:12px;margin:10px 14px 0 0;padding:0;cursor:pointer;touch-action:manipulation}
+.c2buy:disabled,.c2sub:disabled{opacity:.55;cursor:default}
+.c2note{font-size:12.5px;color:var(--ink-soft);margin:0}
+.mailcard.mail2{border-color:var(--shu)}
+.dym{margin-top:14px;font-size:13.5px}
+/* 検索結果: 行全体がリンク */
+.hit{cursor:pointer;margin:0 -12px 14px;padding:8px 12px 10px;border-radius:6px;transition:background .15s;touch-action:manipulation}
+.hit:hover,.hit:active{background:rgba(163,53,44,.06)}
+.hit .tl{color:var(--link);text-decoration:underline}
+.hit:hover .tl{color:var(--shu)}
+/* いまの目標の1行 */
+.goalbar{font-size:12.5px;color:var(--ink-soft);border:1px solid var(--line);border-radius:4px;padding:6px 12px;margin-bottom:14px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.goalbar b{color:var(--shu);font-weight:600;margin-right:8px;letter-spacing:.1em}
+.goalbar:hover{border-color:var(--shu)}
+/* 発見の判子 */
+.pageframe{position:relative}
+.foundstamp{position:absolute;top:44px;right:16px;z-index:5;pointer-events:none;border:2px solid var(--shu);color:var(--shu);border-radius:4px;padding:4px 10px 3px;font-family:var(--serif);font-size:15px;letter-spacing:.12em;text-align:center;line-height:1.2;background:rgba(255,255,255,.55);animation:stampin .5s cubic-bezier(.2,1.6,.4,1) both, stampout .8s ease 2.6s forwards}
+.foundstamp small{display:block;font-size:10px;letter-spacing:.4em}
+body[data-phase="deep"] .foundstamp,body[data-phase="abyss"] .foundstamp{background:rgba(0,0,0,.5)}
+@keyframes stampin{0%{opacity:0;transform:scale(2.2) rotate(-18deg)}60%{opacity:1;transform:scale(.92) rotate(-8deg)}100%{opacity:1;transform:scale(1) rotate(-8deg)}}
+@keyframes stampout{to{opacity:0;transform:scale(1) rotate(-8deg)}}
+#pagecount.bump{animation:bump .6s ease}
+@keyframes bump{0%{transform:none}30%{transform:scale(1.35);color:var(--shu)}100%{transform:none}}
+#pagecount{display:inline-block}
+/* 文字の大きさ */
+body[data-font="l"] #main,body[data-font="l"] #note>*:not(#noteclose){zoom:1.12}
+body[data-font="xl"] #main,body[data-font="xl"] #note>*:not(#noteclose){zoom:1.25}
+.prefrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12.5px;margin-bottom:8px}
+.prefrow span{min-width:9em;color:var(--ink-soft)}
+.prefbtn{border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:4px 12px;border-radius:16px;font-size:12.5px;cursor:pointer;touch-action:manipulation}
+.prefbtn.on{border-color:var(--shu);color:var(--shu);font-weight:600}
+.dym .q{margin:0 4px}
+.gatebox.shake{animation:shake .4s ease}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+.unlocked-block,.stamp{animation:fadein 1.2s ease}
+.c2own{font-size:13px;margin:0 0 10px}
+.c2start{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.c2start button{flex:1;min-width:130px;border:1px solid var(--shu);background:var(--card);color:var(--shu);padding:9px 8px;border-radius:20px;font-size:13px;cursor:pointer;touch-action:manipulation}
 </style>
 </head>
 <body data-phase="day">
@@ -390,7 +491,7 @@ body[data-phase="abyss"] #main{animation:sway 9s ease-in-out infinite}
     <div id="logo" onclick="goHome()">サグリ<b>検索</b><small>SAGURI SEARCH</small></div>
     <form id="searchform" onsubmit="return doSearch()">
       <button id="backbtn" type="button" onclick="goBack()" aria-label="ひとつ前の画面にもどる" title="もどる" disabled>←</button>
-      <input id="qbox" type="text" autocomplete="off" placeholder="調べたい言葉を入力">
+      <input id="qbox" type="text" autocomplete="off" list="kwlist" enterkeyhint="search" placeholder="調べたい言葉を入力"><datalist id="kwlist"></datalist>
       <button id="qbtn" type="submit">検索</button>
     </form>
     <div id="hud">
@@ -416,13 +517,20 @@ body[data-phase="abyss"] #main{animation:sway 9s ease-in-out infinite}
   <h4>発見したページ <span id="note-count" style="font-family:var(--mono)"></span></h4>
   <div class="progressbar"><i id="note-bar" style="width:0%"></i></div>
   <div id="note-found" class="foundlist"></div>
+  <div id="note-names"></div>
+  <div id="note-ch2"></div>
+  <h4>表示</h4>
+  <div id="note-prefs"></div>
   <h4>しおり(セーブ)</h4>
   <textarea id="savearea" class="savearea" spellcheck="false" placeholder="ここにしおりコードが出ます / 貼り付けて「開く」で再開"></textarea>
   <div class="noterow">
-    <button onclick="makeSave()">しおりを作る</button>
+    <button onclick="makeSave()">しおりを作って保存</button>
     <button onclick="loadSave()">しおりを開く</button>
   </div>
   <div class="noterow"><button onclick="hardReset()" style="color:var(--shu)">最初からやり直す</button></div>
+  <h4>ほかのアプリ</h4>
+  <p class="oa-lead">同じ開発者のゲームです。タップすると App Store が開きます。</p>
+  <div id="note-apps"></div>
 </aside>
 
 <div id="veil"></div>
@@ -446,13 +554,36 @@ const S = {
   ending:"",         // "", "kaesu", "wasureru"
   history:[],
   hintUnlocked:{},    // hint id ("<milestoneIndex>_<hintIndex>") -> true
-  milestoneDone:[]    // milestone index -> already-fired flag (for achievement SFX)
+  milestoneDone:[],   // milestone index -> already-fired flag (for achievement SFX)
+  qlog:[],            // 検索窓に打った言葉(第二章「検索記録」で見せる。最新40件)
+  stat:{q:0,z:0}      // 検索した回数と、そのうち0件だった回数(最後のページの調査の記録)
 };
 
 /* ---------- platform detection ----------
    このHTMLはiOSアプリ(WKWebView)とPCブラウザの両方でそのまま使う。
    バナー広告はネイティブ側のUnity Ads(LevelPlay)がこのWebViewの外側に表示するので、
    このページ側では広告を読み込まない。 */
+/* 同じ開発者のほかのアプリ(調査ノートの「ほかのアプリ」で紹介する)。
+   説明は LP(appstore-landing-page/assets/apps.js)の紹介文をもとに短くしたもの。ダンジョンローグの設定と同じ内容。
+   アイコン(96px)とスクリーンショット1枚を画像として埋め込んでいる。 */
+const OTHER_APPS = [{"slug": "dungeon-rogue", "name": "ダンジョンローグ", "genre": "ローグライクRPG", "id": "6788750579", "catch": "倒れても武具を受け継いで挑む、ローグライクRPG", "points": ["斬・突・打・魔・音の5属性。敵の弱点を見抜いて武器を持ち替える", "倒れても、魂に刻んだ武具は次の旅へ受け継げる", "霧の森から百層の底まで、全10章の旅"], "shot": "data:image/jpeg;base64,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", "shotShape": "phone", "icon": "data:image/jpeg;base64,/9j//gAPTGF2YzYzLjEuMTAyAP/bAEMACAgICQgJCwsLCwsLDQwNDQ0NDQ0NDQ0NDQ4ODhEREQ4ODg0NDg4QEBEREhMSERERERMTFBQUGBgXFxwcHSIiKf/EAJcAAAIDAQEBAAAAAAAAAAAAAAUGBAMHAgABAQADAQEBAAAAAAAAAAAAAAAEAgMFAQAQAAIBAwMCBAMHBAEFAQAAAAECEQMhEgAEMUEFUSJhE3EygUIUBrGRoVJyI8HhMwdi0UMX8BEAAQMCBAUCBQMFAQAAAAAAAQIRAAMhMVESQXEEYSITgZGx0aHBBRTwQjQj4VIy8f/AABEIAGAAYAMBIgACEQADEQD/2gAMAwEAAhEDEQA/AMQGrMAdeDQsa5mPS1h46KMCuZ8ga6x16muUTo127s1XuDnEAAsqB2MLLMAZMfZByPpqKlpTiWjEMColgJE2+z3G4oValKgXSgoNaoB5aYdsULHpJsJ5OqClRbfWY1qH4f2u87fV7p2tdp9/LijSZAEO0V8sqdbcVvnQJY+0ASQTMRon/wDOt0a+3ehUo7hVValU1hCPWSoC9LADyo6k4TNh5jfS+ROop9usFK1WLWO2/GY3DhVJBAMwYs2PMHgx1jUqj93YAMFViY8fqZ41vP4z/DNFtgm27fS21AIzMiYAELVq5OqsfkDPDMxMQuKjWOb7se57eGzphlyKCtBwylgAG8SFyjoOdJ5Apxgxb/MYqSTpdjAPsmo0KIHxExrmvRWmwCz+f+9EV2e4p0kqZRTqVAnuY+XmBkwnkzbUXcmqrFSFlWIJUhh/TPpqiVPuCMPWN3FQAydvvIZpY88fpqpwBxqSDmokx4k8AeJ8NVVUFMlZkiLji97aqI6VXY4y+rSEUcbZAA/1Tr7u0CVBTE5LOYPAaeniIi/rr1epitNeqkt+sRrlnevUao5LVKrfn/411ZAeLSCjpJwGrib2+k6RCtxfET6aaO07ruAxp9vNbMHNmATBZsWOSMevl/YHQmjs6rioLKIGXjAEn9BJOm3s1QbZDiBcra444FvHnQiQmtqdizDPrO85V8VNLJ1E3Aftyc5zSvwvQpbLZFab5uzF67mcqlYiWcze/wBmZtpx7dUBwIN7yOhGkrs+8Wtt3+UEE+VZtbmCP8xpi7c7HGPDj00OE3N3ZTXx9YAKqgQVYkP/AOQh3Wku5DoGKEi5XkxwD4j0Gs973ttmobbPRL2SpScu2IbHGWSYJifrpz7tu229EvNySosYE9bdfDWdb+vUdsqryzdDzHAm0fDRNNAJvueDmD1qhKioY/CLu77BtaqqyErmuTCmWhcSRLr8hM+Y+hGkbcbeptatSlUBVlMkNN+oN/EGRrXNvXV9jWpNHlyKmby4Fvh5frpS75R2+7r5o6mr7dMMgMszRg31AKk/C2qVgKSdWAf47+kI/HcytdU0VEl0ljkRfHqIh+3YkMB4r6TYHVu52wpojKZBCyfUzHw1zVQ0jz5lJB8DFtfPvE0TTPOQPx5/KdUQQR8JorCwpJGD34H5ShTiZIDH1vqXQV67nzqpAsTbm1ug1ERGLhep48NFNvRz3dNCVGLKLCVn18fU6jWUEg5sTnYdJVIfCFqbijTyQBQye0L3ZZ85vfzG06N7CGRKcgFpvP2vDUHulLOsGpqFRfIOFGSy7lgbiS0rPOo+zdjWWAPnUCZm5HgR4any/wDTpUmylArO9yLA8IHzP92oobJZI4D5maT2uj7CktZxIIngxaYtMHxOmajuPYo5dVFgTE3/AC0o7bcijWxrMT/bAJBym8r0E2te/rotunYDIXWmtj6Wv8Y6a7RIXTdTBSmJ65H5TNqpUKzB2H0baEd3vm3VOqhiDLT1FgQPp49dJO+W9Y5Fjn9qZEeBPS8fTRbt9epu2Ig+W4vP7nx6jjUTuZH3j2wL5+YnqYHh01QHRU07/aMEduvaDwhgNeDAjxJ6f7OhbGnXcyVzVwytIIR1WVmOhICwD151K73uhTX2qdvaAWyMF/qyPzHlQGFhNtKlKqRuFKsFmJkR635HOlFRXNUl20BQUBnx9ZWjQ8C01HcghXQscJG3ZV2q5KoY1m8oF/P1n+IYQI0EqKaZKMLgwdNXd6FKH3FOFpu7BVNjBVXsPAZW9ONLVZDGTDkxPORHJ8dS5RYUjLZjsRt6TYqJ7rXEqpMFBN8uBo7Qp4mlUKlfkvIMhT/ckc/KQdABLQLLb9dHe1VTx5CiBywaASrrBF+dd5sHQSPXgRPU1MYV3VZn3td5xOQhSLGFUXPH66m7Sh95qJ7JPvNJZa2IBYcYGRJ6X/LSqdzW3rg1GUZMhMCLqIBubx10T7dWrPWq0i+QAlSnIYNGSEQbzGvKCk0kpT2lKEpzFg18x7Qc0e5ayRiVZWf4x3l3FNa4C1BbO6gkGMDkIkCAQLaPJXq1KQouYWAv9YHWY5+ugm0fb1lUVg6MQTkhykqv/sUkwZAtALdbar/EW73vaO3LW2tSmxeoFeoVpl0BEyA1ySfKTBC6C/UMpFJglRLAH/knNJv7QYUlLqK0mxJfMcehh+nO0cmgpS1zMW+vjxofWms+SoSRMXmYF2AEk8aIdh9/unaNvudx7K1nDZRgMlBhXxmAWFyoiNRO41xs/KhW5uaeNSpxHmNgoPxnw1H9cPKpNivB3fCxci54R6nL1AG/jkPtsIt94pRQj5nAHuGB0qm4iTafMT6DSmlJixAbDNsAT5UMn5mYxCjk6Yt7943tVgIp0xC5Ye0mMTk0eY8g8Hx1FobPbvXyf3Ku2oj+5eOFMIrxyTe32daNOsmlSUSc1WDsTgMnJwTOsVFNMM9k+2J4dZD75uxAohUfBMKlUCzlFVVen4QFj10Crp7NJUefcQLa3D3t/k6Kb/uVDdVi67dV/jk2XHy+WItyB486AVarVGebmbk9dLylJSaaQU6WuXuSTwtDKnS/WfBTUqo5uRI6jkfD11O2/sqP+UBxwCZVhHy2Ei/WdDVQ4qw80nji/wBNdk4jAgAq0mJNo+WfDRi06gzmLTIDggKfPb23k6rSo+xkgwOSj5ySJJ5U8W0zbGlR2ZDNRDBlIyQn3CP5RLEX4/XSVUOTZWAm0Gwj06Tz6aYezdyahUAqlXRvsO8KYELLQcfja2hK4WmkW78e12VwCsxFWnWwffHY+k0HZ0tuqtXpbs0UWWZa5wxMDIl2XAE8TYnWc/iPvVTvW7ByY0aAKUQSp5PmqDFR89vEwBp73fb6ffqaINxXFKkMl2qGmrO8HzMapOR4FMEQo+Os53XZO4bTcJtqlEmtUVmSmhDsyrywx6WMeMHWf+PVSXUVUqLeqAWSsAFCd+4gai2JwGct49Ce0WzGBPCaD/097lWXabzae4MUdK1OmfLZ5DkOAWjICRpk7r3JKKEtU2ecgLTS+R5KPUxBWR1kdYOs5/DdKts1XueINGlVqbasS0YU6oUNUIVxUimxBIUXBkm2jvdNjQ9133Fal/DFWcv5ovhJZoHQEemg+bo0lc6pRPaT/EOdQsUt7H1le7xi3vlBvcN7vd21Oq6OlANj5Eikq+K/z4BkDDi86H1aiUNuCKgLe249tFMK7+UvUqcF4+yogcTobu91ua7e0tWpjIVULWiyqoEzYdP21Xu6dfbM1KowbkqEeVOJxJAYKyg9MhJ6DWtT5dkoT2pSC+lL4dX3veRdiT0Z5BMeA8Sfj66hAi976nUlFZmBkAc6iOiK5GQj460QQ7bxCQZ1SWAGDGOo/wD3UauqFSwwUAeJHzN8eTqGrBevxHQ6sqVi64lVA9NMREIOr9/sy3IqxIEf9o6fCddUhk3IEnq2J+Jt++ouQAABPrOrkZBBifrf/GkKY4xvGrZintscqlM3lcHDGfQAkfqup237nTfv33p2f+ztxTVmEwxsbAwFCkx630mNWIspgHmwGqQ7Dgx8NBHkwvWSbqSU8ArGEiqEsABYg8Wjr2XuVDb0N7tWNUI1ao0kjB0by4mQYJUXIEkdde3G6qbfa01FNXiVSu7MGKA+VYNpCwsxeNJtOq1MmOviSP21e24JiMR4hVj89cVyYNQq/wBiFEHMBp7yjQx2DfWSh3CoaT0gqBS0l1QZ2IIAZYMCJHrfQ+u7VeSWItLFibW6/DVbuSZEjx6flrhjTxEE5deY0YlAT0gxvJFNaboRLA9RP7x11HYLjAEtNz010ntQS3w9dV+56W6eOqgRLvvP/9k="}, {"slug": "deep-sea", "name": "深海戦航", "genre": "ローグライクRPG", "id": "6833974033", "catch": "潜るほど海が宇宙に変わる、ローグライクRPG", "points": ["出航のたびに、連れて行くクルーが抽選で変わる", "弱点を読んで戦う、ターン制のコマンドバトル", "隊が沈んでも、記録した仲間と遺物は次の潜航へ残る"], "shot": "data:image/jpeg;base64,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", "shotShape": "phone", "icon": "data:image/jpeg;base64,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"}, {"slug": "hitohude-hero", "name": "ひとふで勇者", "genre": "一筆書きパズルRPG", "id": "6838216205", "catch": "指一本でなぞって斬る、一筆書きパズルRPG", "points": ["勇者から指をはなさずになぞって、剣を拾い集める", "1本の線で敵をまとめて倒すと連撃。威力がどんどん上がる", "全100ステージ。少ないターンでクリアして星3を狙う"], "shot": "data:image/jpeg;base64,/9j//gAPTGF2YzYzLjEuMTAyAP/bAEMACAoKCwoLDQ0NDQ0NEA8QEBAQEBAQEBAQEBISEhUVFRISEhAQEhIUFBUVFxcXFRUVFRcXGRkZHh4cHCMjJCsrM//EAMAAAAEFAQEBAAAAAAAAAAAAAAAGBQEEBwIDCAEAAQUBAQAAAAAAAAAAAAAAAAEGAgQFAwcQAAIBAwMBAwUKCQsCBgIDAQECAxEABBIhBTETQSJRBjIUc1JhsTTSFnEjgZNCslQzkRWS06FioiRTwTV0Q4Jy0fDCRdRjtESU4eSDxLNlEQABAwEEBQoFBAEDBQEAAAABAgARAyESMUEEUQVyMrETIsFxYZGBUjTRFKFTkkLw4WKCI0Oi0pMzsvEk/8AAEQgBhgC0AwEiAAIRAAMRAP/aAAwDAQACEQMRAD8AXVzcXIvzhvBzc2XNq0Zc2XNq4ssubm1aOLmy5saOLLm5tWPmy5pcWMcXF9XFo1fNlzZaNXzcX1fNo1fNxfV82OTiy5stGrL6uL6tXFzc3FzatHNzcXNq4vwyZ1xYJZm3EaM5FQCdIrQV77ahyOUciHGHGZPazRdvGna4/ij91XXQfQSD711ueJphAYnrzHJqMam02mJ6oTQ+WvTutX5Rkx8/jMj9WkoIezeWL6yaHUjfUdko1GJaVZh302va0LQ6dekVrniiyRZm6NeuqmoAAWgnzaaxuZgnEZaLIhWRtHaSRkQrJU0jMvoFmptTburW3+2TmkZcDOlzsnlMyPsT2cHqrYsMT1qjsURAwU0B1kindW/fEw+bGLAAeLYdlHQvPkayNI3b6s7+W1r7OUCOZBVrBIsaI0lJErhNsDFul8FlUHcbA947r8PVOd//AOR9/kfu7R2E0TcjLiZPCQchkT5sw7ZZRoQLpD7Mhfs4/S1ECtaDe+KNn1b0VP8ATBwOMnVY5nSEQSnpxiBq12t/x+UeY4hfDmgjy1doZXeIqwRdR2Viw28oFuc2Tj441SzRRDyu6r8Jt85Hj8BsBUTj4M31ZHOPi1C1C0DLGd6Hu6daA3luG8z5Z5HjuEwoouyMHYzyoVSRXq0xAXUrCmkrQNdqvs+lTIJqimkwLbe208j5UtJVUBhBJE5gdjUv6548+hK0vsoZpf4pGRftDyONPKIV7VXYMyrJBNFUL1I7RFBpfpic9yGPxcefmBJpctimDgYsejXSp1F2LNSgLE7BVpsSbYhycnL8piSRZDZPYrN2v9GMMEKSBaohJMhmBCoyuzUIr02uFbQKNOkpQqKKgm8AYHZZ3uVOvUWuLgAkiZJtHk1TcX1cXhu++bi+ri0avm+b6uLRyfNllljVzfVxc2NH1c3FtWbyEeOOyjaOTJcqkMGqrM7kAVUbhRWrE02FzSkqMBwJhu9zacl5OfByTiZmNqlIXsjja5EndqUSMOi+Lep8RA7zdpuWxxEWAkMokWH1YqUn7ZvRjKt6JPuj4abg305pdlkzgRaC4XknAjW6fPrMYMdop1xdOTHXINawF6osoI6AE+PbobujlcA+cmE5z4JEg454ZZu2HYmaoJ8ROguRuaGu9+MnIRxJJBycAhmA3gK9qs4Po+r7ES1O1OobrbeTFEiQ53DRwQKwJcLG+PBr9HtKL4XrpWSmwPU3qaLpKtHRcuXulekKAkd2vydSrTTVIN4WpIHnm3HP5fisjhOSihzsKV2VAqRvKGY6hsFyHLN/o+2/H5r8Md/Veu/52X5dvBwcA6JDjYvg9FzHGAv0GlLvqVYVUhh5QQR/C+Wk6aquUlIVTgEGDj4OVKiKQIxkzaGmPmtwv5MfvZvl344Ay/Nsyw4nGLmBmEhytYSRscdYDqP51T6OmikeIituy8rHN8Wx83L3I1QwNoqDQ/WSaF6+Q37dtybdOIyaH3c+Mh/RrNwpaRpFFV6Z7lqHWWLFNQhUDzh1pOfxBh8WeNwopcp45hBAuQhbCJTfthWpU/hA0rTy34Y8U+dnS5+Rjfq/UvZNjxvX1hqUeaYjwuKmkdBWgqTdOFkeaEYGBi4+XNNkRyCVVGhccHtGZ4RUDVRQV7zbpNkctBEXbj4H2qBFmK7SezQR6n+gb3Z0nS6tYXAEoBiwkXrPpa+VOnTpGZttzyLbfWcLFx8bA5ZsrDOGWGFyMAYo0ZFAGKq4V9NFdHUg0qDdji5e3ny2hzHzMRSixSMkadpIQGkfwIlaVC1I3NbnHzc1nxly4MeJMmCeaimQughpqWRXUAHfcb3Ufm3xoMZjx0kYygDjASwhJNRFKhfEnpDqvffOrVXXQEGmgrsHOAiSBNn0fVCUoVIWYM9HKc4aquLaIuQb1ubEyo4sWWIRnT6wkmvtKkBdlqaeSvUXYzciTHWERRrLJNPHAis+gVeu5ajUpTyXm3FXgNeGrxwdkKETk7txdDEyZpnyY5oVhkx5BEwWTtVJKB9m0r3EXfuCgUmC5gyJDi4ubi4OT4subLGrkXNwLmxj6tpwJThcpyj0i9XTHTLnfT9Yr6CoQN3BgpY9e63a03ncXlzeteq5nYpl6fWIpIw6uUA06WFHQbAEbilb70rskKIAIi2dY1fR16qStMDWHPHcfzPLTx5fKs6RhJJMTRIsEuO70KkLGAxGmnpmu243tjaXL5HIRM6CN8og4BgUjHLtTUJsl23UGmqDswaEHSe6308qWyu3HEZ360EHqwLN/Qkr1kEmrRorvULqI2vyPF5XKOH5do2aBBDE2OTE0tDUzu6+IE9FQUC7mm93L10kqupEdECJG6AbQczIl1KaVXuGMh3NU4eBLj48cmZmx5WRiowWaWnZY1RuxFVLOFoDI5ViB3Wg8kYXI5caYuZn8lO0waaV1phLHShpHRIiqsIyAAwovW7piTjsSbjMjjMrNwpJmnjkxXJfxENomGpXJUjrUhhS/biseP13t8bjsjAgXHaL+kNWSRy6sGCl2IAUU8lonoBa5JxunoBJ8gZx/SGiEELtnqbfjz4siKr8Xn8vnJVcgTMRjRSKSCFLUiCmlVCodj1u+j4/qR5PGwhxs2NmJjzQxOGhyFMiI6+CiPTXswFVZTvbpy2NPPGjxNK4jOqXFSUxDJT8JNa0ZXp6O9D0N+MEc/IHH14v6vwcZg+PhmnayuvoyTgbIq1qse5LbsbS8Cm9hbb0if8AG7MGcoFmt9CghQi9jaZsjU26TC5bGfFwouVkignymjRIYlRkRi8shMhqxIFdNO+3aU5fISzYeLkS4eHiP2EkiMXzMiUAF/rHJKIK0Lek5r3XfzsV8qNeyk7GaGRZoJKagki9NQ71YEqw8htMZ0/b9p6zwGQM51KpPjOTBJJSis0kbo2kHfxgkDa0STUjhkTkmQZ4oMXrM7YcVJAUDdkd2t3uKx8fjsvlMY9oZvVmlgd2ZiccoS/iO4ftd5DWrEgi1FiIFxuPrxksSr2MSo0kbtiKjApIxrSh2NUJc7BhaTklh4XIx+37Z1/VsuLrWOSUvK7g0JAJGo6iK9LqyZyjj44MPi+apjapIcmWQo8Tt1k6lpdNTpUgj3rUoK7bSDHSmBgR6h4PnUSbxicnd56XEgk498yLImhEXIakxywc/WilSrL4PdVIFOtuPKchjYeTx8I4yHIRYsdlllZR6rHJKsa6QVapBANa91t8TwcvJAkPrcmNj4mTjy5GQnZvK+QVqBUDUw3LMABW/DIlQxRY3K8PlZz46dlHk4tSk0Y6atLoyk0GpGqNW4tQkdFJBJSDKb0G2YIEi0Z25tbhupPSzsftymW3Icq+DFj4BEU2PL6z2i+sOsYWRqUU1H4OxptS3fM3y+KHlz0P6I5DbNiQ9rkYrY3EDisfGMjEyFRNN2iadOhanbY1drvcuopiTOk7wwZAln9XLCcJoZdSaCG2JGrSQ2npfMxfQkWQkjEEyQcYJEnVL7oTFI2EWF2MTfL5VvLnyD9mOMW5WycQlEyZQs6Rz5DywjIJM/ZlVAMmolqkjbUa0pW3u69XjPdA8AHYp8CewOLi5uL4vq+bLLLGrkXN831Yx9XN831auLrSZeNC2iWeKNtjpd1U79Nie++zk46ydm00QfbwF1Dbmg2rXc7C0fzPDZnIZhniKBUjQJWShLd9PcUrUt1NBQG+ZuDyn5ZcnwSRdrE5JfSyitX0iuqo6Ka7+S7aadIgHnIJSSRZYdT5Eq1NciSMsVDrqU6SKiobTq008unenk3vyGVjntProvqvzvjX6unu9/D9tp7G4Tsp9bFdu1k1K0hYzvISjUY/5MdFBrVqkHa6s/C5fq02NDLqjOOsQ7VwTK4ZSGosQEQQBgPE2onci0uUp49VseLSTqat9ax/rProvqt5PGv1e1fFvt9tjZWMgBaeFQx0gmRKE+QGvX3rQUHm7mJHmrJ6sxmVFQ171kDFt0IViK6Wp4W7qXf/AFNk+pQw6I1dJ9ZAkDLJqpWSaqAEqBsibdCLmadIGypNvdq+LjJ1NaLLG9dLo1NVaMNtJ0t+hhQ+Q3zJPDF+clij/wB7ov4xFp9ePykdZE7CrPlxyrLVlaCfIMoPh6sB+CdvFvfWTxEWvFaDGx5FhJDRzE+IUoh7Qq5bst9CN4d/eF87qJ4uTr+jLdTUlfIf0XWGVjsxUTxFg/Zka11Bz+DStdXvXMRmDyiQR6Aw7ErWpSm4dTsCD3g0I7haHxvN/IhyxO3ZlTkh9OpfDFr1EN4BU7AaV28XvGxCUG9eVECzva26mtvWccqzdtEQmrUdanTo9Ku+2nv8lnrEH1p7WP6n874h9X4dXj8nh337rREHA5UMOYhjgLTQuiMHXwktXSiGIKqE7+KrLSgJu5gcLJDJkLMumNl0q0czK7ASltJKNUKy0Ljyk0pcjTpQf9SYjVawE6mqjPCIxKZYxGaUfUug1NB4q03O3W5EsZrSRDp1Vow20+lXfbT3+S0unCHs40aPHVBkGbsAXaKJREyqiFgS2t6NKaAeQXP6qlaMBooqrBPF2ZyJ3DOzoyOZSA+k6TqU+8Ljcp+vk+P8OUnU1SCGAINQQCCNwQdwQffuLrYmMuJjQwL0jRVr5SBud/Kam7N1zEmMMn0Di4ubi4uT5suLLGrm+r4vqxj6ub5sratH3c351udVq4v1ub8tVzqtWj9bL8tV9arGj9LL89VmqxpD9Li+NVxqFjWH6XF+eqzVY1fVxfOoXGoWjV9XFxW4raNWXFzfJtHJxZZZaNWWXF1pplhRnc0VQWJ94XIAkwLZYbH5ZmdBgxGSZ9I7h1Zj5FHebzzN87Z6kQrHAvcW8ch+zoP0WluY5WTLmMh76iNe5E/5Pf5TaWJJqTvbx0TZdKmkGqkVF5zalPcBn2lt6vpi1khBKU92J82tD50Z/wCVv+wvybj50ch+VyfsL8m21vN3llnhg9WJeY0UhlMYYatSvJXQjLpbUGO1LaMjEnxRAZk0ieITR+JWrGWZQTpJpUqdjven8vQ+3T/FPwdPnanrX+R+LVPzo5D8rk/YX5Nnzo5H8rk/YT5Nouyz5eh9qn+Cfg052p61fkfi1n86OR/K5P2F+TZ86OS/K5P2F+TaHkfQt0+0f3RuJoUB/tI/FPwa85U9avyPxeh/OnkvyyT9hPk2fOnk/wArk/YT5N552j+6NnaP7o2nM0PtI/FPwZzlT1q/I/F6F86eT/K5P2E+TZ86eT/K3/YT5N572j+6N+iStXc1FnM0PtI/FPwZzlT1q/I/Fr350cp+Vv8AsJ8m4+dHKflb/sJ8m0hbpDxeZNjzZIjKxQxvKzvVQwjaIMqVG7DtUNNtjWtz+Xofbp/in4NOdqetX5H4t6+dHKflb/sJ8mz50cr+Vv8AsJ8m2pOGz5MQ5ixoYQpavaxBtK1q2gvq7jtSp7hd/ifNjleahabDiWRFbQSXRd+v4TC0+Xofbp/in4NedqetX5H4u7D52cpG1TMsg8kka/CoBtd8X504+ayxTj1eU7DesbnyBu4+8f03mHLeb/JcKUGXFo1gsKMrbA0JOkkDcgfaLYVYr9F1q2z9GrJ4Ak5KSACPCw+b7U9Kq0zxFQ1G0P6hBubQHmvzDZcRxpm1SRAFWPV4/f8AKV+C14DbM0igrR6iqass9YyLcVGomqgKGf0Op92XFl1n2fBNpHzjnMeAyg/nHVPs6n4LVjWh/Oc/0VPbD8U3f0AA6VRn18lrraUYoVN149M2qRj79P0X432/pt9J+G+Lf7arUY84+WEsUq5Gh4gqoyxxghFNdHo7ox8Tp6LEAkbC2WbJlyBEJG1CJWRNgKBpHkNadSXdjU773WssYyyyyxj83XWKXU7F/J/G79lxIBY6HYv5P42di/k/jd+yy6Grodi/k/jfokJrVrt2WXQ0djHnbGmSZBGzIagSIsiHYjxI3hYb9Db1N5w8jPA8DvGUkj7Jh2Sg6NECUr5dOPFv7x8tp2y5MdxczJXFfEEriB3EjR18JYd/9pHQkAncC3bjfOLleIiaLDyDEjNqIABqfLuDadssY3zk+c5HlyhzJ2l0AhdgNjvTam1bY7LLGNRcBkGDksUjvfsz9D7XvSG/nnifj+L7eP4b+gYzbT20BzlM/wBT9C93Zx6Cx/Ycjt2XAubbr135PaG85viqe1X8U2uH6WhfOYj1VBUV7UGnf0N6OzvdUd7qLqaX/wCCp2dYeQP6TfSfhvi+n9JvpPw3zb9bWZZZZYxlllljGWWWWMZZZZYxlllljGWWWWMZZZZYxlllljG68V8fxfbR/Df0BFfz9xX94Ynto/hv6Aitq7a46W6rle5s3hqbw5HcFzfNltp7L826XmfnT+fx/Zv+Ot6W3S8686YWPYzVGlQY/fqzah9lBerssgaUicwoeKS6WnCdHX5H6vLX9JvpPw3xd/GYrO1CRs34wtRvBkx4yZBcaHpSjNq3r1FKd3lt7lUNrNG2XeKGfKZTrJY/gJ2jeiO7Uu3lJIAG92n4+NFyC2QoMLlQCtNdfQIOr8PcrTVtv0uUtWz2W4R4mptJkVjpJUQ/XsxFPDRPRr5WoLt/qwOs8kUheOFchi2gb9kV0gaWI8VTU9BpPWyQxsll2seETvpLMvQCkTy9TTfR0u/+ro9q5KgiRY3qhCAs1KK7MoZl3LLtQd9khjZrLeJOOEc5iEwbS+kkKNhpkLPQO1FXRvU993sXgnyZoIe2VXkprBQgR6g2mjnZ6labAeUVFpeDVpmy3LksFuNzJcVmDmPSNQ6Gqg7fbt9lttyxaMssssYyyy9o4rieG/UWBlT8fFkzTL4iWdWcmRhX0tOwpttfKpUFIAkEyYsckpvPF7L+gm4bzdAqOLiYakHpP+EKnbtdfh6ejQnod7bcjieCm43kpYeNjgkx4ZSrEvXUIywZfrD0PlHUXX+bT6VfT4vpzR1h5Fxf94Ynto/hv6Aiv5+4v+8MT20fw39ARXhba46W6rlD19mcNTtHI7dzcC5tsvafk15/50TKIooaHUzdpXuovhp9O9r9rzPzq/PQezf8cXq7MAOl05yvHwSXR04xo6/IeJeca2jditK7jf6b9znZRUIWqo6KWYqPoXoL98Pj8jkp3ixwhZQXOptApqA60Pebefmry3uYPvh8m3spVMHpKALaC61JBhS0pOolpUuxJYmhbrTb7Pos1NQLqNBuBU0G1OnTpt9Fqr5q8t7mD74fJs+avLe5g++HybOdpetLj8zQ+6jxaVDMK0JFRQ0JFR5D73vXFT5f+jar+avLe5g++HybPmry3uYPvh8mznafrSz5mh91Hi0ukjxmqO6H+SzL+KRcNI7ABmZgK0BJIFTU0qdqnr5bUj+bPJR+kMcbV/PDoP8ATcHzb5IGn9H7v84d/T8G15xHqDkK1I4LH1yae7WU6qySHUArVdjqA6A77geQ7WCaUAASSACtKO21RQ038gp9G1qM+bPJrWoxxSlfrh39PwblfNjlHFVXHI9sPk2nOU/UGnP0YnnExryaYZmY1Zix6VJJNPtvm1Z81eW9zB98Pk2fNXlvcwffD5NnO0/Wlp8zQ+6jxaTstWfNXlvcwffD5NnzV5b3MH3w+TZztP1pZ8zQ+6jxaTtR43nJzGHjx40OVoijGlE7OJgBUmniQk9T1uz81eV9zB98Pk2mciGTGmkhkA1xsUahqKjrQ99k06lnRVFut9KdZCz0FgnuLU/zu578tP3UPyL8ZvOjm8iGSGTLLRyIyOvZxCqsKEbJ5LboeH5PIx/WYsSR4aE9oKUoK176/gnu7raTqUAkbEVHvi15qmP0Aaui+oqTICpjG1uPF/3hie2j+G/oCK/nfFkMORFItCUYOK9Krvvf0JjtqRG8qqf0ittrbYN6krKFDkL3NmGyoO8F3xc3yLm2w9p+TXmfnV+dg9m344vTGvOfOqFiIpttIrH79S2r9FBetssgaWicwoed0ujp4nR1/wCJ+rQeDyM/GTvLAIyzKUOtSwoWB7mXfa33528n7nF+7b95aRI3O4G58vl94G40/wAofob5NvY00KtKQe9tBdCksypCVHWQ1f8AO3k/c4v3bfvLPnbyfucX7tv3lo/T74/Q3ybKD3Q/nfJtOZp+gOPytD7SPBrD528n7nF+7b95Z87eT9zi/dt+8tH0/lD+d8myn8ofzvk2czT9CWfK0PtI8Gqn86eRc1K4/QjZH3B6g/WXy3nNnualMb8Hbs2p4en+Z8Fp+LFnnr2UcktOvZxyPSvl0oaX7/q3O/Jsn7if93ZdpCzojz/l9BRQIhAEAgY4HHxb2fOjkSCNONu2qvZtWv3lzH508jGKKuN1J/Nt3/8A8lsf6tzvybJ+4n/d35R4eRNq7OKWTSdLaIpW0nyGkZofeO9pdpR+iO3+WnMUyLvNiJmIzam+dvJ+5xfu2/eWfO3k/c4v3bfvLT36tzvyXJ+4n/d2fq3O/Jcn7if93cblDUjxHxcflaP2k+DUPzt5P3OL9237yz528n7nF+7b95aZiw8mYaooZZADQlIpXFR3VVCK+9fr+rc78myfuJ/3drzdHUjx/lp8rQ+0nwah+dvJ+5xfu2/eWlMmd8qeSd9IeR2dqCi1byCp2+27J47NAqcbIAH/AKE/7u6NB7pf53ybmlNMTdCe+H0RRp0zKUBJOoNyh5XPx8R8SObTC/VdIJ7/AEWO69T08ttjFmABI2FOlzQe6X+d8myg90v875N9Dbm5hIEkACbS+4vzg+34Df0Li/mo/wDYn4ov57jFJB9v4pv6ExfzUf8AsT8UW2dt8NLtXyB7ezManYnlLcRc3xc21XvPya8386pX+pjr4SC5H8oMAD5ehvR2vM/Ov85B7Nvxxetsv3aOxX/qXQ0/26+1PK0Xhz+rz9oYopqIw0SrqQ6tQrSo3HUe/bq2U2TE8UeFBXTCpeGFzInZg71Umhk/Dr1pbCnVqe5/7mvVMHkePixIo1yIIhpUshZUOum5INGrWvW3fXIRdUKd9Wu2yLcm0tI0qpo9NNxBXeJGFg7YE2vNmVkbSysjUrpYFWp5aGhpdX8N/s+C9J5bss7Db1dGynDrpaGJ5dJBGrxopA8NRue+82PpuPoH8LsUKhqJkpunUyjWVXpXlINMzEHlE2w3KLjs+anZ4mTJqGoaYmNRStRQdKb/AEXXlx54QDLDLGCaAuhUE9ab3snmzykEwx6+qxlIXRqhFYMsJG7Eiury99bRPnJyEU6Q46iCqt2jGNVWnhICkjY1rWldqXoFAAJnJJyzdVGkVFVAgojpKBsVYE5tNFmXj4NLMtcnKrQkVokHWl0g8pNA0hJ6AMxJ+gA3bf8Au/H/AMRlfiY9qrzSx8OfNmORjpOcfDnmCuSyF0ZSG95wCV7wOo3recuqKNNSym9BWYEervekBeMTGDTGbBLhhUedjMVJliBasHuUdtVO0puyAeDoTW3TmmcGCjMK9qxoSKk9nUmh3J7z1tw+cfE6dR82uO3Ffzh7xX+pt8lzMckCPzWw8rYk9l2smjp6VMc0r3eWl1l1qiVIKqBEXsalITZ2w5BIg9P6KeZqZnYKplZmICqpcsSegABqSfJdzLhfDdYzkF5QKyqjNSF6/m9eqjOv4enZW2qb0BcoKC6+Z0SstOkeQDv7k+rd3f0PkvwOWigk+ZkQABJJjmoAOpP9Gs+cJwoj/u0fiy5/b/ippjnGdclQGZRSc0BIFTlz1NAep77Y4xPM6xx9rI7nSqqWLMT3AA2vszmuLx5Qjeb/ABcp8W4lJ6SOlN4e8rq+g2YvMeb+Sxin4zF41ZKxetY0hE0JcUEikRqdHUOQTT8IFTaI0haKaZ0dREYhSCcdQM+TUoBPF9C0gyNi5sEa5PbMskPaGNm0JJrFUV9Xj09C4oK1pXrbJmbZWT7eb/8A0a1Nn8PkcNyEEMtHR5I2gnX83Mmtd17gwFNS126ioIujiQxT806S0K9vkHSaUYh2opr1B8nfdoLQqFpIUCiQRna+RBFh1tO2XtborL2Yhi7PYFSo06aUoOpP0Ha8353Ex8WdOwoocEtHv4SD13PRq7d221ial4xDCGxp6a/7R+Jf0Di/mo/9ifii/n+IEyIACSQKAdfRv6Axtoo/9ifii27trhpdq+QPZ2XjV7E9bcRc3xc21XvPya8z86/zkH+xvxxeltaA86o0OOktPGHCA/yTUkU6dRersxV3S6ffeHiC6OnCdHX3QfAvPsOePGyUkkjMqqKlK0ru3XY7XYXMRYJIezY6gwUnfSCxP8K+/v5Otty9f9P/AHNfrb8CAoTb/wDG2RUUkQCItyGeNrdsHlFw1dND6ZiRN4I31R9mVVNEoKNR2Zjq2O1NxbO8iPNKyJ2asxKoKnQpJotevhG1fet0ysMYcSCVyMl/EcfT+ajI2Mpr4ZG6iOlQu7UtqHpN9lzAEyHzmXFVPVSf9N28bKTHJPY6yejbgqCCCAPR37z1v29Ry/VlyuwcwM2kSAVXVWlNtwa+W/OfFnxSomQxlxqWpBqB9BNPtsvJJi8Jc1UKhQSpC7sJJMGIOFvfk3HCxmz8NY01IYZpSSYpXQiRI6ANGrUYaDVT3EG1n5sYD4eZmamDauNyqeCVKUKf1iLX7LQElP1fBX8oyvxMe1t5pYk+NmZpliMevjcnTXTvunkJvP0pK/l6xnoibI/sM+1iFJC0AxJwtxsbVgce8GMfAjvLER2nZ5WoK6L4KdkVpUbkb0O1rjzc5Fkj5HsYneVJoIUjkBjMjeIEtUjswACWLbJ33jkmJNjxRtLCUDp4SQu/hB7ie42uJsyHFyMf1iITQOT2wCoZdKvG31bODpNaV90BS00ugqoLijeKjYCLsRB+ocqKkk3kmzWLXtWGNSmeaT62ZaMC2js1/qwNW1PL1PUW0YZyVWf1iScacQrSV9SM3ZLVg2rQCp1DbxsSxc9LzDl+HzpWgONHBl42RK7Ys0MSQuzzHUYZFFCrr3IdgK0ts5bjMLiYY8ZnM3IEh5+zI9Xx1p+ZrT6yWvpMNl6Xnp2dMk1EycgkGAMhaMn251JMJM/y11xPJcPHxuIkuVjJKsCq6uQCjBR1FK6geoN+/JcpwknG5CR5WIZWhcDSaliUIpSnl8nW8g5LbPzf8RN+Ob6k43OiMIfHkXtxWLoQ48oINP0m+42bRkLNRQKulgnXP7LtDS66xdTTvBMJsvHGwYa9TWHFctgLipxfI5CZGKWHZSqs4kw5A1UdTLEAIwffOjyaCRaa5bgOSwc94yhyBKXmimiA0TKx1Fl3oCK+Ja7dRtbTNDJjyGOVdDrSoqDSoqNwSOlrjA5PEOLBxPKgvhTY8Ekcx3kwpWU+NWoSI6/To99SRdlaFUVc7S6YXJWiBb/ZAEdLWP1droRihYKSmy2wg6j+7Giv1Xyf5Nkf9f6r4bi+RFScWfYVO2o0H0Em3vP83c3BzlxNCyiUFoJlAEUsY3Mmr0U0LvJU0Ub7il1seKCHlcVIJO2VZ4B2ujQGbWNRQddFfRJoSNyLtJN9F9CkqBBIhJ/6rHzIgwQW28b8fw/aRf2Xu8d4Tx/944vtY73aO2vtrjpbquUPc2Zw1N4cjt3N83Ntt7j8mtCedPxJfbL8BtdNaE86fiS+2X4Dejs/3VHe6i6Wm+3q7vWHmadf9P8A3NbvhZKYzdoFj7VVZoZHBZUcjYsu4LLSsZoQrHxA9zMpNehPh7v9zX61PuW/Rb/gKSBMZ2Ytpjsl+pZ5GJJZ3ckkmrMzHck9SSe+/FfSb7LcMLNbDcuMdZCaUZtnQUYHQdwNQbeqnpbYZPG7EU1Emnkqa99zm1xgtZ8TzAgiGLkGkSamjPcCdyCPKe4/Z5LZuRzjnza9OlEBWMd9Cdyx8p/hbN2o8huO1HkNwFNAWV58jvL02vU0dOjlXQT4mMATmBk3STfj4P8AEZf4mPercHyS8hI7VTUnGZYdAqKVP1fXSoJHkJ63muHAM3DCszQiOeUhysZR+0SOqgvNF4l01IFdmHS1l5sYa42ZmaZRLq43K7oxTdPcTS/xpdPSaoGjV0Zmcj6wccHTFO9UpKt6PWItaW5rkVzIcSFCriCEEsqKPEY1BFUUVAA3PcbcMrGmzMzAghXVJI7BRUKOqEkk7AAAkm6WLgpHBQTRVkj3YrDrAZF8NfXPRBFegPvi3Kq5CzLJE8NO2x1MwjBpWM6lrkJ4wVGoDUoqKNfatWC1pUMr02EYiM8Wmj0wgFBN1NsKNpOJtjvarx4+Oj/WscM3rr43HvJLLVuyXIBPxevo6QAO1XxHrW0zzfFoMPH5DBdp8OSp1Oy9tCxWuiYE1J6kMKki3PhY+zxuZTWrU4pxqBTp4l30yPTpWlRbPjoIsb1bUjxlKFf6NRnYyHtWVpmJP1gAVWQ1jXx3SpqAqVcbCiLD6H1KABTi27MNLcl8fzf8RN+MbVOLz6HH/pNTJCgVAP8AMUbKF7lPl7u+05PjZWVPPOITGJJpiBLJDE2zkEUkkUkqdmIFNQIrfl+r8r3EX/2cX99d4iktCQoiwB2NG0qtoi1LpxaCCCJB1HtGT8cnIfKneZ6BnI2HQAbAfYO/vv0y+mL/AIPG978E30OOzCQBGjE7ADIxiSfIAJqknuAtxXCGXDju7tjlYEi0usW/Zll1rryY20n31G4NyK0JuwbAFCy2JFljrEqWpSlEkqMknM5tRY+Q2V5o8mj7riz4wgBqey1FKiMnxBDU0Uk0DEdLRvHD+nYvvZEP2VkFK/T3Wt8LFWPzc5qHtQwbIwvHRNqmPyTMv88XRx41x44410Sdm8clIVi7WZon17j1ttTtQKKdN/C21KVFaEfMJEwahiw5oT1tVSbnZ1lo3j/7wxfax3ukd4Vx2+fiHyyRH4L3SO8PbPFS3Tyh7Wy+GpvDkdu5vm5ttvcfk1oTzq+JL7ZPga101oTzq+Ir7ZPga9HZ/uqW91F0tN9vV3esPP8AByZcSYSxNpcIQDQNs2pTswI6G7U+TLkshlYMUjSJfCq+BBRR4QK/T1tthFW/0j8Y2qIUwNvF4WFJHlWXTpBpqBVCFBcDe/QqVJCzeJpoIEXlRPlm21TBKYmB3lsF0JfTP2WrnxYslO0iHjcvoo6Ijdn6R0yOpVAKBpCAoPfaVlXROVkBXS2l1OxFDRgffG4NqtISYCkq3TyuFSBZIPYyPGyJl1RwyuK0qqMwr5KgXXIKkgggjYg9QRewLnYqxKsWRjooXSPGo8NNqioJ7vS3tM86+FLjag8TzAppZChL+UHTU0pU9wrdUVCTEPlDT3/h2N/iMr8WC1d5mfHc+g/8NyfhW0j/AOHY3+IyvxYLWfmcw9azV0rVeNyvENqiqnfykH8LqRt3C+OlH/8ALUGufLpuaOJP7yaKyIceCOJI5DNJ2QMzCnZKxUUjj21MV6O9aFtlG1beOaHix9u6QfxjtNorNHRVLUj1EAE0AXcmncO82ruRx58rJwocdGllcydmi95BjNfIFHVmOwG5u1UIStBJiL5JJwscBgfJvPm/hZGJBzyyoFL8W9KMrV3cfgk2hMjDnxNAmQLrFVoytWlK+iT5b2DLzsbCXJw8jPhbNlgIy5mJ0Qp3YuOtD4zqPpdN3fegvOec5I8lOmhmljx0IDUr1Iq3+zYAE0uOjws6RWEhK1I5ueJQSmCqIwOUvgVVAqlTVEhKjUIHRBmwAzj4vjnfjS/RN/7qe2KKIzSLGujUxoNTKijylmYgKo6knpb7zvxlfom/93Pbj5vc5j8PkFpYEeOUJHNSMFtK10yx9aFf8yP/ADB4h4rgKi6dBJQg1DdwBjN2YBUZMWtOsMOLMhWCbtVR4g8raVV3DjU0Y6iP3OrxHrt0v05aSJ8kEOjfVJuCD+E96jy/M8vx88DwrxuRg5Tp6vkri6hR2A0ORJQOO7oG941FseZ53cpiyiMR8c1VVqnFp1LD+tPkusjSK1QoWmmg9FX+732z0LCNTmUpEgk4jL+XS4dO281+aRWQasrDGpjRF3jqWPcB1NpyBcZeUxlx2eSNZ4AHcBS5DrVgo9FSfRBqwHU27cj505/JYT4sgxkSR17RYsfQWVSGU6tbAbgahSvSh62w8arHNxmCsQuRAGYAkAmQUBPQV7q33opqBNdVQBBWpSroM/oAxganFUSkC2AB9XW4/wDvDG9rHe5R3h3H/wB4Y3tY73CO23tnio7p5Q9zZfDV3hyO2Lm+bm249x+TWhPOr4ivtk+BrXTWhPOr4ivtk+Br0dn+6pb3UXS0329Xd6w8+w8lsSdJlRZCq1Ab0erDehHlv3GZIsUkQjXS9e/dampp+mg/jW6Ef/aPhN2FVnZUQFmYhVVRVmJ2AAG5J7hb/CEkSf3DaYqLAug2WmO3FuuPy8sGM+M0Amik1hlaVwNLkM2gL4Ueqj60Cumq0obZMiR8meWVlAaR2dgOgLksaVPTfa3jMxoMNFhLGTKDVm0sDFD/AOiKA65PdsDpU+EV3toHpN9lyuhwl1+zbyfBZobyWo14jNkwkzURXidtACt9ZWtPRNNh3kdK3WzMGbBMaylKupYaSTShAINQN9+64hSCYvW/B2Do1dKDUNNQQAklWXSwt73YwoUnwlSZjAsc8pSQvAA5dI9S0lkQ1TSpqKjxb2tfNjHggzMzspu1rxuVXxQmm6f1Uj/xpaCc04+D/EZf4kF6B5q8ZlY2dkiQIDNx2QqUatSWjArVRTqLpaUk/LVlXjAmRZHF4vklSRUQkxKsNZsaf46FeyXGxnWeTIXSEQYzTEuigioyAwjXTqbVsBUm1dPPDwKNjRTxfrCVdORlaowMVaCsOOJWUF9gTvsfG+9BbTkvH5oYRxsQiXkpk0ZOYBVMaigmGGv4Q2P8596C0zzChPVwP/WPUkksyEkk7kkkkk9TfG4dJWm8Vc0SSiQJXFt4j06hniXOQgGIvZ93d263HqOESSc2pJJJMmKSSdySTk1JJ6k3ZjgxEjaIZUZD1B8WGHOr+V6z3d1dh17rTcMbTyLGhXUxpVmCKPfZm8KqO9jsLs5a4sbrHjs8gRaSSk+GV+8xpQFYx0WviYeI0vRuK+6v/j8HxN04pB8XczcvGyZm9ZXJx5Y3mRkRIpAKzSPuWkQ6hqKnYg0qLoauN/rc37iH/wAxflyu/JZgH5RL+Mb4HG5xj7UY0xSmrVp2p1r/ANb3FNiU9IpsFk2eTU44NYcR5wYWAhwphPk4Mx+tikiRTGSa9tGUmY6gaEgAVpqB1C7XL8LHDJFOclpMSZFGNlL2Oh1FSFkeSVPrdz3UelRQ1F5r0NDse8d4vQuN5iPj0iwsuL1jjsnFgM8O5MbOu80XeGruyilT4l8V1alJVNfOUZvGb6ZHTGsZBerXgX0SQRCvI6v4bV6hg/lg/bxP/MW7Y7RRJFDFLHNoeNkjRsRJJXjfWoJGQdTMQFqQTToKm/DkfN18SeJoZ45cDIGuDNZh2apSpEpH4YHogCsnRRqqLacc4/60xhjdr2QngCmUjW9HWrkAUXUdwm+kbVvsmKtO8mqtQg5AeRzB1hxNhgpDbuO3z8X2sX9l7hHeIcf8fxvax3t0dtvbPFS3Tyh7uy+GrvJ5Hbsvm5ttvdfm1oTzq+Ir7ZPga101oXzp+Ir7ZPgN6Oz/AHVLe6i6Wm+2q7vWHm8f/aPhNu2JmNi6tBKMUkCyqo7SMuKHTWh8QFCagr1U9atkEUszhIo2kYpXSoJNAWJNB5B1v2eKeIgPEyFlDDVVaq3RhUdD3G390VAJJtxibe3W2iAcYswwscxxvKyoilmboo3J7/8Ao34D0m+y72LmZWGWMWgatOqtDXTqFK7MvpGulhbfVy7kgVJqeg3O/dtfWbXGCGp+M5c4Y7KXU8W5WnVD1oPeY/oNtebmS50vaPsBsi9yDyfb3m26re5H6bKv7kfpuAppCioC0u0rS666KaClkoSZA6icwMhk3J/7vg/xGV+JBa94/wA4IHCyZGdkYkyY8sQKqZNRIWgWqSBQxUEEUKkXnsWTD2AhnjmOiR5FaJ0X84qBgwkRq+gCCKd999px/wDV5v3uP+6tAqErQUXgomQUhQImcy6K6YWUGSkptBBg4Q3Lls0ZuiDH7R4cdJHFdRqW9N/Fv9JO7He3DOw8jkMrDxsaMySSdrpHcB9XVmPRUXvb+26PHBcyUYWHDmO82rwl8egqAC7sIqhFoCa7e8elq3kOVxuCSTAw3ebKcac7NiKK0dAB2GOWBC0pv7nqfGdqukV1qqpFNM1OkYIgJBsvGDgMhng50aYpoIPCMDMk657y+jyXG+a1MCGGPkZTpTkpSBpdRscaPu8IJNGqNqPVjsnua4WGGFeS4xjPx0u9RUvit3xyjqFB2BO6nZu4lPasD+qzfvcf91b7xXOx8SzLHDPNBLVcjHmaBo5UbY7BB4wPRJ2IqrbdOXMLo9Olzil/rvRFXtt6J9MYYPveCrFQBlH6fj3tqkeGLnpXn9BcuUtXu8RoT9DUNrh+Wwn/APmwjofS60+yn29bYeZ4CEqOU4/IR+PyCW1yGQnGcneOXSruBq8IJHhPhbuJS/qC/luH+nI/8vfRCqdVIIKrBdIgykjEERYXAgpP1bnz2Rh5DxNAyu/iDFDVSvcTQelWvXel2cbisrmMnDx8df8A4WMZJG/NwppNXc/ir1Y9Lqcf5v5HKZKwY0+PKesjL2xWFPdvqiQe8q1qx6Wr8zNhhxv1TxMWXNigiHJy4KdrlzAfmw5RhooD06gaV8PWFSrdIRTPTAMlWFMHMzFvpTn2OSUzaR4Yn963R5vlsSLDHDca3aY6OGyMggE5MoOolKeFUDgElQA3RdhUpjjY3bLxpArFVyYAzU2UmQUB+m+P6CP8rN+9x/3VuUfKRwxxosWQyxFGRWfHArG2tdRSIE+KlTu1BQEVN96aE0qZQhKzMkkxKiRibc2irxM/sNm4/wCP43tY722O8R4349i+0i/svbY7bW2eKlunlD3dlcNXeTyO3ZcWW23uPza0L50/EV9snwG1y1obzp+JL7ZPgN6OzvdUd7qLpad7aru9YefYsskD643dGCUDISG3LAgEb7ja7ckskpBkd3KqFBYk6VXYLv0A6Ad108ZWd1VAWYhaAd51E2qosjHYmYxOiMKzMESSoFQRpLqdjuehIFb9DpppG1a0oPeLSLcPg2zTEpxgebTn2H9G/luv+G32WsOx7fGbIVFUSiaMzyB1CrH6TOY4nQUqAFDF222paTkjaKeWNxRkYowrWjKSp3HXcdbkoICgErv4zZEPnUjIy3uPhcqbBjzIzG4kYqIq0k2NCd9iBtU+/dTOwJMBo1d0cyKW8IIpQgU369e67fG8q+DVHBkiNaLXdT/J94nqPtttysuXMlMkp36BR6KDyL/b5brp52/aRdH17vJ3KnyPyoKAvn1QCCTCIxV33suptve303qnmtwkGdjyrkCNHWV1akSPNGU0jTM0leyVqkIgA7SjV6XlZ6teg4PK8ZNkZGXl/wBFJWAOq6pTkSmqs5VSo0pQOaKoBPltVJvkAqNMWm/E3SMLJBtwDzCooBIRzn9AYJ8zY++Q5J+BfMw8NIYpskQl8iONYpYYuzoYjGCeymJ3dQdKdQKnbP4xXYdS1PtJtS8/k8fPkMuEkdFllLSpEIxIDQDxamL71bUaVraZTvp5dr46MkBMhBQVYziYsH0wGT6LJJxnqlrqLzO5OUSmsS9mhfxLONVCBpX6vdt+lp7kOLyeMaNZ6fWBitA49EgH01Xy91rvjvOnEjgnGSZ1kkx2j8Ks416l3qCKA0J960Xyma/JzF0DmOBDTV1AJ3Y16V28O5oL01CnbBk2Rj5vMpr0i8nnBCeleJCQMYEdrceN5iXhvVSEE2PkYxGVjNTTMvbzLq327QLsCdiPC21uk3mr6/NBPw0iS4OUSdbtvh09NJQTqIXoo9KvhPltGZP5jB/w3/8AYmv2TksmPGlx45po1l0rIEYATIBSko8oHhDLQlfC1QBeOqlUlK6JuLMhZiUkSYJGZGR8bHqgi0KtGWtqvN5TFw0j4fiD/R+1jGXlfh5j6wGAYf5fcSNiPCvh6pQ5M+PNMsMskSjJlYBGKgMruoIAIFQuw96/DEhkd0kVCUjkh1tsAtZAB1pXp0Fel2KIuTkSSxs8aTzAgdNTSvpDV7tj+i+9OjTQoIkWiVKXbKieJXf+w5IJUdXZkPJ0evl7z/z/APm+T0NqZ58eCMgpJHvSNOyjIoDSQau0NK++DUGovy5LjWx+0PZpCYtYdKyAuE0amjV4kqE1rVqgMD4K0N3FppJEpqpV3Qbex9FAJ/Vbqgth4347i+0i/svbI7xPjfjuL7SL+y9rjtm7a46W6rlD1tlcNXeHI7dlxZbae6/NrQ3nR8SX2qfAbXDWh/Of4kvtU+A3pbO91R3uoulp3tqu71h59i5E2LMssJAdV2JANN2HQgi/b1nICOlV0vXUKeU1P/Xd3XUTr/pHwm7sEEuTKkUSM7uaKB3+Xc7ADqxJoo3Nv8JSRa2hfUBAUYtMTZbi7GPyOXjRvGiwFXBVw8YfWjEMY2J/yyyhqbHUNjbc8kssskjkM7sXc9KsxJJ28pNu2YMSBFx4dE8itWXKFdLN/VwDYdkve5FZDuKC2gek32XIAOLPH5Fs8fkW7mNjTZcqxRLqZq9dlVR6Tsx2VF6sx2F2cw4iBIMYCTs69pknUDOx9wp9GFfwARqb0j5Lk0bMAxJ6dbgxk+T9Jv1Xq303excWXMlEcYA21M7+GONB1kkboqDvP2CptIGbG2hGHk/jcrq36dbdsxsSqR4yVWMENO1RJkMerlSaIn9WnUD0jW2yMEmg72p+kgWR5MZ4/wCT/G/ZZ8hYzGG8B1eHqPF1I26n/m19F5k50glJmVOzjLisL+MggaR4+u9pjlOJn4lollNe1DEeEr6JA7ya9b6FChMzZ3jPzfBNalUIAMzMSk5dobcubAYoo58dpDEpRWScxVUuz0K9k4qCx3BG3dZ61g/kk3/2/wD9a2sKXcKoqWagHlJNALfvm9yfZ6zEo2rpLgP0rTT1r711DdTmR/kR1uza/SPmI441iXHmMamqo2VVR49fdjhqE9aEGhpUW3jMyWimSqaZ5DI4oN21E1BoSKEmm9t8sUkLFJEZGHcwof8Ar6LvYUDZUsECbNK4QbV3J8g63NKEk6/OeVl8okg3bDMWWZ4OJcjImChyp06qbU9I1PS703K5s8JhfsNFHACxKpXtGDS6T1HasoaTykbUFq5PMrNaGSXtlBQoAnYvVtVdx4+6m9pHkuPl4zI7CU1bQr+iV2avcSfJfU0ruWBjEYvinSE1CAFEkiRIOHmHV4347i+0i/svao7xXjfjmL7SL4Be0x2z9tcdLdVyhubZPDV3k8jtWXFltp7z82tE+c/xJfap8BtataK85/iS+1T4Dels/wB1R3uoulp3tqu71h5ynX/SPhNuUOS8KOgLaZEZWAbSfEN9J3oDQBx0cde62kNTvptTpXvPvjy33r/lD9k/Kt/dEgAzrbNmG4Y+NNlOEiQse89FXYnxHu2Bp9F0wKM/vbfovuLLngr2UzJqpqAHhalaalJKtSp6g3X1mpYvUk1JKk1Pl9Lrcr1rRuceS8cUkQLaHXSRq0nqGp3+AsBqTo1Aetxj4s+UxWJC1AST0UUFd26A+QW3a/5Q/ZPyrsRZk8AIjnZASCQB4SQKAlSSCR3Gm2x6gWghMxNtp+LUmX5L+F9P9luAyXEDwVbQwX8KnRtVG6gpWp0dA24Na21BqfhfzT/zfXafyh+yflWG6qJmy0dutkw3GHFnyA5jQkIrMzHZRppUVO2rcbe/dFO/6b9Y8yeJSiTsqkklQDpqQATQkitANxuO66oan4Q/ZP8Aza3rWj07jvOnHggnXIhmMkmO0VYwhUtqU6jqdTvTfrvaUz8mXkpGmSMrFCppXbau58mo94HSgtPa/wCUP2T8q/QZEqqUEpCmvhoaeLrsTsT5Rv8ApvqapNhJyy1OsNHQghSAAROJJABMmH64E6YuZFNINSoxqBv1BFaHyVra8fn+OfrLN3f5bV29/rT3rzWg91/N/wDzZQe6/mn/AJuqpAUZMu1LUfN8hjZxi7IElNVXKlfCei0PkO+229tEEjRGN1NGQhgffBunQe6/mn/m+w1BTV/NP/NzRCdbDa9Tg86sNcKeF4JxJK0LeEIUGiurcuD37bWhs2WbNeTLZNKeFV95eige698jvNs+v+UP2T8q/Q5EpTs+1YrSgUgkAA1oKnYV3oOu1el9lVSrEnGcM4dZFBFMgoABiLZPRmYDt8b8cxfaRfAL2iO8X42nrmPT+tjH6KXs6WzttcdLdVyt17J4au8nkdq5vm5ttvffk1orzm+JL7VPgNrRrRfnL8SX2qfAb0dn+6o73UXR0721Xd6w8yssst+tlsssssYyyyyxjLLLLGMssssYyyyyxjLLLLGMssssYyyyyxjdeM+N4/tU+G9mjvGeM+N4/tUvZo7au2uOluq5W49kcFXeTyO1ZfNm9tt774a0Z5y/E19qnwG1k1ozzk+Jr7VfgN6Oz/dUd7qLo6f7Wru9YeaXFzcW/Wy2WWWWMZZZZYxlllljGWWWWMZZZZYxlllljGWWWWMZZZZYxu3GfG8f2q3skd43xnxuD2q3saW1dtcdLdVytybI4Ku8nkdm5rfNzbabgfm1o3zk+Jr7VfgNrFrRvnH8TX2q/Ab0tn+6o73UXQ0/2tXd6w81uLk9bi362UyyyyxjLLLLGMssssYyyyyxjLLLLGMssssYyyyyxjLLLLGN24z41B7Vb2JLx3jPjUHtVvYUtq7a46W6rlbk2RwVd5PI7NzfNlttuF8NaO84/iY9qvwG1i1o7zj+Jj2q/Ab0dn+6pb3UXQ0/2tbd6w81PW4uTcW/WyWWWWWMZZZZYxlllljGWWWWMZZZZYxlllljGWWWWMZZZZYxu3GfGoParewR3j/GfGoParewR21dtcdLdVytybH4Ku8nkdiyyy223C//2Q==", "shotShape": "phone", "icon": "data:image/jpeg;base64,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"}];
+function renderOtherApps(){
+  const box=document.getElementById("note-apps"); if(!box||box.childElementCount) return;
+  box.innerHTML=OTHER_APPS.map(a=>
+    '<button type="button" class="oa" data-app="'+a.slug+'">'+
+    '<div class="oa-head"><img src="'+a.icon+'" alt=""><div><span class="oa-name">'+a.name+'</span><span class="oa-genre">'+a.genre+'</span></div></div>'+
+    '<div class="oa-catch">'+a.catch+'</div>'+
+    '<div class="oa-body"><div class="oa-points">'+a.points.map(t=>'<span>・'+t+'</span>').join("")+'</div>'+
+    '<img class="oa-shot" src="'+a.shot+'" alt=""></div>'+
+    '<div class="oa-go">App Store で見る</div></button>').join("");
+  box.addEventListener("click",e=>{
+    const b=e.target.closest("button[data-app]"); if(!b) return;
+    const a=OTHER_APPS.find(x=>x.slug===b.dataset.app); if(!a) return;
+    const url="https://apps.apple.com/jp/app/id"+a.id;
+    const h=window.webkit&&window.webkit.messageHandlers&&window.webkit.messageHandlers.openURL;
+    if(h) h.postMessage(url); else window.open(url,"_blank");
+  });
+}
 function isNativeApp(){
   return !!(window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.hintReward);
 }
@@ -493,7 +624,7 @@ let audioStarted=false;
 let veilOpen=false; // 黒画面の演出中はBGMを止める
 function desiredTrack(){
   if(veilOpen) return null;
-  if(seen("p50")) return null; // 最終ページは無音
+  if(seen("p50") && !(ch2Open() && has("c2start"))) return null; // 第一章の最終ページ(p50)以降は無音。第二章に入ったら鳴らす
   const phase=document.body.dataset.phase;
   return (phase==="deep"||phase==="abyss") ? "behind" : "under";
 }
@@ -553,6 +684,32 @@ function applyVolume(){
 function cycleVolume(){
   volLevel=(volLevel+1)%VOL_LEVELS.length;
   applyVolume();
+}
+/* 端末ごとの表示の設定(しおりには入れない)。font: 標準 m / 大 l / 特大 xl */
+const PREF={font:"m",goalbar:true};
+const FONT_LABELS={m:"標準",l:"大",xl:"特大"};
+function loadPrefs(){
+  try{ Object.assign(PREF,JSON.parse(localStorage.getItem("hainomiya_pref")||"{}")); }catch(e){}
+  if(!FONT_LABELS[PREF.font]) PREF.font="m";
+  applyPrefs();
+}
+function applyPrefs(){
+  document.body.dataset.font=PREF.font;
+  try{ localStorage.setItem("hainomiya_pref",JSON.stringify(PREF)); }catch(e){}
+  syncAdSlot();
+}
+function setPref(k,v){
+  PREF[k]=v; applyPrefs();
+  renderNote();
+  const gb=document.querySelector("#main .goalbar");
+  if(gb&&PREF.goalbar===false) gb.remove();
+}
+function prefsHtml(){
+  return '<div class="prefrow"><span>文字の大きさ</span>'+Object.keys(FONT_LABELS).map(k=>
+      '<button type="button" class="prefbtn'+(PREF.font===k?' on':'')+'" onclick="setPref(\'font\',\''+k+'\')">'+FONT_LABELS[k]+'</button>').join("")+'</div>'+
+    '<div class="prefrow"><span>検索画面の上に目標</span>'+
+      '<button type="button" class="prefbtn'+(PREF.goalbar!==false?' on':'')+'" onclick="setPref(\'goalbar\',true)">出す</button>'+
+      '<button type="button" class="prefbtn'+(PREF.goalbar===false?' on':'')+'" onclick="setPref(\'goalbar\',false)">出さない</button></div>';
 }
 function initVolume(){
   try{
@@ -615,6 +772,14 @@ function checkMilestones(silent){
   });
 }
 
+/* ---------- 振動(アプリ版のみ) ----------
+   found: ページの発見(軽く)/ok: 合言葉が合った(成功)/ng: 合言葉が違った(失敗)/miss: 0件(ごく軽く)。
+   受け口(haptic)の無い古いアプリやブラウザでは何もしない。 */
+function haptic(kind){
+  if(!isNativeApp()||!window.webkit.messageHandlers.haptic) return;
+  try{ window.webkit.messageHandlers.haptic.postMessage(kind); }catch(e){}
+}
+
 /* ---------- utils ---------- */
 function norm(s){
   if(!s) return "";
@@ -641,9 +806,14 @@ function toast(msg){
   requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add("on")));
   setTimeout(()=>{ t.classList.remove("on"); setTimeout(()=>t.remove(),500); },2600);
 }
+/* 検索窓の入力候補(手に入れた手がかり)を作り直す */
+function syncKwList(){
+  const dl=document.getElementById("kwlist");
+  if(dl) dl.innerHTML=S.keywords.slice().reverse().map(k=>'<option value="'+esc(k).replace(/"/g,"&quot;")+'">').join("");
+}
 function addKw(kw){
   if(!S.keywords.includes(kw)){
-    S.keywords.push(kw); S.newKw[kw]=true;
+    S.keywords.push(kw); S.newKw[kw]=true; syncKwList();
     toast("手がかりを入手:「"+kw+"」");
     const nb=document.getElementById("notebtn");
     nb.classList.add("pulse"); setTimeout(()=>nb.classList.remove("pulse"),4000);
@@ -653,21 +823,138 @@ function flag(f){ if(!S.flags[f]){ S.flags[f]=true; refreshPhase(); } }
 function has(f){ return !!S.flags[f] }
 function seen(id){ return !!S.visited[id] }
 
+/* ---------- 第二章(買い切りの追加章) ----------
+   持っているかどうかはアプリ側(StoreKit)が判定して setChapter2State で知らせる。
+   しおりには入れない(しおりのコードを書き換えて開けないように)。
+   ブラウザでは debug-config.js がある開発環境だけ、購入なしで開ける。 */
+const CH2={owned:false,price:"",debug:false,busy:false};
+if(!isNativeApp() && window.__DEBUG_CONFIG__){
+  CH2.debug=true;
+  try{ CH2.owned = localStorage.getItem("hainomiya_ch2_debug")==="1"; }catch(e){}
+}
+function ch2Open(){ return CH2.owned && !!S.ending; }
+function pageAvailable(p){ return p.chapter!==2 || ch2Open(); }
+function milestoneActive(m){ return m.chapter!==2 || ch2Open(); }
+function currentMilestoneIndex(){
+  if(ch2Open()){
+    const i=MILESTONES.findIndex(m=>m.chapter===2&&!m.done());
+    if(i>=0||has("c1skip")) return i;
+  }
+  return MILESTONES.findIndex(m=>milestoneActive(m)&&!m.done());
+}
+function setChapter2State(st){
+  const was=ch2Open(), wasOwned=CH2.owned, wasBusy=CH2.busy;
+  Object.assign(CH2,st||{});
+  refreshPhase(); updateHud();
+  // 購入した人には広告を出さない。いま出ている広告枠も消す
+  if(CH2.owned){ const slot=document.getElementById("mrec-slot"); if(slot){ slot.remove(); syncAdSlot(); } }
+  if(CH2.owned!==wasOwned){ refreshHintViews(); track("ch2_owned",{owned:CH2.owned?1:0,busy:wasBusy?1:0}); }
+  if(document.getElementById("note").classList.contains("on")) renderNote();
+  // 購入・復元の操作で持ち主になったときだけ知らせる。起動時に購入記録を読み終えて開いたときは、トップを描き直すだけ
+  if(!wasOwned && CH2.owned && wasBusy){
+    toast(ch2Open()?"第二章を解放しました":"購入ありがとうございます。第二章が遊べます");
+    toggleNote(false); goHome(); return;
+  }
+  if((was!==ch2Open()||wasOwned!==CH2.owned) && document.getElementById("landing")){ document.getElementById("main").innerHTML=LANDING(); return; }
+  renderCh2Boxes();
+}
+function renderCh2Boxes(){ document.querySelectorAll(".c2box").forEach(el=>{ el.outerHTML=ch2BoxHtml(); }); }
+function ch2Action(action){
+  if(isNativeApp()){
+    if(!window.webkit.messageHandlers.chapter2){ toast("このバージョンでは購入できません"); return; }
+    CH2.busy=true;
+    renderCh2Boxes();
+    track("ch2_tap",{action:action});
+    window.webkit.messageHandlers.chapter2.postMessage(action);
+  }else if(CH2.debug && action==="debugUnlock"){
+    try{ localStorage.setItem("hainomiya_ch2_debug","1"); }catch(e){}
+    CH2.busy=true;
+    setChapter2State({owned:true,busy:false});
+  }
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-ch2]");
+  if(b && !b.disabled) ch2Action(b.dataset.ch2);
+  const st=e.target.closest("[data-ch2start]");
+  if(st){ CH2_START_ASK=st.dataset.ch2start; renderCh2Boxes(); }
+  const go=e.target.closest("[data-ch2go]");
+  if(go){ const v=go.dataset.ch2go; CH2_START_ASK=""; if(v) ch2QuickStart(v); else renderCh2Boxes(); }
+});
+/* 「第二章から始める」は取り消せないので、ページの中で一度たしかめる(アプリの確認ダイアログは「やり直す」用の文言のため使わない) */
+let CH2_START_ASK="";
+/* 購入した人が、第一章の結末を見ずに(機種変更・入れ直しでしおりを無くした、など)第二章から始める。
+   第一章の結末は本人に選んでもらう(第二章の文面が変わるため)。第一章のページはあとからでも読める。 */
+function ch2QuickStart(ending){
+  if(!CH2.owned||S.ending||!["kaesu","wasureru"].includes(ending)) return;
+  S.ending=ending;
+  flag("c1skip");
+  track("ch2_quickstart",{type:ending});
+  updateHud(); refreshPhase(); autoSave();
+  toggleNote(false); goHome();
+  toast("第二章を始めます。トップのメールから");
+}
+const CH2_PITCH='本編と同じくらいの長さ(50ページ)の、物語のつづきです。新しい謎、三つの結末、住人の名を呼ぶやりこみがあります。一度買えば、ずっと遊べます。<b>購入すると、広告が消え、ヒントも広告なしで開けます。</b>';
+function ch2BoxHtml(){
+  let inner;
+  if(!isNativeApp() && !CH2.debug){
+    inner='<p class="c2note">第二章は、iPhone アプリ版「灰宮村」で遊べます。</p>';
+  }else if(CH2.owned){
+    inner='<p class="c2own">購入済みです。広告は表示されず、ヒントは広告なしで開けます。</p>'+
+      (S.ending?'':CH2_START_ASK
+        ?'<p class="c2note">第一章をとばして、第二章から始めます。第一章の結末は「'+(CH2_START_ASK==="kaesu"?"名を返す":"わすれる")+'」を選んだことになり、あとから変えられません。よろしいですか?</p>'+
+          '<div class="c2start"><button type="button" data-ch2go="'+CH2_START_ASK+'">第二章から始める</button><button type="button" data-ch2go="">やめる</button></div>'
+        :'<p class="c2note">第二章は、第一章の結末を見たあとに始まります。機種変更などで記録が消えた人は、第一章をとばして始められます。第一章で選んだ結末を選んでください。</p>'+
+          '<div class="c2start"><button type="button" data-ch2start="kaesu">名を返した、として始める</button><button type="button" data-ch2start="wasureru">わすれた、として始める</button></div>');
+  }else{
+    const dis=CH2.busy?' disabled':'';
+    inner='<button type="button" class="c2buy" data-ch2="purchase"'+dis+'>'+(CH2.busy?'手続き中…':'第二章を開く'+(CH2.price?'('+esc(CH2.price)+')':''))+'</button>'+
+      '<button type="button" class="c2sub" data-ch2="restore"'+dis+'>購入を復元</button>'+
+      (CH2.debug?'<button type="button" class="c2sub" data-ch2="debugUnlock">デバッグ:購入せずに開く</button>':'');
+  }
+  return '<div class="c2box"><div class="c2t">第二章「四十四番目の名」</div>'+
+    (CH2.owned?'':'<p class="c2d">'+CH2_PITCH+'</p>')+inner+'</div>';
+}
+/* 調査ノートの「第二章」欄。アプリでは、いつでも購入・復元できるようにする(機種変更や入れ直しのあとでも) */
+function noteCh2Html(){
+  if(!isNativeApp() && !CH2.debug) return "";
+  return '<h4>第二章・購入</h4>'+ch2BoxHtml();
+}
+/* 結末を見たあと、トップに届く二通目のメール。買う前は途中まで読めて、続きは購入の案内になる */
+function mail2Html(){
+  if(!S.ending) return "";
+  const nm=S.playerName?"「"+esc(S.playerName)+"」":"";
+  let h='<div class="mailcard mail2"><div class="from">From: 学芸員M &lt;curator@mitsukawa-museum.example&gt;<br>Subject: 四十四番目</div>'+
+    '<p>突然のご連絡をお許しください。御津川町郷土資料館の学芸員です。十九年ぶりに、資料館を開けることになりました。</p>'+
+    '<p>再開の準備で、灰宮村の移転者名簿をあらためて複製しました。表題は「全四十三世帯」。けれど複製した紙の余白に、<b>四十四件目</b>が書き足されていたのです。</p>';
+  if(!ch2Open()) return h+'<p style="color:var(--ink-soft)">そこに書かれていたのは——(このつづきは第二章で読めます)</p>'+ch2BoxHtml()+'</div>';
+  return h+
+    '<p>'+(nm?'そこに書かれていたのは、'+nm+'。あなたの名前ではありませんか。':'名前の欄は空白で、墨だけがまだ乾いていませんでした。')+'</p>'+
+    '<p>心当たりがあるのでしたら、検索窓で '+q("四十四番目")+' と調べてみてください。複製は資料館のアーカイブに上げておきました。</p>'+
+    '<p style="font-size:12px;color:var(--ink-soft)">追伸:このメールの送信記録に、なぜか「saguri」という文字が残っています。</p></div>';
+}
+
 /* ---------- phase / haunt ---------- */
 function refreshPhase(){
   const b=document.body;
+  syncTotal();
   let phase="day";
-  if(S.ending==="kaesu") phase="dawn";
+  const inCh2 = ch2Open() && has("c2start") && !has("c2end");
+  const e2 = ch2Open() && has("c2end") ? c2End() : "";
+  if(inCh2) phase = has("c2deep") ? "deep" : "dusk";
+  else if(e2) phase = e2==="kaname" ? "dawn" : e2==="tsugu" ? "dusk" : "day";
+  else if(S.ending==="kaesu") phase="dawn";
   else if(S.ending==="wasureru") phase="day";
   else if(has("abyss")) phase="abyss";
   else if(seen("p37")) phase="deep";
   else if(seen("p24")) phase="dusk";
   b.dataset.phase=phase;
-  b.dataset.haunt = (seen("p24") && !S.ending) ? "1" : "0";
+  b.dataset.haunt = ((seen("p24") && !S.ending) || inCh2) ? "1" : "0";
   document.title = ({day:"サグリ検索",dusk:"サグリ検索",deep:"サグリ検索 - みつけて",abyss:"█████",dawn:"サグリ検索"})[phase];
   // haunted placeholder
   const ph=document.getElementById("qbox");
-  if(S.ending){ ph.placeholder = S.ending==="wasureru" ? "....." : "調べたい言葉を入力"; }
+  if(inCh2){ ph.placeholder = has("c2mado") ? "うしろに いる" : has("c2deep") ? "なまえを おいて きた" : "よんじゅうよん"; }
+  else if(e2){ ph.placeholder = e2==="tsugu" ? (S.playerName||"")+"、きょうも ありがとう" : "調べたい言葉を入力"; }
+  else if(S.ending){ ph.placeholder = S.ending==="wasureru" ? "....." : "調べたい言葉を入力"; }
   else if(has("abyss")) ph.placeholder="なまえをよんで";
   else if(S.playerName && Math.random()<0.25) ph.placeholder=S.playerName+"、さがして";
   else if(seen("p24")) ph.placeholder="さがして";
@@ -677,21 +964,41 @@ function refreshPhase(){
 }
 
 /* ---------- save / load ---------- */
+/* しおりのコードに入れる中身と、読み込み。購入状態(CH2)は入れない */
+function saveCode(){
+  const data={v:S.visited,f:S.flags,k:S.keywords,y:S.yamainu,n:S.playerName,e:S.ending,h:S.hintUnlocked,ql:S.qlog,st:S.stat};
+  return "HAINOMIYA-"+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+}
+function applySaveData(data){
+  S.visited=data.v||{}; S.flags=data.f||{}; S.keywords=data.k||[];
+  S.yamainu=data.y||0; S.playerName=data.n||""; S.ending=data.e||""; S.newKw={}; S.hintUnlocked=data.h||{}; S.qlog=data.ql||[];
+  S.stat=Object.assign({q:0,z:0},data.st||{});
+  S.milestoneDone=[]; checkMilestones(true); // 読み込んだ時点で達成済みの目標はSEを鳴らさず記録するだけ
+}
 function makeSave(){
-  const data={v:S.visited,f:S.flags,k:S.keywords,y:S.yamainu,n:S.playerName,e:S.ending,h:S.hintUnlocked};
-  const code="HAINOMIYA-"+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  const code=saveCode();
   document.getElementById("savearea").value=code;
+  const text="灰宮村(サグリ検索)のしおり\n"+code;
+  if(isNativeApp() && window.webkit.messageHandlers.shareSave){
+    try{ window.webkit.messageHandlers.shareSave.postMessage(text); toast("しおりを作成しました"); return; }catch(e){}
+  }
+  if(!isNativeApp() && navigator.share){
+    navigator.share({text:text}).then(()=>toast("しおりを作成しました")).catch(()=>copySave());
+    return;
+  }
+  copySave();
+}
+function copySave(){
   document.getElementById("savearea").select();
   try{document.execCommand("copy");toast("しおりを作成(コピー済み)");}catch(e){toast("しおりを作成しました");}
 }
 function loadSave(){
-  const raw=document.getElementById("savearea").value.trim();
-  if(!raw.startsWith("HAINOMIYA-")){toast("しおりコードが違うようです");return;}
+  const found=document.getElementById("savearea").value.match(/HAINOMIYA-[A-Za-z0-9+\/=]+/);
+  const raw=found?found[0]:"";
+  if(!raw){toast("しおりコードが違うようです");return;}
   try{
     const data=JSON.parse(decodeURIComponent(escape(atob(raw.slice(10)))));
-    S.visited=data.v||{}; S.flags=data.f||{}; S.keywords=data.k||[];
-    S.yamainu=data.y||0; S.playerName=data.n||""; S.ending=data.e||""; S.newKw={}; S.hintUnlocked=data.h||{};
-    S.milestoneDone=[]; checkMilestones(true); // 読み込んだ時点で達成済みの目標はSEを鳴らさず記録するだけ
+    applySaveData(data);
     refreshPhase(); updateHud(); goHome(); toggleNote(false);
     toast("しおりから再開しました");
   }catch(e){toast("しおりを読めませんでした");}
@@ -710,8 +1017,7 @@ function hardReset(){
 
 /* ---------- auto-save / auto-restore ---------- */
 function autoSave(){
-  const data={v:S.visited,f:S.flags,k:S.keywords,y:S.yamainu,n:S.playerName,e:S.ending,h:S.hintUnlocked};
-  const code="HAINOMIYA-"+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
+  const code=saveCode();
   if(isNativeApp()){
     try{ window.webkit.messageHandlers.saveState.postMessage(code); }catch(e){}
   } else {
@@ -724,34 +1030,34 @@ function nativeAutoRestore(code){
   try{
     const data=JSON.parse(decodeURIComponent(escape(atob(code.slice(10)))));
     if(!data.v||!Object.keys(data.v).length) return;
-    S.visited=data.v||{}; S.flags=data.f||{}; S.keywords=data.k||[];
-    S.yamainu=data.y||0; S.playerName=data.n||""; S.ending=data.e||""; S.newKw={}; S.hintUnlocked=data.h||{};
-    S.milestoneDone=[]; checkMilestones(true);
+    applySaveData(data);
     refreshPhase(); updateHud(); goHome("replace");
     toast("前回の進行状況を読み込みました");
   }catch(e){}
 }
 
 /* ---------- HUD / notebook ---------- */
-const TOTAL=50;
-function countVisited(){ return Object.keys(S.visited).filter(k=>PAGES[k]&&PAGES[k].num).length }
+let TOTAL=50;
+function syncTotal(){ TOTAL = ch2Open() ? 100 : 50; }
+function countVisited(){ return Object.keys(S.visited).filter(k=>PAGES[k]&&PAGES[k].num&&PAGES[k].num<=TOTAL).length }
 function updateHud(){
+  syncTotal(); syncKwList();
   document.getElementById("pagecount").textContent=countVisited()+"/"+TOTAL;
 }
 function toggleNote(on){
   document.getElementById("note").classList.toggle("on",on);
   document.getElementById("shade").classList.toggle("on",on);
-  if(on) renderNote();
+  if(on){ renderNote(); renderOtherApps(); }
 }
 function renderNote(){
   // goal + hints
-  const mi=MILESTONES.findIndex(m=>!m.done());
+  const mi=currentMilestoneIndex();
   const m=mi>=0?MILESTONES[mi]:null;
   const g=document.getElementById("note-goal");
   if(m){
     g.innerHTML='<div class="goalbox"><div class="gt">いまの目標</div>'+m.goal+hintsHtml(mi,false)+'</div>';
   }else{
-    g.innerHTML='<div class="goalbox"><div class="gt">調査完了</div>すべての目標を達成しました。未発見のページを探すのもいいでしょう。</div>';
+    g.innerHTML='<div class="goalbox"><div class="gt">調査完了</div>すべての目標を達成しました。未発見のページを探すのもいいでしょう。'+(S.ending&&!ch2Open()?'<br>トップに、第二章のおしらせが届いています。':'')+'</div>';
   }
   // chips
   const c=document.getElementById("note-chips");
@@ -762,7 +1068,10 @@ function renderNote(){
   const n=countVisited();
   document.getElementById("note-count").textContent=n+"/"+TOTAL;
   document.getElementById("note-bar").style.width=(n/TOTAL*100)+"%";
-  const order=Object.values(PAGES).filter(p=>p.num).sort((a,b)=>a.num-b.num);
+  document.getElementById("note-names").innerHTML=residentsNoteHtml();
+  document.getElementById("note-ch2").innerHTML=noteCh2Html();
+  document.getElementById("note-prefs").innerHTML=prefsHtml();
+  const order=Object.values(PAGES).filter(p=>p.num&&p.num<=TOTAL).sort((a,b)=>a.num-b.num);
   // 発見済みのページはタップで読み返せる
   document.getElementById("note-found").innerHTML=order.map(p=>{
     const label=String(p.num).padStart(2,"0")+". ";
@@ -789,7 +1098,7 @@ function hintsHtml(mi,compact){
       const pending=HINT_PENDING===hid;
       h+='<div class="hint locked"><div class="hintlabel">'+label+'</div>'+
          '<button type="button" class="hintunlock" data-hint="'+hid+'"'+(pending?" disabled":"")+'>'+
-         (pending?"広告を読み込み中…":(isNativeApp()?"🎬 広告を見て解放する":"ヒントを見る"))+'</button></div>';
+         (pending?"広告を読み込み中…":(isNativeApp()&&!CH2.owned?"🎬 広告を見て解放する":"ヒントを見る"))+'</button></div>';
       if(compact) break; // 先のヒントは順番に開ける
     }
   }
@@ -802,6 +1111,7 @@ function hintsHtml(mi,compact){
    ノートや黒画面が開いている間、拡大表示中、没入感を保ちたい最終フェーズでは枠ごと隠す。 */
 function adSlotHtml(){
   if(!isNativeApp()||!window.webkit.messageHandlers.adSlot) return "";
+  if(CH2.owned) return ""; // 第二章を購入した人には広告を出さない
   if(document.body.dataset.phase==="abyss") return "";
   return '<div id="mrec-slot" class="mrec-slot"></div>';
 }
@@ -849,7 +1159,7 @@ function setAdStatus(remaining,until){
   refreshHintViews();
 }
 function adStatusHtml(){
-  if(!isNativeApp()||AD.remaining===null) return "";
+  if(!isNativeApp()||AD.remaining===null||CH2.owned) return "";
   let t;
   if(AD.remaining<=0){
     t="本日の広告視聴は上限に達しました。明日またお試しください。";
@@ -890,11 +1200,11 @@ document.addEventListener("click",e=>{
   if(!btn||btn.disabled) return;
   const hid=btn.dataset.hint;
   track("hint_tap",Object.assign(hintParams(hid),{from:btn.closest("#stuck-hints")?"stuck":"note"}));
-  if(isNativeApp()){
+  if(isNativeApp() && !CH2.owned){
     setHintPending(hid);
     window.webkit.messageHandlers.hintReward.postMessage(hid);
   }else{
-    unlockHint(hid);
+    unlockHint(hid); // ブラウザ版と、第二章を購入した人は広告なし
   }
 });
 
@@ -932,10 +1242,26 @@ function goHome(historyMode){
   m.innerHTML=LANDING();
   window.scrollTo(0,0);
 }
+/* 01-01: 資料の閲覧画面の枠。第二章の「向こう側」を、野帳のスキャンとマイクロフィルムに見せる */
+function skinWrap(p,html){
+  const no=String(p.num).padStart(3,"0");
+  if(p.skin==="skin-note"){
+    const arch=/^http/.test(p.url);
+    return '<div class="viewer-bar"><span><b>'+(arch?"県立文書館 デジタルアーカイブ":"野帳スキャン 姫野旧蔵資料")+'</b>　資料番号 HM2-'+no+'</span><span class="tools"><span>－</span><span>＋</span></span></div>'+
+      '<div class="scanpage">'+html+'<div class="stampmark">'+(arch?"県立<br>文書館<br>所蔵":"灰宮村<br>郷土<br>資料館")+'</div></div>'+
+      '<div class="viewer-foot">画像 1/1　'+(arch?"原本は和紙。虫損あり。":"寄贈資料をスキャンしたものです。判読しにくい箇所があります。")+'</div>';
+  }
+  if(p.skin==="skin-film"){
+    return '<div class="viewer-bar"><span><b>マイクロフィルム読取機</b>　リール 7</span><span class="tools"><span>◀</span><span>▶</span></span></div>'+
+      '<div class="filmwrap"><div class="grain"></div><div class="fno"><span>FRAME '+no+'</span><span>撮影年 不明</span></div>'+html+'</div>'+
+      '<div class="viewer-foot">読み取った画像は白黒を反転して表示しています。</div>';
+  }
+  return html;
+}
 function openPage(id, historyMode){
   historyMode = historyMode || "push";
   const p=PAGES[id];
-  if(!p) return;
+  if(!p || !pageAvailable(p)) return;
   writeHistory(historyMode,{type:"page",id:id});
   const first=!S.visited[id];
   S.visited[id]=true;
@@ -943,18 +1269,36 @@ function openPage(id, historyMode){
   const m=document.getElementById("main");
   m.innerHTML =
     '<div class="pageframe"><div class="urlbar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">'+esc(p.url)+'</span></div>'+
-    '<div class="pagebody '+(p.skin||"")+'">'+p.body(S)+'</div></div>'+
-    '<div class="backrow"><span class="links"><span class="q" data-q="__back">← もどる</span><span class="q" data-q="__home">トップへ</span></span><span class="pagenum">記録 No.'+String(p.num).padStart(2,"0")+' / '+TOTAL+'</span></div>';
+    '<div class="pagebody '+(p.skin||"")+'">'+skinWrap(p,p.body(S))+'</div></div>'+
+    '<div class="backrow"><span class="links"><span class="q" data-q="__back">← もどる</span><span class="q" data-q="__home">トップへ</span></span><span class="pagenum">'+(p.num?'記録 No.'+String(p.num).padStart(2,"0")+' / '+TOTAL:'記録外')+'</span></div>';
   window.scrollTo(0,0);
   if(first){
+    foundStamp(p);
     playAchievementSfx();
-    toast("ページを発見 ("+countVisited()+"/"+TOTAL+")");
-    track("page_found",{page:p.num,found:countVisited()});
+    haptic("found");
+    if(p.num){
+      toast("ページを発見 ("+countVisited()+"/"+TOTAL+")");
+      track("page_found",{page:p.num,found:countVisited()});
+    }else{
+      toast(p.id==="n_go" ? "記録外のページを発見" : "名を呼びました(呼んだ名 "+residentsCalled()+"/"+RESIDENTS.length+")");
+    }
     (p.gives||[]).forEach(addKw);
   }
   updateHud(); refreshPhase();
   if(p.after) p.after(first);
   autoSave();
+}
+
+/* 初めて開いたページに「発見」の判子を押す。記録番号のないページ(名を呼ぶ)は「呼名」 */
+function foundStamp(p){
+  const f=document.querySelector("#main .pageframe");
+  if(!f) return;
+  const st=document.createElement("div");
+  st.className="foundstamp";
+  st.innerHTML=p.num?'<small>発見</small>No.'+String(p.num).padStart(2,"0"):'<small>記録外</small>'+(p.id==="n_go"?"完":"呼名");
+  f.appendChild(st);
+  const pc=document.getElementById("pagecount");
+  if(pc){ pc.classList.remove("bump"); void pc.offsetWidth; pc.classList.add("bump"); }
 }
 
 /* ---------- search ---------- */
@@ -969,6 +1313,13 @@ function doSearch(qstr, historyMode){
   lastQuery=raw;
 
   writeHistory(historyMode,{type:"search",q:raw});
+  if(historyMode!=="none"){
+    S.stat.q++;
+    if(S.qlog[S.qlog.length-1]!==raw){
+      S.qlog.push(raw.slice(0,30));
+      if(S.qlog.length>40) S.qlog.splice(0,S.qlog.length-40);
+    }
+  }
 
   /* special interceptors (skipped when replaying history: no double side-effects) */
   if(historyMode!=="none"){
@@ -978,7 +1329,15 @@ function doSearch(qstr, historyMode){
       if(S.yamainu>=3 && seen("p07") && !seen("p49")){ openPage("p49"); return false; }
       if(S.yamainu>3 && seen("p49") && !S.ending){ toast("……もう、よぶな。"); }
     }
-    if(S.playerName && nq===norm(S.playerName) && seen("p42")){ openPage("p50"); return false; }
+    if(S.playerName && nq===norm(S.playerName) && (seen("p42")||has("c1skip"))){
+      if(ch2Open() && has("c2end")){ openPage("p97"); return false; }
+      if(!(ch2Open() && has("c2deep"))){ openPage("p50"); return false; }
+      toast("……その名は、いま 淵に あずけて あります。");
+    }
+    // 奥灰の家は、算用の数では開かない(昔の数え方の頭の音で呼ぶ)
+    if(ch2Open() && has("c2deep") && /^([一二三四五六七1-7]|イチ|ニ|サン|ヨン|シ|ゴ|ロク|ナナ|シチ)ノ(家|イエ)$/.test(nq)){
+      toast("……戸は開きません。学校で習う数ではなく、昔の数え方で。");
+    }
     if(nq===norm("開発室")||nq===norm("かいはつしつ")||nq==="developer"){
       toast("開発室:このゲームはあなたのために作られました。良い旅を。");
     }
@@ -987,33 +1346,38 @@ function doSearch(qstr, historyMode){
   /* collect hits */
   const hits=Object.values(PAGES).filter(p=>{
     if(!p.keys) return false;
+    if(!pageAvailable(p)) return false;
     if(p.req && !p.req(S)) return false;
     return p.keys.some(k=>norm(k)===nq);
   }).sort((a,b)=>a.num-b.num);
 
   const m=document.getElementById("main");
   if(hits.length===0){
-    m.innerHTML=noResult(raw,nq)+adSlotHtml();
+    const nr=noResult(raw,nq);
+    m.innerHTML=(nr.includes('class="stuckbox"')?'':goalBarHtml())+nr+adSlotHtml(); // 助け舟に目標が出るときは重ねない
     if(historyMode!=="none"){
+      S.stat.z++;
+      haptic("miss");
       const sh=document.getElementById("stuck-hints");
       track("search_zero",{streak:missStreak,found:countVisited(),stuck:sh?1:0,milestone:sh?+sh.dataset.mi:-1});
     }
   }else{
     lastHit();
-    let html='<div class="serp-meta">「'+esc(raw)+'」の検索結果 '+hits.length+'件 ('+(Math.random()*0.4+0.08).toFixed(2)+'秒)</div>';
+    let html=goalBarHtml()+'<div class="serp-meta">「'+esc(raw)+'」の検索結果 '+hits.length+'件 ('+(Math.random()*0.4+0.08).toFixed(2)+'秒)</div>';
     hits.forEach(p=>{
-      html+='<div class="hit">'+
-        '<div class="t"><span class="q" data-q="__open:'+p.id+'">'+esc(p.title)+'</span>'+(seen(p.id)?'<span class="badge">既読</span>':'')+'</div>'+
+      html+='<div class="hit" data-q="__open:'+p.id+'" role="link" tabindex="0">'+
+        '<div class="t"><span class="tl">'+esc(p.title)+'</span>'+(seen(p.id)?'<span class="badge">既読</span>':'')+'</div>'+
         '<div class="u">'+esc(p.url)+'</div>'+
         '<div class="s">'+p.snippet+'</div></div>';
     });
     m.innerHTML=html+adSlotHtml();
   }
   window.scrollTo(0,0);
+  if(historyMode!=="none") autoSave(); // 検索記録と調査の記録を残す
   return false;
 }
 function noResult(raw,nq){
-  const knownButLocked = Object.values(PAGES).some(p=>p.keys&&p.keys.some(k=>norm(k)===nq)&&p.req&&!p.req(S));
+  const knownButLocked = Object.values(PAGES).some(p=>p.keys&&pageAvailable(p)&&p.keys.some(k=>norm(k)===nq)&&p.req&&!p.req(S));
   let line;
   if(knownButLocked){
     line="それらしき記録は存在します。ただし、いまのあなたには辿り着けません。<br>先に別の手がかりを追ってください。(調査ノートのヒントが役に立ちます)";
@@ -1026,14 +1390,40 @@ function noResult(raw,nq){
     ];
     line=fl[Math.floor(Math.random()*fl.length)];
   }
-  return '<div class="noresult"><div class="zero">0 件</div><p>「'+esc(raw)+'」 — '+line+'</p></div>'+stuckHtml();
+  return '<div class="noresult"><div class="zero">0 件</div><p>「'+esc(raw)+'」 — '+line+'</p>'+didYouMeanHtml(nq)+'</div>'+stuckHtml();
+}
+/* 「もしかして」: 打った言葉の中に、いま開けるページの検索語がまるごと入っているとき(「灰宮村 ダム 歴史」など)と、
+   読んだことのあるページの検索語の一部を打ったとき(読み返したい)だけ出す。まだ知らないページの名前は明かさない。 */
+function didYouMeanHtml(nq){
+  if(nq.length<2) return "";
+  const out=[];
+  Object.values(PAGES).forEach(p=>{
+    if(!p.keys||!pageAvailable(p)||(p.req&&!p.req(S))) return;
+    p.keys.forEach(k=>{
+      const nk=norm(k);
+      if(nk.length<2||nk===nq||out.some(x=>norm(x)===nk)) return;
+      const inQuery = nk.length>=3 && nq.includes(nk);
+      const reread = seen(p.id) && nq.length>=3 && nk.includes(nq);
+      if(inQuery||reread) out.push(k);
+    });
+  });
+  if(!out.length) return "";
+  return '<p class="dym">もしかして:'+out.slice(0,3).map(k=>'<span class="q" data-q="'+esc(k)+'">'+esc(k)+'</span>').join("　")+'</p>';
+}
+/* 検索画面の上の1行:いまの目標。タップで調査ノート(ヒント)を開く。設定で消せる */
+function goalBarHtml(){
+  if(PREF.goalbar===false) return "";
+  const mi=currentMilestoneIndex();
+  if(mi<0) return "";
+  const g=MILESTONES[mi].goal.replace(/<[^>]*>/g,"");
+  return '<div class="goalbar" data-q="__note" role="button" tabindex="0"><b>いまの目標</b>'+esc(g)+'</div>';
 }
 /* 0件が続いたら、いまの目標・次のヒント・手持ちの手がかりをその場に出す。
    ノートを開きに行かなくても、詰まったその場でヒントを開ける。 */
 let missStreak=0;
 function stuckHtml(){
   missStreak++;
-  const mi=MILESTONES.findIndex(m=>!m.done());
+  const mi=currentMilestoneIndex();
   if(mi<0 || (missStreak<2 && countVisited()>0)) return "";
   const chips=S.keywords.slice(-8).reverse()
     .map(k=>'<span class="chip" data-q="'+esc(k)+'">'+esc(k)+'</span>').join("");
@@ -1076,6 +1466,7 @@ document.addEventListener("click",async e=>{
   const hash=await sha256hex(val);
   if(G.hashes.includes(hash)){
     track("gate_solved",{gate:g});
+    haptic("ok");
     flag(G.flag);
     toast(G.toast||"解錠しました");
     if(G.gives) G.gives.forEach(addKw);
@@ -1083,6 +1474,8 @@ document.addEventListener("click",async e=>{
     autoSave();
   }else{
     track("gate_wrong",{gate:g});
+    haptic("ng");
+    wrap.classList.remove("shake"); void wrap.offsetWidth; wrap.classList.add("shake");
     msg.textContent=G.wrongMsg||"……違うようです。";
     input.value="";
     input.focus();
@@ -1103,6 +1496,10 @@ window.addEventListener("popstate",e=>{
   const y=(st&&st.y)||0;
   if(y) requestAnimationFrame(()=>window.scrollTo({top:y,behavior:"instant"}));
 });
+/* キーボードでも、行全体のリンクと目標の1行を開けるように */
+document.addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ") && e.target.matches && e.target.matches(".hit[data-q],.goalbar[data-q]")){ e.preventDefault(); e.target.click(); }
+});
 /* Esc でノートを閉じる(PC) */
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape" && document.getElementById("note").classList.contains("on")) toggleNote(false);
@@ -1112,6 +1509,10 @@ const GATES={
   pass28:{hashes:["113217a469d0aa8c4aee153b333e324b40635bd8af0bc3b8f8d303588b770cac","6242c14d53ac8804e2c914940164ab275449ca36d8010f11b0ae910deec197a1","62418ad34ace6a809ac42118f23897ec35eb6305a01b63f211f0ca9322bd4fbb","4671fbe87e2df70e134171293be43d1ce37b4b0452de550cda1ca8699eab40cc"],flag:"g_manju",reopen:"p28",toast:"パスワードが一致しました",wrongMsg:"パスワードが違います。兄が好きだった赤い花の「別名」……。"},
   butsumetsu:{hashes:["b241c4199dbcfb87ce28f2e4346caa6d16501a7cbbfcd7a85f0f7ccd79d49225","671ea930b6d8fec665815075d5a43f342b6a720405cc734d9f0c495aabeda1be"],flag:"g_butsu",reopen:"p32",toast:"合言葉が確認されました",wrongMsg:"合言葉が違います。六曜(ろくよう)で調べてみてください。"},
   kaere:{hashes:["15178542eb6563becf8c6ee43e7dc6152e493f696c770fc000fd4ae5394f4ccb","c36b1de332dad20faa6419b014aeb7247a27cc6a291f480286b2488647dbea7b","6dd81e27ecf471d9190397d5861aada577c8752d801381a71edce8bc250373ba"],flag:"g_kaere",reopen:"p43",toast:"信号を解読しました",gives:["最後の入口"],wrongMsg:"解読できません。国際モールス信号の一覧表と照らし合わせてください。"},
+  kanna:{hashes:["1513c5f777cc49eb09755eb18ebd01640f86aa0b51f000b30e2eb479ff93822f","fe565a3146b9d3ea2d6a6f952f67eb393b485711c6f00cef56d4cb42a2a1b161","fc1e95c16d44c844cba3447c178be1e7bab34468988ee9ed3ad47592a44b50bf","9871777b36eac6338578115e30c0e3336aac0eb6cc4a4619a2da867d7b4d72a2","af625c4e6c7ef2fefff56bda36933444a5249f9fa49c63480ebfd72ba8bbcbef","dfca3b457adf63c771d5dd524643e7bcbf5064d89bf3b1628c418c2ac08ef206","b0a2b25f9d0477cb7e5696e52c79ad8acaf35876fac72360f0c9766365a49e52"],flag:"g_kanna",reopen:"p54",toast:"紐がほどけました",gives:["奥灰"],wrongMsg:"紐はほどけません。神さまが留守になる月の、昔の呼び名です。"},
+  mado:{hashes:["7982091834f434e5d22725a5b823e86e2e3ac56bccb221198788dcbabdcdf198", "6dda4783e91a7ec8ce628923bd08b61b9cedc3446d47912ea2830998369207ac", "907c6f2b5b900e699da22715749cf792853c50afd4812568c9693cd3db00e756", "c750f097966547a3f8c43857dc803646df6e11cca94f4030e4b8ca426493cdfe", "ae20437ac5214030a3620f9f42eabbc076834300784f5dc72173daa3b0cc104b"],flag:"g_mado",reopen:"p70",toast:"扇の升目がそろいました",gives:["窓の向こう"],wrongMsg:"……戸は開きません。一の家から六の家まで、戸口の彫り物を家の数だけ数えて拾った字を、順に。"},
+  oyabone:{hashes:["8877b48ff2340148d0b3e62d5b83af8870ede0bf344cd418c1cc6e784268e17f", "80c59ce2dfd039b43684780be30f7bd5774de133e26ab7073998187ca87510ba", "52b6d516b304bb9b0f1d597a10939d602687663bdb5a3987972e53d920885036"],flag:"g_oyabone",reopen:"p77",toast:"呼び名を確認しました",gives:["親骨"],wrongMsg:"違うようです。扇の各部の名前を、窓の外の(現実の)検索エンジンで調べてください。"},
+  mizunoe:{hashes:["dfb451be892305d7e6f069e1dd735cab7eea4ab46454be4ac1c5620b147fea3a", "709b25dba10b16f0c354e0cfa6ba1e52af35899a99efee2db1342187f303d8d7", "dede41028904cae094dc78c06f95ca448b9694255ff8a67b079cbb9c2e18720b", "aa75772422ab7e724a2b6ba24cf824c28c4e71afdc25dd85391b1741826f8547", "b9c89415c36c9da0e86d338b03341c23e3cc11c20555cfd720318ee8a134f52b", "bf59ad0b5cc5338d5bb9a4d5f7fb2785a51cceb504abbfae30012707d56a5e45"],flag:"g_mizunoe",reopen:"p89",toast:"錠が開きました",gives:["過去帳"],wrongMsg:"文字盤は回りません。生まれ年は百科事典に。その年の干支(十干と十二支の組み合わせ)を、現実の検索エンジンで。"},
   yourname:{hashes:[],flag:"",reopen:""}
 };
 
@@ -1120,7 +1521,7 @@ const GATES={
 function resumeHtml(){
   const n=countVisited();
   if(!n) return "";
-  const mi=MILESTONES.findIndex(m=>!m.done());
+  const mi=currentMilestoneIndex();
   const goal = mi>=0 ? MILESTONES[mi].goal : "すべての目標を達成しました。未発見のページを探すのもいいでしょう。";
   const chips=S.keywords.slice(-6).reverse()
     .map(k=>'<span class="chip" data-q="'+esc(k)+'">'+esc(k)+'</span>').join("");
@@ -1134,8 +1535,10 @@ function resumeHtml(){
 }
 function LANDING(){
   return '<div id="landing">'+
-  '<div class="biglogo">サグリ<b>検索</b></div><div class="tag">SAGURI SEARCH — 1974</div>'+
+  '<div class="biglogo">サグリ<b>検索</b></div><div class="tag">SAGURI SEARCH — 1974'+(ch2Open()&&has("c2e_kaname")?'–2026':'')+'</div>'+
   resumeHtml()+
+  mail2Html()+
+  (CH2.owned&&!S.ending?'<div class="mailcard" style="margin-bottom:22px">'+ch2BoxHtml()+'</div>':'')+
   '<div class="mailcard">'+
   '<div class="from">From: 匿名 &lt;no-reply@saguri.example&gt;<br>Subject: たすけてほしい</div>'+
   '<p>突然のメールを許してください。あなたが「調べもの」が得意だと聞いて、これを送っています。</p>'+
@@ -2026,16 +2429,17 @@ snippet:"——",
 after:()=>requestAppReview(),
 body:s=>{
   const nm=S.playerName?esc(S.playerName):"あなた";
-  const order=Object.values(PAGES).filter(p=>p.num).sort((a,b)=>a.num-b.num);
+  const order=Object.values(PAGES).filter(p=>p.num&&p.num<=TOTAL).sort((a,b)=>a.num-b.num);
   const list=order.map(p=>(seen(p.id)?"◆ ":"◇ ")+String(p.num).padStart(2,"0")+" "+esc(p.title.split("|")[0].slice(0,22))).join("<br>");
   return `
 <div class="credits">
 <p style="font-size:15px;letter-spacing:.5em">こちらこそ</p>
 <p class="cr-h">灰宮村 —— 検索するARG</p>
-<p style="font-size:13px">全50ページ/発見:${countVisited()}ページ<br>探索者:${nm}</p>
+<p style="font-size:13px">全${TOTAL}ページ/発見:${countVisited()}ページ<br>探索者:${nm}</p>
 <p style="font-size:13px;line-height:2.2;margin-top:18px">白い犬は、あなたのことを覚えました。<br>いつかまた、なにかを調べたくなったら——<br>暗がりに手を入れる前に、思い出してください。<br><b>名前は、帰る場所。だいじに。</b></p>
 <p class="cr-h" style="font-size:14px">発見記録</p>
 <div class="kw-index">${list}</div>
+${ch2Open()?"":'<p style="font-size:13px;margin-top:14px">トップに、<b>第二章「四十四番目の名」</b>のおしらせが届いています。</p>'}
 <p style="font-size:12px;color:var(--ink-soft)">◇の残りは、まだ湖の底に。「しおり」を作ってから、右上のノート経由で探索を続けられます。<br>もう一方の結末(${q("名を返す")}/${q("検索をやめる")})も読めます。</p>
 </div>`}});
 
@@ -2065,6 +2469,1155 @@ body:s=>`
 <p>あなたが なんかい 検索窓に ふれたか。どの ページで ながく 立ち止まったか。どの ことばを 打ちかけて、けした か。</p>
 <p>こわがらないで。<b>おぼえて いる</b>ことと <b>喰う</b>ことは ちがう——それを たしかめる ために、あなたは ここまで 来たのでしょう?</p>
 <p>${S.ending?"儀式は もう すみました。ゆっくり して いって ください。":"つづきを どうぞ。あなたの 探しものは、もう すぐ そこです。"}</p>`});
+
+/* =========================================================
+   第二章「四十四番目の名」 p51 - p100(第一幕 p51 - p62)
+   chapter:2 のページは、購入済みで結末を見たあとだけ検索に出る
+   ========================================================= */
+def({id:"p51",num:51,chapter:2,skin:"skin-gov",
+title:"灰宮村移転者名簿(2026年 再複製)|御津川町郷土資料館",
+url:"http://www.mitsukawa-museum.example/digital/meibo-2026/",
+keys:["四十四番目","44番目","四十四","四十四件目","44件目"],
+snippet:"昭和48年の移転者名簿を、資料館が複製し直した。表題は「全四十三世帯」。けれど余白に、<em>朱で書かれた四十四件目</em>がある——",
+onOpen:(first)=>{ if(first) flag("c2start"); },
+gives:["学芸員だより 2026"],
+body:s=>{
+  const nm=S.playerName?esc(S.playerName):"";
+  return `
+<h1>灰宮村移転者名簿(2026年 再複製)</h1>
+<p style="font-size:12px;color:var(--ink-soft)">昭和48年の原本から、資料館の再開にあわせて複製し直したもの。</p>
+<p>表題:「灰宮村移転補償対象 全四十三世帯」</p>
+<p>1 相川、2 青柳、3 浅利……(中略)……41 芳村、42 和久井。</p>
+<p>${S.ending==="kaesu"?"二十一番目の欄には、はっきりと「六条」の姓があります。四十三件、たしかにそろっています。":"二十一番目の欄は、やはり読めません。墨が水を吸ったように滲んでいます。"}</p>
+<p>そして、表の外。余白に、<b>朱の墨</b>で一行が書き足されています。</p>
+<div style="border:1px solid var(--shu);padding:14px 18px;font-family:var(--serif);font-size:18px;letter-spacing:.2em;text-align:center;color:var(--shu)">四十四 ${nm?`「${nm}」`:"(空欄。墨だけが、まだ乾いていない)"}</div>
+<p>朱は、名をあずかる側の印です。預り帳に名を記すとき、六条の家だけが使った色でした。</p>
+<p style="font-size:12.5px">複製担当者のメモ:原本を開いた時点では、この行はありませんでした。複製機から出てきた紙にだけ、あります。経緯は「${q("学芸員だより 2026")}」に書きます。</p>`}});
+
+def({id:"p52",num:52,chapter:2,skin:"skin-blog",
+title:"学芸員だより(2026年 再開号)|御津川町郷土資料館スタッフブログ",
+url:"http://blog.mitsukawa-museum.example/curator/2026/reopen.html",
+keys:["学芸員だより 2026","学芸員だより2026","再開号","資料館 再開"],
+req:s=>seen("p51"),
+snippet:"十九年ぶりの更新。「休館のあいだに、姫野汀先生の<em>フィールドノート</em>が寄贈されました。灰宮村ではない、もうひとつの調査地の記録です」",
+gives:["フィールドノート","奥灰"],
+body:s=>`
+<div class="banner">学芸員だより|御津川町郷土資料館</div>
+<h1>十九年ぶりの再開と、寄贈資料のこと</h1>
+<div class="blogmeta">2026/11/30|学芸員M</div>
+<p>長いあいだ、更新を止めていました。2007年の春、拓本の閲覧を予約されていた記者の方が来館されないまま、資料館は休館になりました。休館の理由は、正直に言うと、よく覚えていません。覚えていないことが、ずっと気になっていました。</p>
+<p>休館のあいだに、民俗学者・姫野汀先生の姪御さんから、先生の${q("フィールドノート")}二冊が寄贈されました。1971年の灰宮村調査の記録です。整理していて驚いたのは、先生がもう一か所、地図にない場所を調べていたことでした。</p>
+<p>ノートには何度も「${q("奥灰")}(おくはい)」という地名が出てきます。灰宮村より上流、御津川の源のあたりらしいのですが、どの地図にも、どの地名辞典にも載っていません。</p>
+<p>二冊目は、表紙に紐が固く結ばれていて、結び目に紙片が挟まっていました。「合言葉を知る人だけ開くこと」。先生の字です。アーカイブには、ひとまず一冊目を公開します。</p>
+<p>追記:名簿の四十四件目のこと。複製機の故障を疑って、三回やり直しました。三回とも、同じ字で、同じ行がありました。</p>`});
+
+def({id:"p53",num:53,chapter:2,skin:"skin-gov",
+title:"姫野汀 フィールドノート 第一冊(1971)|郷土資料館デジタルアーカイブ",
+url:"http://www.mitsukawa-museum.example/digital/himeno-note-1/",
+keys:["フィールドノート","姫野 フィールドノート","フィールドノート 第一冊","第一冊"],
+req:s=>seen("p52"),
+snippet:"1971年10月。「村の古老は、犬は<em>上から来た</em>と言う」。ページのあちこちが、字ごと抜け落ちている——",
+gives:["名無川","フィールドノート 第二冊"],
+body:s=>`
+<h1>フィールドノート 第一冊</h1>
+<p style="font-size:12px;color:var(--ink-soft)">1971年 灰宮村調査 姫野汀(寄贈資料)</p>
+<div class="body-l" style="font-family:var(--serif)">
+<p><b>十月四日</b> 村に入る。宿は神谷家。村長の息子さんは四十前後で、口数が少ない。「名を書くなら鉛筆にしてくれ」と言われる。墨は残るから、と。</p>
+<p><b>十月六日</b> 古老に山狗の話を聞く。「犬は<b>上</b>から来た」。上とはどこかと聞くと、黙って川上を指す。御津川の支流で、地元では${q("名無川")}(ななしがわ)と呼ぶ沢。名前が無いのではなく、名前を<b>置いていく</b>川だから、そう呼ぶのだという。</p>
+<p><b>十月九日</b> 川上に、もうひとつ集落があったらしい。村の人は「奥」としか言わない。地図には何もない。<span class="corrupt">椦椦椦椦</span>の家の者は、奥から下りてきた家だという。</p>
+<p><b>十月十一日</b> 奥へ行く道を尋ねると、皆が同じことを言う。「奥の道は、<b>神さまが留守の月</b>にしか開かん」。新暦の十月のことかと聞くと、笑われた。「月の昔の名で呼んでみ」。</p>
+<p><b>十月十三日</b> 二冊目に移る。奥で聞いたことは、二冊目に書く。書いたものが残るかどうかは、わからない。二冊目には紐をかけておく。<b>神さまが留守になる月の名</b>を知る人だけが、ほどけばいい。</p>
+</div>
+<p style="font-size:12px;color:var(--ink-soft)">学芸員注:十月九日の条は、四文字ぶんが判読できません。紙の繊維ごと抜けていて、虫食いではありません。</p>
+<p>つづき → ${q("フィールドノート 第二冊")}</p>`});
+
+def({id:"p54",num:54,chapter:2,skin:"skin-gov",
+title:"姫野汀 フィールドノート 第二冊(1971)|郷土資料館デジタルアーカイブ",
+url:"http://www.mitsukawa-museum.example/digital/himeno-note-2/",
+keys:["フィールドノート 第二冊","第二冊","二冊目"],
+req:s=>seen("p53"),
+snippet:"紐で固く結ばれた二冊目。結び目の紙片に「合言葉を知る人だけ開くこと」。",
+gives:["よびだし淵"],
+body:s=>{
+  if(!has("g_kanna")) return `
+<h1>フィールドノート 第二冊(未開封)</h1>
+<p>表紙に紐が十文字にかけられ、結び目に小さな紙片が挟まっています。</p>
+<div class="gatebox"><div class="gl">紙片 — 神さまが留守になる月の、昔の名</div>
+<div class="grow"><input type="text" placeholder="漢字またはひらがな"><button data-gate="kanna">ほどく</button></div>
+<div class="wrong"></div></div>
+<p style="font-size:12px;color:var(--ink-soft)">月の昔の呼び名は、サグリではなく、いつもお使いの検索エンジンで調べられます。</p>`;
+  return `
+<h1>フィールドノート 第二冊</h1>
+<p style="font-size:12px;color:var(--ink-soft)">1971年 奥 姫野汀(紐を解いて公開)</p>
+<div class="body-l" style="font-family:var(--serif)">
+<p><b>十月十八日</b> 名無川を遡る。沢の途中に石の標(しるべ)。「是ヨリ奥灰 名ヲ置キテ入ルベシ」。案内してくれた六条の家の人が、淵に向かって自分の名を小さく言い、それから黙った。以後、私は彼を「要さん」としか呼べなくなった。本人がそう名乗ったからだ。</p>
+<p><b>十月十九日</b> ${q("奥灰")}は、集落というより<b>帳場</b>だった。家が七つ。どの家にも表札がない。かわりに戸口に数字が彫ってある。人々は互いを数で呼ぶ。名は全部、下の村の社に<b>あずけてある</b>のだという。</p>
+<p><b>十月二十日</b> 要さんの話。昭和六年、九つのとき、白い犬と一緒に奥へ上げられた。「犬が番をし、わしが<b>要</b>になる。扇の要と同じで、ここが外れると全部ばらける」。帳面を綴じる紐の結び目を、彼は要と呼んでいた。</p>
+<p><b>十月二十一日</b> 写真は撮らせてもらえなかった。かわりに要さんが言った。「先生、いずれ下の村は沈む。そのとき名は、水より深いところに移す。<b>探す人が来る窓</b>を作って、そこで預かる」。意味がわからない、と私は書く。書いた字が、書いたそばから薄くなる。</p>
+<p><b>十月二十二日</b> 下山。淵の前で、私も名を置いて入ったことを思い出す。返してもらう作法を聞きそびれた。……私の名は、まだ</p>
+</div>
+<p style="font-size:12px;color:var(--ink-soft)">学芸員注:記述はここで途切れています。以降の頁は白紙です。ただ、最終頁にだけ、別の筆跡で「${q("よびだし淵")}」と鉛筆書きがあります。</p>`}});
+
+def({id:"p55",num:55,chapter:2,skin:"skin-wiki",
+title:"奥灰 - みんなの郷土百科",
+url:"http://kyodo-pedia.example/wiki/奥灰",
+keys:["奥灰","おくはい","オクハイ"],
+req:s=>seen("p52")||seen("p53"),
+snippet:"「この項目は削除されました(削除理由:存在しない地名)」——ただし<em>版の履歴</em>は残っている。",
+gives:["奥灰 版の履歴"],
+body:s=>`
+<h1>奥灰</h1>
+<p class="note">この項目は削除されました。削除理由:存在しない地名のため(出典なし)。</p>
+<p>削除された項目の本文は表示できません。過去の版は「${q("奥灰 版の履歴")}」から確認できる場合があります。</p>
+<p style="font-size:12.5px;color:var(--ink-soft)">関連する項目:${q("灰宮村 歴史")}</p>`});
+
+def({id:"p56",num:56,chapter:2,skin:"skin-wiki",
+title:"奥灰 - 版の履歴 - みんなの郷土百科",
+url:"http://kyodo-pedia.example/wiki/奥灰?action=history",
+keys:["奥灰 版の履歴","版の履歴","奥灰 履歴"],
+req:s=>seen("p55"),
+snippet:"新規作成 2004年。編集者はほとんど一人。最後の編集の日付は——",
+gives:["奥灰 旧版"],
+body:s=>{
+  const d=new Date();
+  const today=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  return `
+<h1>奥灰:版の履歴</h1>
+<div style="font-family:var(--mono);font-size:12.5px;line-height:2">
+2004-11-26 03:12 6jou_kaname (新規作成)「奥灰は御津川の源にある」<br>
+2005-02-14 21:40 Higeyama_kyodo (出典を求める)<br>
+2005-02-15 04:44 6jou_kaname (出典:自分で見た)<br>
+2005-08-30 10:02 管理者 (削除を提案)<br>
+2006-11-16 04:44 6jou_kaname (「記者がひとり来る」を加筆)<br>
+2007-03-02 09:15 管理者 (削除)<br>
+<span style="color:var(--shu)">${today} 04:44 6jou_kaname (「四十四件目 受付」)</span>
+</div>
+<p>削除される前の最後の版:${q("奥灰 旧版")}</p>
+<p class="note">利用者「6jou_kaname」の利用者ページは存在しません。削除された項目の履歴に、今日の日付の編集が残ることはありません。</p>`}});
+
+def({id:"p57",num:57,chapter:2,skin:"skin-wiki",
+title:"奥灰(2006年11月16日の版) - みんなの郷土百科",
+url:"http://kyodo-pedia.example/wiki/奥灰?oldid=444",
+keys:["奥灰 旧版","旧版"],
+req:s=>seen("p56"),
+snippet:"削除前の本文。「奥灰は、灰宮村の人々が名をあずけるときに使った<em>帳場</em>である」",
+gives:["名無川"],
+body:s=>`
+<h1>奥灰</h1>
+<p class="note">これは 2006年11月16日 04:44 に 6jou_kaname が編集した版です。現在の版とは大きく異なる場合があります。</p>
+<div class="infobox"><b>奥灰</b><dl>
+<dt>読み</dt><dd>おくはい</dd>
+<dt>所在</dt><dd>御津川源流(名無川上流)</dd>
+<dt>戸数</dt><dd>七(数で呼ぶ)</dd>
+<dt>地図</dt><dd>記載なし</dd></dl></div>
+<p><b>奥灰</b>(おくはい)は、${q("名無川")}の上流にあった帳場。灰宮村の人々が名をあずけるときに用いた。</p>
+<h2>しくみ</h2>
+<p>奥灰の七つの家は、それぞれ数で呼ばれた。一から六は「守り」、七は「要」。要の家は、帳面の綴じ紐を預かった。</p>
+<h2>現在</h2>
+<p>1974年、帳場は「より深いところ」へ移された。移った先は、<b>探す人が来る窓</b>の向こうである。</p>
+<p class="note">出典:自分で見た。自分で、作った。</p>`});
+
+def({id:"p58",num:58,chapter:2,skin:"skin-gov",
+title:"名無川(御津川水系)|県河川台帳 閲覧サービス",
+url:"http://pref-river.example/daicho/nanashigawa/",
+keys:["名無川","ななしがわ","ナナシガワ"],
+req:s=>seen("p53")||seen("p57"),
+snippet:"御津川水系の普通河川。延長4.4km。備考欄に「上流部に淵一か所。地元呼称<em>よびだし淵</em>」。",
+gives:["よびだし淵"],
+body:s=>`
+<h1>河川台帳:名無川</h1>
+<div style="font-size:13.5px;line-height:2.1">
+水系:御津川水系<br>
+種別:普通河川<br>
+延長:4.4km<br>
+源流:標高不明(測量隊が二度、測量値を書き忘れている)<br>
+備考:上流部に淵一か所。地元での呼び名は「${q("よびだし淵")}」。淵の手前に、立ち入る人へ氏名の記入を求める標識あり(設置者不明)。
+</div>
+<p class="note">台帳の更新は1974年以降ありません。2007年に一度「測量員 ハヤ▓▓ 名簿から消える」と書き込まれ、抹消線が引かれています。名前の後ろ半分は、抹消線の下で読めません。</p>`});
+
+def({id:"p59",num:59,chapter:2,skin:"skin-2000s",
+title:"じゅんの山歩き日記 — 名無川の沢登り(※途中で引き返しました)",
+url:"http://www.geosities.example/jun_yamaaruki/nanashi.htm",
+keys:["よびだし淵","呼び出し淵","ヨビダシ淵"],
+req:s=>seen("p54")||seen("p58"),
+snippet:"2006年10月。地図に線すら無い沢を遡ると、黒い淵と石標。「是ヨリ奥灰 名ヲ置キテ入ルベシ」。",
+gives:["名を置く"],
+body:s=>`
+<div class="site-t">じゅんの山歩き日記</div>
+<div class="counter">あなたは 044444 人目の訪問者です</div>
+<hr>
+<div class="body-l">
+<p><b>2006.10.21 名無川</b> 御津川ダムの上の、名前のない沢を遡りました。地図には線すら無い沢です。</p>
+<p>二時間ほどで淵に出ました。水が黒く見えるくらい深い。淵の手前に苔だらけの石標があって、こう彫ってありました。</p>
+<div class="quote">是ヨリ奥灰 名ヲ置キテ入ルベシ</div>
+<p>冗談のつもりで、淵に向かって自分の名前を叫んでみました。こだまは返ってきたんですが、<b>ぼくの名前じゃなかった</b>。知らない女の人の名前みたいでした。「ひ……み……」としか聞き取れませんでした。</p>
+<p>こわくなって引き返しました。家に帰ってから、このサイトの名前を思い出すのに、少し時間がかかりました。</p>
+<p>追記(2006.11.16):この日記を読んだという人からメールが来ました。差出人は「要」。「名を置いて入る作法を、間違えないでください」とだけ。作法ってなんだ。→ ${q("名を置く")}</p>
+<hr>
+<p style="text-align:center;font-size:12px">[<span class="q" data-q="心霊スポット">とっぷ</span>] [りんく] [けいじばん(閉鎖)]</p>
+</div>`});
+
+def({id:"p60",num:60,chapter:2,skin:"skin-wiki",
+title:"六条要 - みんなの郷土百科",
+url:"http://kyodo-pedia.example/wiki/六条要",
+keys:["六条要","ろくじょうかなめ","六条 要","6jou_kaname","6jou kaname","kaname"],
+req:s=>seen("p54")||seen("p56"),
+snippet:"灰宮村の旧家・六条家の出身。昭和六年、九歳で白い犬とともに奥灰へ上げられた。<em>サグリ検索の創業者</em>。",
+body:s=>`
+<h1>六条要</h1>
+<div class="infobox"><b>六条 要</b><dl>
+<dt>読み</dt><dd>ろくじょう かなめ</dd>
+<dt>生年</dt><dd>1922年</dd>
+<dt>没年</dt><dd>記録なし</dd>
+<dt>出身</dt><dd>灰宮村</dd>
+<dt>職業</dt><dd>サグリ検索 創業者</dd></dl></div>
+<p><b>六条要</b>は、灰宮村の旧家・${q("六条家")}の出身。昭和六年(1931年)、九歳で白い犬とともに${q("奥灰")}へ上げられ、帳場の「要」を務めたとされる<sup>[要出典]</sup>。</p>
+<p>1974年、灰宮村の水没にあわせて${q("サグリ検索")}を創業。その後の消息は不明だが、創業者の欄はいまも更新され続けている。</p>
+<h2>記録の欠落</h2>
+<p>出生届も死亡届も見つかっていない。昭和初期の写真乾板に写る「六人目」を要とみる説がある(${q("写真乾板")})。</p>
+<p>口ぐせは「シロが番を降りたら、次の番を探さねばならん」だったという<sup>[誰によって?]</sup>。</p>
+<p class="note">この項目の最終編集者:6jou_kaname(本人による編集は禁止されています)</p>`});
+
+def({id:"p61",num:61,chapter:2,skin:"skin-note",
+title:"名を置く",
+url:"saguri://oku/fuchi",
+keys:["名を置く","なをおく","名ヲ置キテ入ルベシ"],
+req:s=>seen("p59"),
+snippet:"黒い淵の前。石標の文字。「是ヨリ奥灰 名ヲ置キテ入ルベシ」。",
+body:s=>{
+  if(has("c2deep")) return `
+<h1>名を置く</h1>
+<p>淵の水は、もう回っていません。あなたの名は、あずけられました。</p>
+<p>帳場へ → ${q("奥灰の帳場")}</p>`;
+  if(!seen("p60")) return `
+<h1>名を置く</h1>
+<p>淵の前に立っています。黒い水が、ゆっくり回っています。</p>
+<p>石標の文字。「是ヨリ奥灰 名ヲ置キテ入ルベシ」。</p>
+<p>けれど、まだ置けません。<b>誰の帳場に</b>名をあずけるのか、あなたはまだ知りません。百科事典の履歴に何度も出てくる編集者が、何者なのかを調べてください。</p>`;
+  const nm=S.playerName?esc(S.playerName):"";
+  return `
+<h1>名を置く</h1>
+<p>淵の前に立っています。画面の奥で、黒い水がゆっくり回っています。</p>
+<p>石標の文字。「是ヨリ奥灰 名ヲ置キテ入ルベシ」。</p>
+<p>置いた名は、なくなるのではありません。<b>あずけられる</b>のです。あずけた名は、帳面のどこかで、あなたを待ちます。</p>
+<div class="gatebox"><div class="gl">淵に置いていく名</div>
+${nm?`<div class="grow"><button onclick="placeName(this)">「${nm}」を置いていく</button></div>`
+:`<div class="grow"><input type="text" maxlength="12" placeholder="よびな(12文字まで)"><button onclick="placeName(this)">置いていく</button></div>`}
+<div class="wrong"></div></div>
+<p style="font-size:12px;color:var(--ink-soft)">※置いても物語は先へ進みます。名をあとで取り戻す手だては、あるはずです。</p>`}});
+function placeName(btn){
+  const wrap=btn.closest(".gatebox");
+  const inp=wrap.querySelector("input");
+  if(inp){
+    const v=inp.value.trim().slice(0,12);
+    if(!norm(v)){ wrap.querySelector(".wrong").textContent="……置いていく名を。(記号や空白だけでは置けません)"; return; }
+    S.playerName=v; flag("named");
+  }
+  flag("c2deep");
+  autoSave();
+  openPage("p62");
+}
+
+def({id:"p62",num:62,chapter:2,skin:"skin-note",
+title:"奥灰の帳場",
+url:"saguri://oku/",
+keys:["奥灰の帳場","帳場"],
+req:s=>has("c2deep"),
+snippet:"水の底より、もっと深いところ。灯りがひとつ。",
+after:(first)=>{ if(first){ showVeil('<div class="vtx">な を<br><br>あずかり ました<br><br><span class="red">よんじゅうよん</span></div>',"目をあける"); } },
+body:s=>{
+  const nm=S.playerName?esc(S.playerName):"四十四番目";
+  return `
+<h1>奥灰の帳場</h1>
+<p>水の底より、もっと深いところ。けれど暗くはありません。古い帳場に、灯りがひとつ。</p>
+<p>帳場の机に、男がひとり座っています。写真乾板の端に写っていた、六人目と同じ顔です。九つの子どもにも、五十の男にも見えます。</p>
+<p style="font-family:var(--serif);font-size:16px;letter-spacing:.15em;line-height:2.6;text-align:center;margin:22px 0">『よう 来た、${nm}。<br>わしは 要。この 帳面の 綴じ目じゃ』</p>
+<p>${S.ending==="kaesu"?"『シロは もう おらん。あんたが 名を 返して、あれは 番を 降りた。山を 駆けて いったわ』":"『シロは まだ 下で ねむっとる。あんたが わすれて くれたから、しずかに ねむっとる』"}</p>
+<p>『番が おらんと、帳面は ばらける。四十三の 名の ほかに、帳面には もう ひとつ、新しい 名が ある。四十四番目——<b>あんたの 名</b>じゃ』</p>
+<p>『取り戻す 手だては ある。じゃが その前に、知って おかねば ならん ことが ある。この 窓を 作ったのは わしじゃが、<b>窓の 向こうに おるのは、わしだけでは ない</b>』</p>
+<p class="say">『まずは 奥灰の <b>七つの 家</b>を 回って こい。家の 者らが、あんたに 要る ものを 持っとる』</p>
+<p>→ ${q("七つの家")}</p>
+<p style="font-size:12px;color:var(--ink-soft)">ここから、第二幕「七つの家」です。</p>`}});
+
+/* ---------- 第二章 第二幕〜第四幕の共通部品 ---------- */
+/* 第二章で選んだ結末。最初に選んだものを正とする("" は未選択) */
+function c2End(){ return has("c2e_torimodosu")?"torimodosu":has("c2e_tsugu")?"tsugu":has("c2e_kaname")?"kaname":""; }
+function c2nm(){ return S.playerName?esc(S.playerName):"四十四番目"; }
+/* 最近の検索語(新しい順)。skip に入れた語は除く */
+function qlogRecent(n,skip){
+  const out=[], sk=(skip||[]).map(norm);
+  for(let i=S.qlog.length-1;i>=0&&out.length<n;i--){
+    const w=S.qlog[i];
+    if(!sk.includes(norm(w)) && !out.some(x=>norm(x)===norm(w))) out.push(w);
+  }
+  return out;
+}
+/* 奥灰の家の戸口。num は家の数(漢数字)、text は彫り物(この字の、家の数番目を拾う) */
+function tobira(num,text){
+  return '<div class="tobira"><div class="tn">戸口の数<br><b style="font-size:22px;color:var(--shu-soft)">'+num+'</b></div><div class="tt">'+text+'</div></div>';
+}
+function chooseEnd2(e){
+  if(!c2End()) flag("c2e_"+e);
+  flag("c2end");
+  autoSave();
+  openPage({torimodosu:"p93",tsugu:"p94",kaname:"p95"}[e]);
+}
+
+/* =========================================================
+   第二幕「七つの家」 p63 - p74
+   ここから先は、下線の言葉(q)を減らし、読んだことから自分で検索してもらう
+   ========================================================= */
+def({id:"p63",num:63,chapter:2,skin:"skin-note",
+title:"七つの家",
+url:"saguri://oku/nanatsu",
+keys:["七つの家","ななつのいえ","奥灰 七つの家"],
+req:s=>has("c2deep"),
+snippet:"帳場の裏から、細い石段が上へ延びている。表札のない家が、七つ。",
+body:s=>`
+<h1>七つの家</h1>
+<p>帳場の裏口を出ると、細い石段が沢に沿って上へ延びています。霧の中に、表札のない家が点々と並んでいます。</p>
+<p class="say" style="text-align:center;letter-spacing:.15em">『奥灰の 家は 数で 呼ぶ。<br>じゃが「いち、に、さん」では 戸は 開かん。<br>学校で 習う より 前の、昔の 数え方が ある。<br>その 頭の ひと音で 呼べ。<br>一の 家なら「ひの家」じゃ』</p>
+<p class="say" style="text-align:center;letter-spacing:.15em">『どの 家の 戸口にも 彫り物が ある。<br>家の 数だけ 字を 数えて、そこの 一字を 拾え。<br>六つの 家で、六つの 字。<br>そろえたら、<b>七の 家</b>へ 来い。わしの 家じゃ』</p>
+<p>まずは → ${q("ひの家")}</p>
+<p style="font-size:12px;color:var(--ink-soft)">昔の数え方は、サグリではなく、いつもお使いの検索エンジンで調べられます。<br>ここから先は、ページの中の下線の言葉が少なくなります。読んだことから言葉を選んで、自分で検索窓に打ってください。</p>`});
+
+def({id:"p64",num:64,chapter:2,skin:"skin-note",
+title:"ひの家",
+url:"saguri://oku/1",
+keys:["ひの家","ひのいえ"],
+req:s=>seen("p63"),
+snippet:"戸口の上に「一」。中から、紙をめくる音がする。",
+body:s=>`
+<h1>ひの家</h1>
+<p>中から、紙をめくる音がします。</p>
+<p>土間で、四十歳ほどの女の人が帳面に何か書いています。古い型の登山服で、袖口がすり切れています。あなたに気づくと、鉛筆を置いて笑いました。</p>
+<p class="say">『めずらしい。下から人が来るなんて。わたしは「ひと」。ここでは、そう呼ばれています』</p>
+<p class="say">『もとは、調べものをする仕事をしていた気がします。何を調べていたのかは……書くそばから字が薄くなるので、確かめようがなくて』</p>
+<p class="say">『淵で名を置いたとき、わたし、ちゃんと言えなかったんです。頭のふた音だけ口にして、残りは水に取られてしまった。だから今でも、淵に向かって叫ぶ人がいると、そのふた音だけが返っていくんですって』</p>
+<p>女の人は帳面を閉じました。表紙に、かすれた字で「1971」とあります。</p>
+<p class="say">『七の家の戸口には、数のかわりに扇が彫ってあります。要さんらしいでしょう』</p>
+${tobira("一","まもりのいえ")}`});
+
+def({id:"p65",num:65,chapter:2,skin:"skin-note",
+title:"ふの家",
+url:"saguri://oku/2",
+keys:["ふの家","ふのいえ"],
+req:s=>seen("p64"),
+snippet:"戸口の上に「二」。戸の脇に、赤と白の測量用のポールが立てかけてある。",
+body:s=>`
+<h1>ふの家</h1>
+<p>戸の脇に、赤と白に塗り分けた測量用のポールが立てかけてあります。</p>
+<p>中にいたのは、作業着の若い男の人でした。胸の名札は、字の部分だけが白く抜けています。</p>
+<p class="say">『県の仕事で、名無川の源流を測りに来たんです。2007年の春でした。標高を野帳に書こうとしたら、数字のかわりに自分の名前が出てきて……書き終えたら、名前のほうがなくなっていました』</p>
+<p class="say">『ここでは「ふた」と呼ばれてます。することがないので、奥灰を測って<b>見取り図</b>を描きました。下の資料館に郵便で送ったんですが、届いたかどうか』</p>
+<p class="say">『自分の名字、川の言葉だった気がするんです。浅いところを、水が速く流れていく場所のこと。測量のときに、よくからかわれました。「お前の名字みたいな流れだな」って』</p>
+<p class="say">『測っていて気づいたんです。ここの家は、ただ並んでいるんじゃない。七の家を根もとにして、ほかの家がそこから放射状に並んでいる。扇を開いたみたいに』</p>
+${tobira("二","かどのあかり")}`});
+
+def({id:"p66",num:66,chapter:2,skin:"skin-note",
+title:"みの家",
+url:"saguri://oku/3",
+keys:["みの家","みのいえ"],
+req:s=>seen("p65"),
+snippet:"戸口の上に「三」。板の間に、取材用のノートが一冊。",
+body:s=>(S.ending==="kaesu"?`
+<h1>みの家</h1>
+<p>戸は開いたままで、中には誰もいません。</p>
+<p>板の間に、取材用のノートが一冊置かれています。表紙に「境界線上の取材ノート 2007」。最後の頁に走り書きがあります。</p>
+<div class="c2q">三の家を、十九年お借りしました。<br>次にここへ来る人へ。七の家の主は、やさしいけれど、ひとりで抱えすぎる人です。<br>四の家のおばあさんは、主のことを、ときどき別の名で呼びかけて、すぐに口をつぐみます。二音目までしか、聞き取れませんでした。<br>——有村</div>
+<p>有村圭一は、あなたが名を返した朝に、下へ帰っていきました。ノートだけが残っています。</p>`:`
+<h1>みの家</h1>
+<p>板の間で、痩せた男の人が眠っています。枕元に、取材用のノート。表紙に「境界線上の取材ノート 2007」。</p>
+<p>あなたが近づくと、男の人はゆっくり目を開けました。</p>
+<p class="say">『……ああ、人か。ここに来て、何年になる? 2007年の、春だったはずなんだが』</p>
+<p class="say">『ここじゃ「み」と呼ばれてる。本当の名前は、言おうとすると喉の奥で消える。妹がいたことは、覚えてるんだがな』</p>
+<p class="say">『ひとつ教えておく。四の家のばあさんは、七の家の主のことを、ときどき別の名で呼びかけて、すぐに口をつぐむ。二音目までしか聞き取れなかった』</p>
+<p>男の人はまた目を閉じました。ノートの最後の頁には「録音、届いたか」とだけ書いてあります。</p>`)+tobira("三","みずのそこ")});
+
+def({id:"p67",num:67,chapter:2,skin:"skin-note",
+title:"よの家",
+url:"saguri://oku/4",
+keys:["よの家","よのいえ"],
+req:s=>seen("p66"),
+snippet:"戸口の上に「四」。縁側で、小さなおばあさんが沢の音を聞いている。",
+body:s=>`
+<h1>よの家</h1>
+<p>縁側に、白髪の小さなおばあさんが座って、沢の音を聞いています。膝の上に、古い写真の焼き増しが一枚。五人の家族と、白い犬。</p>
+<p class="say">『ようお越し。わたしは「よ」。……写真かね。昭和六年の秋に、家の者そろって撮ったんよ。父さま、母さま、ばあさま、わたし、それに弟。シロもおる』</p>
+<p class="say">『弟は、その年の暮れに奥へ上げられた。九つじゃった。わたしは村に残って、村が沈むときに、ここへ上がってきた。あの子のそばに、おってやりたくてな』</p>
+<p class="say">『弟の名かね。……あの子が生まれたとき、丈夫に育つようにと、<b>犬にあやかって</b>付けた名じゃ。わたしが一番よう呼んだ。九つまで、毎朝な』</p>
+<p class="say">『じゃが、口には出せん。忌み名は、一生に二度しか口にせんもの。あずけるときと、返すときだけじゃ。それに、ここで口にしたら、窓の向こうのものに聞かれる』</p>
+<p class="say">『この写真の本物は、乾板いうガラスの板でな。父さまが、それを納めた箱の<b>裏書</b>に、家の者の名を書いとった。あれが残っとったら……弟の名も、わたしの名も、分かるじゃろうに。わたしも、もう長いこと、だれにも名を呼ばれとらん』</p>
+${tobira("四","なをあむ")}`});
+
+def({id:"p68",num:68,chapter:2,skin:"skin-note",
+title:"いの家",
+url:"saguri://oku/5",
+keys:["いの家","いのいえ"],
+req:s=>seen("p67"),
+snippet:"戸口の上に「五」。裏に、空っぽの犬小屋。",
+body:s=>`
+<h1>いの家</h1>
+<p>家の裏に、空っぽの犬小屋があります。土間では、腰の曲がったおじいさんが、藁で縄をなっています。</p>
+<p class="say">『わしは「いつ」。六条さまの家で、犬飼いをしとった。シロを仔犬から育てたのは、わしじゃ。村じゃ、犬を連れて歩いとるもんで、名字より先に犬のほうで呼ばれたもんよ』</p>
+<p class="say">『番いうのはな、名を置いた者しか継げん。シロは、淵で名を置いた犬じゃった。犬にも名はある。置けば、番になれる』</p>
+<p class="say">『……あんたも、置いてきたろう』</p>
+<p class="say">『裏の<b>シロの小屋</b>は、そのままにしてある。それと、六の家には近寄らんほうがええ。戸が、内側から引っかかれとる』</p>
+${tobira("五","ねむりのこえ")}`});
+
+def({id:"p69",num:69,chapter:2,skin:"skin-note",
+title:"むの家",
+url:"saguri://oku/6",
+keys:["むの家","むのいえ"],
+req:s=>seen("p68"),
+snippet:"戸口の上に「六」。戸板に、内側からつけられた爪のあと。",
+after:(first)=>{ if(first) showVeil('<div class="vtx">みて いる<br><br>ずっと<br><br><span class="red">うしろ から</span></div>',"ふりかえらない"); },
+body:s=>{
+  const words=qlogRecent(3,["むの家","むのいえ"]);
+  return `
+<h1>むの家</h1>
+<p>戸板いっぱいに、内側から引っかいた爪のあとがあります。戸は半分開いていて、中は空っぽです。</p>
+<p>奥の壁に、ちょうど窓くらいの大きさの、四角い穴が開いています。穴の向こうは暗く、ときどき、画面のような青白い光がよぎります。</p>
+<p>土間に、破れた紙の札が落ちています。墨の字で「<b>六ツ目乃名ヲ封ス</b>」。み影社の石碑と同じ言葉です。この家は、封じられていたものの家でした。</p>
+${words.length?`<p>壁に、爪で彫った新しい字があります。</p><div class="c2q" style="color:var(--shu)">${words.map(w=>"「"+esc(w)+"」").join("<br>")}</div><p>……どれも、あなたが最近、検索窓に打った言葉です。</p>`:""}
+${tobira("六","あずかりもうす")}
+<p style="font-size:12.5px">戸口の彫り物も、爪で上から引っかかれています。それでも、どうにか読めます。</p>`}});
+
+def({id:"p70",num:70,chapter:2,skin:"skin-note",
+title:"なの家",
+url:"saguri://oku/7",
+keys:["なの家","なのいえ","名の家","ななの家"],
+req:s=>["p64","p65","p66","p67","p68","p69"].every(seen),
+snippet:"戸口に、数のかわりに開いた扇が彫ってある。扇の紙の部分に、六つの升目。",
+body:s=>{
+  if(!has("g_mado")) return `
+<h1>なの家</h1>
+<p>石段のいちばん上。ほかの家より少し大きな家です。戸口の上には、数のかわりに、開いた扇が彫られています。</p>
+<p>扇の紙の部分に、升目が六つ。六つの家の戸口で拾った字を、順に入れるようです。</p>
+<div class="gatebox"><div class="gl">扇の升目 — 一の家から六の家までの戸口で拾った字を、順に</div>
+<div class="grow"><input type="text" placeholder="ひらがな六文字"><button data-gate="mado">入れる</button></div>
+<div class="wrong"></div></div>`;
+  return `
+<h1>なの家</h1>
+<p>中は、帳場と同じ机がひとつあるだけの部屋でした。要が座っています。</p>
+<p class="say">『そろえて きたか。「まどのむこう」。……そうじゃ。あんたの 紙は、ここには ない。帳面が 自分で、<b>窓の 向こう</b>へ 綴じ直して しもうた』</p>
+<p class="say">『六の 家を 見たろう。あそこには、み影社の 石碑が 封じとった ものが おった。村が 沈んで 社が 水に つかったとき、封が ゆるんだ。わしは 帳面ごと この 窓の 奥へ 移して、わし自身を 窓の 綴じ目に して 押さえこんだ。それが サグリじゃ』</p>
+<p class="say">『あれは、人が 窓に 打つ 言葉を 嗅いで、名を 探す。シロが 番を しとる うちは、帳面に 手が 出せんかった。番の おらん いま、どう なっとるかは、向こうで 確かめえ』</p>
+<p class="say">『机の <b>名預り帳</b>も 見て いけ。窓に その 言葉を 打てば、向こうへ 行ける。わしは 綴じ目から 動けん』</p>
+<p style="font-size:12px;color:var(--ink-soft)">ここから、第三幕「窓の向こう」です。</p>`}});
+
+def({id:"p71",num:71,chapter:2,skin:"skin-note",
+title:"名預り帳(奥灰本)",
+url:"saguri://oku/7/chou",
+keys:["名預り帳","なあずかりちょう","奥灰の帳面","名預り帳 奥灰"],
+req:s=>has("g_mado"),
+snippet:"扇のように開く帳面。細い骨の一本一本に、名がひとつずつ。",
+body:s=>`
+<h1>名預り帳(奥灰本)</h1>
+<p>机の上の帳面は、ふつうの帳面ではありませんでした。細長い板を何十枚も重ねて、根もとを一か所で綴じてあります。開くと、扇のように広がります。</p>
+<p>細い骨の一本一本に、名がひとつずつ。四十三本。${S.ending==="kaesu"?"どの名も墨が薄く、かすれています。あなたが返した名は、もう持ち主のところへ帰っているからです。":"どの名も、昨日書いたように黒々としています。"}</p>
+<p>根もとの綴じ目には、朱の糸。結び目は固く、触れると、かすかに温かい。</p>
+<p>扇のいちばん外側には、ほかより太い骨が左右に一本ずつあります。どちらも先のほうが、部屋の壁の窓の穴へ吸いこまれるように伸びていて、ここからは見えません。左の太い骨の根もとに、犬の足あとがひとつ、朱で捺してあります。右の太い骨は、根もとまで表面がざらざらに削れています。</p>
+<p style="font-size:12.5px;color:var(--ink-soft)">扇の骨には、部分ごとに呼び名があります。とくに、外側の太い二本には。</p>`});
+
+def({id:"p72",num:72,chapter:2,skin:"skin-note",
+title:"ひの家 — 名を呼ぶ",
+url:"saguri://oku/1/name",
+keys:["姫野汀","ひめのみぎわ","姫野"],
+req:s=>has("c2deep")&&seen("p64"),
+snippet:"窓にその名を打つと、ひの家の女の人が、鉛筆を落とした。",
+onOpen:(first)=>{ if(first) flag("c2_himeno"); },
+body:s=>`
+<h1>ひの家 — 名を呼ぶ</h1>
+<p>あなたが窓にその名を打つと、ひの家の土間で、女の人が鉛筆を落としました。</p>
+<p class="say">『……ひめの、みぎわ。ああ、そう。そうでした。姫野汀』</p>
+<p>帳面の「1971」の字が、少しずつ濃くなっていきます。</p>
+<p class="say">『ありがとう。忌み名でなくても、呼ばれれば名は帰ってくるのね。……お礼に、覚えていることを話します』</p>
+<p class="say">『その前に、ひとつお願い。ほかの家の人たちも、みんな名を置いたまま忘れています。資料館の記録や、あの人たち自身の話の中に、きっと名のかけらが残っている。見つけたら、窓に打って、呼んであげて。<b>六の家のものだけは、呼ばないで</b>』</p>
+<p style="font-size:12.5px;color:var(--ink-soft)">調査ノートに「呼んだ名」の欄ができました。</p>
+<p class="say">『わたしの遺稿、書くたびに段落が消えたでしょう。消えた段落は、なくなったのではありません。窓の向こうに<b>あずけられて</b>いるはず。向こうへ行くことがあったら、探してみて』</p>
+<p class="say">『名が戻ったら、遺稿の続きが一行だけ浮かびました。忘れないうちに言っておきます。<b>${RESIDENT_LINE.hi}</b>』</p>
+<p class="say">『それから、要さんのこと。この村では、本当の名は<b>過去帳</b>にだけ書きました。お寺の、亡くなった人の名を記す帳面です。村が沈むとき、お寺のものは石の櫃に納めて、社の石段の下に埋めたと聞きました』</p>`});
+
+def({id:"p73",num:73,chapter:2,skin:"skin-gov",
+title:"寄贈資料:奥灰見取り図(差出人不明)|郷土資料館デジタルアーカイブ",
+url:"http://www.mitsukawa-museum.example/digital/okuhai-map/",
+keys:["見取り図","奥灰 見取り図","奥灰 地図","奥灰の見取り図"],
+req:s=>seen("p65"),
+snippet:"2007年に郵送されてきた手描きの図。家が、扇の骨のように並んでいる。",
+body:s=>`
+<h1>奥灰見取り図(差出人不明)</h1>
+<p>2007年4月、資料館あてに郵送されてきた手描きの図です。差出人の欄は空白で、消印は「御津川」。測量用の野帳を一枚破ったものに描かれています。</p>
+<svg class="fanmap" viewBox="-20 0 340 190" role="img" aria-label="扇の形に並ぶ奥灰の家の見取り図">
+<path d="M272,126 A130,130 0 0 0 28,126 L75,143 A80,80 0 0 1 225,143 Z" fill="rgba(163,53,44,.08)" stroke="currentColor" stroke-width=".6" stroke-dasharray="3 3"/>
+<g stroke="currentColor" stroke-width="1"><line x1="150" y1="170" x2="50" y2="86"/><line x1="150" y1="170" x2="85" y2="57"/><line x1="150" y1="170" x2="127" y2="42"/><line x1="150" y1="170" x2="173" y2="42"/><line x1="150" y1="170" x2="215" y2="57"/><line x1="150" y1="170" x2="250" y2="86"/></g>
+<g stroke="currentColor" stroke-width="3.5"><line x1="150" y1="170" x2="28" y2="126"/><line x1="150" y1="170" x2="272" y2="126"/></g>
+<g font-size="13" fill="currentColor" text-anchor="middle" font-family="serif"><text x="35" y="74">一</text><text x="75" y="40">二</text><text x="124" y="22">三</text><text x="176" y="22">四</text><text x="225" y="40">五</text><text x="265" y="74">六</text><text x="150" y="186">七(要)</text></g>
+<g font-size="10" fill="currentColor" text-anchor="middle" opacity=".7"><text x="4" y="122">犬小屋</text><text x="4" y="136">▒骨</text><text x="296" y="122">(なし)</text><text x="296" y="136">▒骨</text><text x="150" y="112">霧で測れず</text></g>
+</svg>
+<p>図の余白の書き込み:「要の家を根もとに、家が扇の骨のように並ぶ。外側の太い二本の骨の位置には家がない。片方には犬小屋、片方には何もない。骨のあいだの紙にあたるところは、霧で測れない」</p>
+<p class="note">学芸員注:外側の骨の呼び名は、鉛筆がかすれて読めません。野帳の裏の記名欄には「▓瀬 透」とあり、名字の一字目だけが擦り切れています。差出人に心当たりのある方は、ご連絡ください。</p>`});
+
+def({id:"p74",num:74,chapter:2,skin:"skin-note",
+title:"シロの小屋",
+url:"saguri://oku/5/kennel",
+keys:["シロの小屋","犬小屋","シロ 小屋"],
+req:s=>seen("p68"),
+snippet:"いの家の裏。空の犬小屋の板壁に、墨で書いた番の名の一覧。",
+body:s=>`
+<h1>シロの小屋</h1>
+<p>いの家の裏の犬小屋は、からっぽでした。敷き藁はまだ新しく、白い毛が何本か残っています。</p>
+<p>板壁に、墨で書いた一覧があります。</p>
+<div class="c2q">番 次第<br>初代 シロ  昭和六年 名ヲ置ク  仔犬ヨリ育テ 五郎<br>二代 ${has("c2e_tsugu")?esc(S.playerName||"")+"  令和八年 名ヲ置ク":"＿＿＿＿"}</div>
+<p>${S.ending==="kaesu"?"シロは、あなたが名を返した夜に、番を降りて山へ駆けていったそうです。":"シロは、いまも下の湖の底で眠っているそうです。あなたがわすれてくれたので、しずかに。"}</p>
+<p>${has("c2e_tsugu")?"二代目の欄の墨は、まだ乾ききっていません。":"二代目の欄は空いたまま。墨壺のふたが、開けっぱなしになっています。"}</p>`});
+
+/* =========================================================
+   第三幕「窓の向こう」 p75 - p88
+   ========================================================= */
+def({id:"p75",num:75,chapter:2,skin:"skin-film",
+title:"窓の向こう",
+url:"saguri://mado/",
+keys:["窓の向こう","まどのむこう","窓のむこう"],
+req:s=>has("g_mado"),
+snippet:"検索窓の裏側。いつも言葉を打ちこんでいる白い枠を、向こう側から見ている。",
+onOpen:(first)=>{ if(first) flag("c2mado"); },
+body:s=>{
+  const words=qlogRecent(3,["窓の向こう","まどのむこう","窓のむこう"]);
+  return `
+<h1>窓の向こう</h1>
+<div class="mirrorbox"><span class="mirror">${esc(words[0]||"窓の向こう")}</span></div>
+<p>検索窓の、裏側に来ました。いつもあなたが言葉を打ちこんでいる白い枠が、ここからは鏡文字に見えます。</p>
+<p>枠の向こうを、言葉が水のように流れていきます。だれかが、どこかで打った言葉です。「灰宮村」「ヤマイヌ様」「御津川ダム 心霊」……${words.length?"その中に、あなたが打った言葉も混じっています。"+words.map(w=>"「"+esc(w)+"」").join(""):""}</p>
+<p class="say">綴じ目のほうから、要の声。『ここでは 打った 言葉が 足あとに なる。あれは 足あとを 嗅いで 来る。むやみに 打つな』</p>
+<p>暗がりに、扉が三つ並んでいます。それぞれに札がかかっています。</p>
+<p style="font-family:var(--serif);font-size:17px;letter-spacing:.2em;line-height:2.4;text-align:center">「<b>検索記録</b>」 「<b>返却窓口</b>」 「<b>運営だより</b>」</p>
+<p style="font-size:12px;color:var(--ink-soft)">札の言葉を、検索窓に打ってください。</p>`}});
+
+def({id:"p76",num:76,chapter:2,skin:"skin-gov",
+title:"検索記録|SAGURI SEARCH",
+url:"saguri://mado/log",
+keys:["検索記録","検索履歴","けんさくきろく"],
+req:s=>seen("p75"),
+snippet:"あなたがこの窓に打った言葉の記録。0件だった言葉にも、印がついている。",
+body:s=>{
+  const log=S.qlog.slice(-40);
+  const rows=log.length?log.map((w,i)=>String(i+1).padStart(3,"0")+"  "+esc(w)).join("<br>"):"(記録の前半は、水を吸って読めません)";
+  return `
+<h1>検索記録</h1>
+<p>あなたがこの窓に打った言葉の記録です。0件だった言葉も、打ちかけて消した言葉も、ここには残ります。</p>
+<div class="c2log">${rows}<br><span style="color:var(--shu)">???  ${c2nm()}  (窓の向こう側からの検索)</span></div>
+<p>いちばん下の行だけ、あなたが打った覚えのない言葉です。</p>
+<p>あなたの名を、窓の向こうから<b>だれかが検索しています</b>。</p>
+<p class="note">照合率 50%。この名は淵にあずけてあるため、照合を完了できません。<br>検索記録の保存期間:無期限。</p>`}});
+
+def({id:"p77",num:77,chapter:2,skin:"skin-gov",
+title:"返却窓口|SAGURI SEARCH",
+url:"saguri://mado/return",
+keys:["返却窓口","へんきゃくまどぐち","返却"],
+req:s=>seen("p75"),
+snippet:"あずけた名の返却をご希望の方へ。手続きには、帳面の綴じ方の知識が要ります。",
+body:s=>{
+  if(!has("g_oyabone")) return `
+<h1>返却窓口</h1>
+<p>あずかり品の返却をご希望の方は、以下をお読みください。</p>
+<div class="c2q" style="font-family:inherit">
+<p><b>Q. わたしの名(四十四番目)は、どこにありますか。</b><br>A. 当館の名預り帳は、扇と同じ綴じ方をしております。四十四番目の紙は、帳面がみずから、<b>扇のいちばん外側にある太い骨</b>の片方へ綴じ直しました。</p>
+<p><b>Q. 見せてもらえますか。</b><br>A. その骨の呼び名を、正しくお伝えいただいた方にのみお見せします。扇の部分の呼び名は、窓のこちら側の帳面には載っておりません。<b>窓の外の</b>検索エンジンでお調べください。</p>
+</div>
+<div class="gatebox"><div class="gl">扇のいちばん外側にある、太い二本の骨の呼び名</div>
+<div class="grow"><input type="text" placeholder="漢字またはひらがな"><button data-gate="oyabone">伝える</button></div>
+<div class="wrong"></div></div>`;
+  return `
+<h1>返却窓口</h1>
+<p><span class="stamp">受付済</span> 骨の呼び名を確認しました。四十四番目の紙は、左の${q("親骨")}に綴じられています。</p>
+<p>なお、返却そのものは窓口ではお受けできません。綴じ目にいる者の判断によります。</p>`}});
+
+def({id:"p78",num:78,chapter:2,skin:"skin-film",
+title:"親骨",
+url:"saguri://mado/oyabone",
+keys:["親骨","おやぼね"],
+req:s=>has("g_oyabone"),
+snippet:"扇の外側の太い二本。左には犬の足あとと、あなたの名。右は、削られている。",
+body:s=>`
+<h1>親骨</h1>
+<p>窓の向こうに、名預り帳のいちばん外側の太い骨が二本、橋のように突き出しています。</p>
+<p><b>左の親骨。</b>朱の犬の足あとがひとつ。その下に、新しい墨で——</p>
+<p style="font-family:var(--serif);font-size:24px;letter-spacing:.3em;text-align:center;margin:18px 0;color:var(--shu)">「${c2nm()}」</p>
+<p>あなたの名です。足あとの下、つまり<b>番</b>の場所に、あなたの名が綴じられています。番のいなくなった帳面が、いちばん新しい名を、次の番に選んだのです。</p>
+<p><b>右の親骨。</b>表面が、歯でかじったように削られています。削り跡の底に、かろうじて一字だけ残っています。</p>
+<p style="font-family:var(--serif);font-size:26px;letter-spacing:.5em;text-align:center;margin:18px 0">▓▓代</p>
+<p>右の親骨には、もともと<b>要</b>の名が書かれていたのでしょう。外側から帳面を押さえる者の名が。それを五十年かけて、窓の向こうのものが少しずつ削りとった。</p>
+<p>骨と骨のあいだには、紙が張ってあります。扇の、紙の部分です。そこにも何か書かれています。</p>
+<p>根もとの綴じ目のほうで、要が待っています。</p>`});
+
+def({id:"p79",num:79,chapter:2,skin:"skin-gov",
+title:"運営だより|SAGURI SEARCH",
+url:"saguri://news",
+keys:["運営だより","サグリ 運営","お知らせ","運営"],
+req:s=>seen("p75"),
+snippet:"サグリ検索からのお知らせ。「二代目 番を募集しています」",
+body:s=>{
+  const d=new Date();
+  const today=d.getFullYear()+"."+String(d.getMonth()+1).padStart(2,"0")+"."+String(d.getDate()).padStart(2,"0");
+  return `
+<h1>運営だより</h1>
+<table>
+<tr><th>${today}</th><td>四十四件目の記録を受け付けました。</td></tr>
+<tr><th>2026.12</th><td><b>二代目 番</b>を募集しています(応募資格:名を置いた方)。</td></tr>
+<tr><th>2026.12</th><td>御津川ダムの水位が下がっております。くわしくは地元紙の報道(2026年)をご覧ください。</td></tr>
+<tr><th>2026.11</th><td>郷土資料館の学芸員様に、名簿の写しをお送りしました。</td></tr>
+<tr><th>2026.11</th><td>掲示板の<b>六つ目</b>のスレッドで、当館についての話題が増えております。</td></tr>
+<tr><th>2026</th><td>${S.ending==="kaesu"?"ご退館された有村様が、ブログを2026年に再開されました。":"有村様の妹様は、2026年もブログを更新しておられます。"}</td></tr>
+<tr><th>2005</th><td>姫野様のご原稿から、<b>消えた段落</b>をお預かりしております。</td></tr>
+</table>
+<p class="say" style="margin-top:18px">創業者より ——『探しものを している 人へ。窓に 打った 言葉は、かならず どこかに 残ります。打つ 前に、すこしだけ 考えて ください。わたしたちも、あれも、読んで います』</p>`}});
+
+def({id:"p80",num:80,chapter:2,skin:"skin-blog",
+get title(){ return S.ending==="kaesu"?"十九年ぶりの更新|境界線上の取材ノート":"2026年の近況|兄を探しています"; },
+url:"http://blog.example/2026/12/",
+keys:["有村圭一 2026","有村 2026","境界線上の取材ノート 2026","有村美咲 2026","美咲 2026","兄を探しています 2026"],
+req:s=>seen("p79"),
+snippet:"2026年12月の更新。「山の上の、表札のない家にいた」",
+body:s=>S.ending==="kaesu"?`
+<div class="banner">境界線上の取材ノート|有村圭一</div>
+<h1>十九年ぶりの更新</h1>
+<div class="blogmeta">2026/12/02</div>
+<p>2007年の春から、記憶がない。……と書きかけて、やめた。記憶はある。ただ、それが現実のことだったと書く自信がない。</p>
+<p>山の上の、表札のない家にいた。三番目の家だ。隣の四番目の家に、小柄なおばあさんがいた。毎朝、沢に向かって誰かの名を呼びかけて、二音目で口をつぐむ。「い、ぬ……」。それ以上は決して言わなかった。犬を呼んでいるのだと思っていた。いまは違うと思う。</p>
+<p>「四十四番目」という言葉を、最近ネットで見かける。もしあなたがそれなら、ひとつだけ。あの家の主に名前を返してやれる人がいるとしたら、それは、彼の名を毎朝呼んでいた人と同じくらい、彼のことを知った人だ。</p>
+<p>妹は元気だ。録音は、ちゃんと届いていた。</p>
+<p>もうひとつ。あの家にいたあいだ、姫野という先生の原稿の一行を、なぜか毎晩思い出していた。書き留めておく。「${RESIDENT_LINE.mi}」</p>`:`
+<div class="banner">兄を探しています|有村美咲</div>
+<h1>2026年の近況</h1>
+<div class="blogmeta">2026/12/02</div>
+<p>兄はまだ見つかっていません。このブログを始めて、十九年になります。</p>
+<p>この冬、同じ夢を何度も見ます。山の上の、表札のない家で、兄が眠っている夢です。三番目の家だと、なぜか分かります。</p>
+<p>夢の中で、隣の家のおばあさんが、沢に向かって誰かを呼んでいます。「い、ぬ……」。そこで必ず口をつぐむ。兄が寝言で「それは犬の名前じゃない」と言ったところで、目が覚めます。</p>
+<p>四十四番目の方へ。もし兄に会ったら、録音は届いたと伝えてください。</p>`});
+
+def({id:"p81",num:81,chapter:2,skin:"skin-uni",
+title:"姫野汀 遺稿「名を喰うものについて」消えた段落|SAGURI SEARCH 保管庫",
+url:"saguri://mado/himeno",
+keys:["消えた段落","遺稿 完全版","姫野遺稿 完全版","遺稿 消えた段落"],
+req:s=>seen("p75"),
+snippet:"執筆のたびに原稿から消えた段落。「名を喰うものは、呼ばれなくなった名から喰う」",
+body:s=>`
+<h1>遺稿「名を喰うものについて」——消えた段落</h1>
+<p class="note">以下は、執筆のたびに原稿から消えた段落です。当館でお預かりしていました。</p>
+<div class="abst">
+<p>〔一〕奥灰の帳面は、扇の形に綴じられている。要(かなめ)が根もとを綴じ、外側の二本の太い骨が全体を守る。片方は番、片方は要自身。番は名を置いた生きもので、要の名と番の名がそろっているかぎり、帳面はばらけない。</p>
+<p>〔二〕名を喰うものは、名そのものを喰うのではない。<b>呼ばれなくなった名</b>から喰う。人に呼ばれ続けている名には、歯が立たない。だから灰宮村では、忌み名を秘める一方で、ふだんの呼び名を大事に呼び合った。</p>
+<p>〔三〕要の名は、もう長いあいだ誰にも呼ばれていない。いずれ削りきられる。そのとき帳面は、番ひとりでは支えきれない。</p>
+<p>〔四〕忌み名は、正しく呼ばれたとき、持ち主に帰る。帰った名は、もう喰えない。呼ぶのは一度でいい。何度も呼べば薄くなるのは、神の名も人の名も同じである。</p>
+</div>
+<p style="font-size:12px;color:var(--ink-soft)">保管庫注:五つ目の段落は、まだ書かれていません。${has("c2deep")?"書き手は、奥灰の住人たちがひとりずつ名を呼ばれるのを待っている、と伝言を残しています。":""}</p>`});
+
+def({id:"p82",num:82,chapter:2,skin:"skin-bbs",
+title:"【御津川】灰宮村について知ってることを書くスレ6【サグリ】|オカルト超常現象板",
+url:"http://bbs.example/occult/1764444444/",
+keys:["灰宮村スレ6","灰宮村スレ 6","灰宮村スレ2026","灰宮村スレ 2026"],
+req:s=>seen("p79"),
+snippet:"1 名前:あなたのうしろの名無しさん「二通目のメール来た人いる? 学芸員Mから」",
+body:s=>`
+<h1>【御津川】灰宮村について知ってることを書くスレ6【サグリ】</h1>
+<div class="res"><div class="rh">1 <span class="nm">あなたのうしろの名無しさん</span> 26/12/02 21:03 ID:Kt4mWq2</div><div class="rb">二通目のメール来た人いる? 学芸員Mから。四十四番目がどうとか</div></div>
+<div class="res"><div class="rh">8 <span class="nm">あなたのうしろの名無しさん</span> 26/12/02 21:40 ID:aZ0pLm8</div><div class="rb">来た。名簿の余白に自分のよびなが書いてあって鳥肌立った</div></div>
+<div class="res"><div class="rh">15 <span class="nm">あなたのうしろの名無しさん</span> 26/12/03 00:12 ID:Qe7vRt1</div><div class="rb">奥灰の家、昔の数え方で呼ぶのかよ……学校で習わんわ</div></div>
+<div class="res"><div class="rh">22 <span class="nm">あなたのうしろの名無しさん</span> 26/12/03 01:55 ID:Hn3sXc5</div><div class="rb">むの家の壁に自分の検索ワード彫られてて無理だった
+変なこと調べてなくてよかった</div></div>
+<div class="res"><div class="rh">31 <span class="nm">あなたのうしろの名無しさん</span> 26/12/03 03:20 ID:Zu9kOp4</div><div class="rb">返却窓口で詰まってる。扇の外側の骨の名前とか知らんがな</div></div>
+<div class="res"><div class="rh">32 <span class="nm">あなたのうしろの名無しさん</span> 26/12/03 03:24 ID:aZ0pLm8</div><div class="rb">&gt;&gt;31 窓の外で調べろって書いてあるだろ。普通にググれ</div></div>
+<div class="res"><div class="rh">40 <span class="nm">あなたのうしろの名無しさん</span> 26/12/03 04:02 ID:Qe7vRt1</div><div class="rb">要って1922年生まれなんだよな。百科事典に書いてある。なんか意味あるのかな</div></div>
+<div class="res"><div class="rh">41 <span class="nm">あなたのうしろの名無しさん</span> 26/12/03 04:10 ID:Hn3sXc5</div><div class="rb">戌年じゃね? 犬の話だし</div></div>
+<div class="res"><div class="rh">42 <span class="nm">あなたのうしろの名無しさん</span> 26/12/03 04:21 ID:Kt4mWq2</div><div class="rb">&gt;&gt;41 干支って十二支だけじゃないぞ。十干と組み合わせて六十通りある</div></div>
+<div class="res warn"><div class="rh">44 <span class="nm">あなたのうしろの名無しさん</span> 26/12/03 04:44 ID:6jou6mA</div><div class="rb">むやみに よぶな
+よぶなら いちど</div></div>
+<div class="res"><div class="rh">45 <span class="nm">あなたのうしろの名無しさん</span> 26/12/03 04:45 ID:Zu9kOp4</div><div class="rb">&gt;&gt;44 出た</div></div>`});
+
+def({id:"p83",num:83,chapter:2,skin:"skin-film",
+title:"地紙",
+url:"saguri://mado/jigami",
+keys:["地紙","じがみ"],
+req:s=>seen("p78")||seen("p73"),
+snippet:"骨と骨のあいだに張られた紙。村の人が互いを呼んでいた名が、びっしりと。",
+body:s=>`
+<h1>地紙</h1>
+<p>骨と骨のあいだに張られた紙。扇の、絵や字を書く部分です。</p>
+<p>名預り帳の地紙には、四十三の家の、ふだんの呼び名がびっしり書かれています。「相川のばあちゃん」「浅利んとこの坊」「神谷の若旦那」「犬連れの五郎さ(青柳)」……忌み名ではなく、村の人が互いを呼んでいた名です。</p>
+<p>${S.ending==="kaesu"?"呼び名の墨は、どれも新しく見えます。名を返されて下へ帰った人たちが、いまもどこかで呼ばれているからでしょう。":"呼び名の墨は、ところどころ薄れています。だれにも呼ばれなくなった名から、かじられたあとがあります。"}</p>
+<p>地紙の端、六条家のところに、ひとつだけ子どもの字の書き込みがあります。「ねえさま」。その隣の欄は、かじりとられて穴が開いています。</p>`});
+
+def({id:"p84",num:84,chapter:2,skin:"skin-gov",
+title:"二代目 番 募集要項|SAGURI SEARCH",
+url:"saguri://recruit",
+keys:["二代目 番","二代目","番 募集","番"],
+req:s=>seen("p79")||seen("p74"),
+snippet:"職種:番(名預り帳 左親骨)。応募資格:名を置いた方。",
+body:s=>`
+<h1>二代目 番 募集要項</h1>
+<table>
+<tr><th>職種</th><td>番(名預り帳 左の外側の骨)</td></tr>
+<tr><th>応募資格</th><td>淵に名を置いた方(人・犬を問いません)</td></tr>
+<tr><th>勤務地</th><td>窓の綴じ目のそば</td></tr>
+<tr><th>勤務時間</th><td>窓が開いているあいだ(つまり、ずっと)</td></tr>
+<tr><th>任期</th><td>次の方が来るまで</td></tr>
+<tr><th>待遇</th><td>あなたの名を、だれにも喰わせません。あなたを、だれも忘れません。</td></tr>
+<tr><th>選考状況</th><td>${has("c2e_tsugu")?"二代目が就任しました。ご応募ありがとうございました。":"すでに一名、内定しております。"}</td></tr>
+</table>
+<p class="note">ご辞退の場合は、綴じ目の者へお申し出ください。前任者(シロ)からの引き継ぎはありません。</p>`});
+
+def({id:"p85",num:85,chapter:2,skin:"skin-film",
+title:"六ツ目",
+url:"saguri://////6",
+keys:["六ツ目","六つ目","六ツ目乃名ヲ封ス","六つ目の名","むつめ"],
+req:s=>seen("p69"),
+snippet:"——",
+after:(first)=>{ if(first) showVeil('<div class="vtx">なまえ<br><br><span class="red">ちょうだい</span></div>',"窓をとじる"); },
+body:s=>`
+<h1>六ツ目</h1>
+<p>検索窓に打ったはずの言葉が、画面の中で勝手に書き換わっていきます。</p>
+<div class="c2log" style="color:var(--shu)">検索中:${c2nm()}<br>照合:■■■■■□□□□□ 50%<br>照合できません(あずけられています)<br>検索中:${c2nm()}<br>検索中:${c2nm()}</div>
+<p>画面の奥で、背の高い影が、こちらに顔を近づけてきます。顔はありません。耳だけが、上についています。写真乾板の端に写っていた、六人目です。</p>
+<p>影は、あなたの検索窓を内側から叩いています。こん、こん、と。</p>
+<p>${has("c2_himeno")?"姫野汀の言葉を思い出します。窓の向こうに、彼女の原稿の消えた段落があずけられている、と。":"これに対抗するすべが、どこかに書かれているはずです。書くたびに消えた、だれかの原稿のように。"}</p>`});
+
+def({id:"p86",num:86,chapter:2,skin:"skin-news",
+title:"御津川ダム 渇水で旧社の石段現る 石の櫃を回収|中央新報",
+url:"http://chuo-shinpo.example/2026/12/mitsukawa-dam.html",
+keys:["御津川ダム 2026","御津川ダム2026","ダム 2026","御津川 2026"],
+req:s=>seen("p79"),
+snippet:"23年ぶりに姿を現した旧灰宮村の神社の石段。最下段の下から、錠のかかった石の櫃。",
+body:s=>`
+<div class="paper-h"><span class="np">中央新報</span><span class="dt">2026年12月3日</span></div>
+<h1>御津川ダム 渇水で旧社の石段現る 石の櫃を回収</h1>
+<p>記録的な少雨で水位が下がった御津川ダムで、湖底に沈んだ旧灰宮村の神社の石段が、2003年以来23年ぶりに姿を現した。</p>
+<p>石段の最下段の下から、石でできた櫃(ひつ)が見つかった。県の依頼で調査にあたった郷土資料館によると、中には帳面のようなものが一冊入っていたが、金具の錠がかかっており、まだ開けられていない。地元の高齢者は「村の寺のものを納めたと聞いている」と話す。</p>
+<p>${S.ending==="kaesu"?"湖畔では先月、山の稜線を白い大きな犬が駆けていくのを見たという話が相次いだ。":"湖面に白い影が浮かんでいたという目撃談もあり、町は湖岸への立ち入りを控えるよう呼びかけている。"}</p>
+<p class="cap">櫃は郷土資料館に移された。調査の経過は、資料館の学芸員がブログで続報を出す予定。</p>`});
+
+def({id:"p87",num:87,chapter:2,skin:"skin-blog",
+title:"学芸員だより(続報)湖底の石櫃のこと|御津川町郷土資料館スタッフブログ",
+url:"http://blog.mitsukawa-museum.example/curator/2026/ishibitsu.html",
+keys:["学芸員だより 続報","学芸員だより続報","続報","石櫃","石の櫃"],
+req:s=>seen("p86"),
+snippet:"石櫃の中身は、灰宮村の寺の過去帳。錠の文字盤には、十干と十二支。",
+body:s=>`
+<div class="banner">学芸員だより|御津川町郷土資料館</div>
+<h1>続報:湖底の石櫃のこと</h1>
+<div class="blogmeta">2026/12/04|学芸員M</div>
+<p>ダム湖の石段の下から見つかった石櫃が、資料館に届きました。中に入っていたのは、灰宮村の寺の<b>過去帳</b>一冊です。亡くなった方の名を記す帳面で、灰宮村では、忌み名を記すただひとつの場所だったと、姫野先生の論文にあります。</p>
+<p>ただ、過去帳には金具の錠がついていて、まだ開けられていません。錠には回す文字盤が二段あり、上の段に十干、下の段に十二支の字が刻まれています。櫃の蓋の内側には、こう彫ってありました。</p>
+<div class="quote">六条ノ長男 生マレ年ヲ以テ開ク</div>
+<p>錠のかかった表紙の写真は、アーカイブに上げてあります。お心当たりのある方は、ぜひ。</p>`});
+
+def({id:"p88",num:88,chapter:2,skin:"skin-note",
+title:"綴じ目",
+url:"saguri://oku/7/toji",
+keys:["綴じ目","とじめ","窓の綴じ目"],
+req:s=>seen("p78"),
+snippet:"窓の枠と帳面の根もとを、朱の糸がひとつに縫いとめている。その結び目に、要。",
+body:s=>`
+<h1>綴じ目</h1>
+<p>窓の枠と、名預り帳の根もとが、朱の糸でひとつに縫いとめられています。その結び目に、要が座っています。</p>
+<p class="say">『見たか。左の 親骨に、あんたの 名が ある。帳面が、あんたを 次の 番に 選んだ』</p>
+<p class="say">『右の 親骨は、わしの 名じゃった。もう 一字しか 残っとらん。わしの 名を 呼ぶ 者が おらんように なって、ずいぶん たつ』</p>
+<p class="say">『道は ある。ひとつ、あんたの 名を 左の 親骨から はがして、下へ 帰る。番が おらん ぶん、わしが ひとりで 押さえる。それで ええ。ふたつ、番を 継いで、ここに 残る』</p>
+<p>要はそこで黙りました。三つ目は、言いませんでした。</p>
+<p>${seen("p67")?"よの家のおばあさんの言葉を思い出します。弟の名は、犬にあやかって付けた。忌み名は、あずけるときと、返すときにだけ口にする。":"七つの家のだれかが、要の子どものころを知っているかもしれません。"}</p>
+<p>もし三つ目の道があるのなら、要の本当の名が要ります。この村では、本当の名はどこに書かれていたのでしょう。</p>
+<p style="font-size:12px;color:var(--ink-soft)">ここから、第四幕「よびな」です。</p>`});
+
+/* =========================================================
+   第四幕「よびな」 p89 - p100
+   ========================================================= */
+def({id:"p89",num:89,chapter:2,skin:"skin-gov",
+title:"灰宮村 寺の過去帳|郷土資料館デジタルアーカイブ",
+url:"http://www.mitsukawa-museum.example/digital/kakochou/",
+keys:["過去帳","かこちょう","灰宮村 過去帳"],
+req:s=>seen("p87")||seen("p72"),
+snippet:"湖底の石櫃から見つかった過去帳。金具の錠に、十干と十二支の文字盤。",
+body:s=>{
+  if(!has("g_mizunoe")) return `
+<h1>過去帳(錠つき)</h1>
+<p>表紙に金具の錠。文字盤を回して、二つの字を合わせる仕組みです。上の段に十干(甲・乙・丙……)、下の段に十二支(子・丑・寅……)。</p>
+<p>櫃の蓋の内側の彫り:「六条ノ長男 生マレ年ヲ以テ開ク」</p>
+<div class="gatebox"><div class="gl">六条の長男の生まれ年を、十干と十二支で</div>
+<div class="grow"><input type="text" placeholder="漢字二文字 または よみ"><button data-gate="mizunoe">回す</button></div>
+<div class="wrong"></div></div>
+<p style="font-size:12px;color:var(--ink-soft)">年の干支は、いつもお使いの検索エンジンで調べられます。</p>`;
+  return `
+<h1>過去帳</h1>
+<p><span class="stamp">開錠</span> 和紙の頁に、四十三の家の名が並んでいます。どの家も、ふだんの名の下に、小さく忌み名が添えてあります。その忌み名は、ほとんどが墨で塗りつぶされていました。寺が、外に出さないようにしたのでしょう。</p>
+<p>六条家の頁だけ、塗りつぶしがありません。かわりに、紙が<b>かじられて</b>います。</p>
+<div style="border:1px solid var(--line);padding:16px 20px;font-family:var(--serif);line-height:2.4;background:rgba(163,53,44,.05)">
+六条家<br>
+昭和六年 長男 <b>▓千代</b> 九ツ 奥ヘ上ル<br>
+上リシ子ハ 元服ノ名ヲ受ケズ 幼名ノママ 忌ミ名ト為ス<br>
+<span style="font-size:12px">(一字目は、歯のあとで読めない)</span></div>
+<p>右の親骨に残っていたのは「▓▓代」。この過去帳には「▓千代」。</p>
+<p>頁の最後に、薄い紙が一枚挟まっています。表に「み影社祝詞 二番」。</p>`}});
+
+def({id:"p90",num:90,chapter:2,skin:"skin-2000s",
+title:"収蔵資料:写真乾板 K-006 裏書|郷土資料館デジタルアーカイブ",
+url:"http://www.mitsukawa-museum.example/digital/kanpan-k006-back.html",
+keys:["裏書","写真乾板 裏書","乾板 裏書","写真の裏","うらがき"],
+req:s=>seen("p67"),
+snippet:"六条家家族写真の乾板を収めた紙箱の裏に、筆の書き込み。長男の欄だけが塗りつぶされている。",
+body:s=>`
+<div class="site-t">写真乾板アーカイブ</div>
+<hr>
+<div class="body-l">
+<p><b>資料番号 K-006 裏書</b></p>
+<p>六条家家族写真(昭和六年頃)の乾板を収めた紙箱の裏に、筆の書き込みがありました。デジタル化のときに見落とされていたものです。</p>
+<div style="font-family:var(--serif);line-height:2.4;border:1px dashed var(--line);padding:14px 18px">昭和六年 秋 六条家<br>父 宗右衛門  母 しづ  祖母 たけ<br>長女 ふみ 十五<br>長男 <span style="background:currentColor">＿＿＿</span> 九ツ<br>犬 シロ<br><br>長男ハ 生マレシトキ 丈夫ニ育ツヤウ 犬ニ肖リテ名ヅク<br>撮リシトキ 六人目ハ 居ラザリキ</div>
+<p style="font-size:12.5px">学芸員Mのメモ:「肖リテ」は「あやかりて」と読みます。長男の名の欄は、墨ではなく、内側から滲み出した黒で塗られています。2026.12 M</p>
+</div>`});
+
+def({id:"p91",num:91,chapter:2,skin:"skin-note",
+title:"み影社祝詞 二番(六条家伝)",
+url:"http://pref-archives.example/digital/norito2.html",
+keys:["祝詞 二番","祝詞二番","み影社祝詞 二番","二番"],
+req:s=>has("g_mizunoe"),
+snippet:"過去帳に挟まっていた、祝詞の二番。五行。",
+body:s=>{
+  const L=[["ま","よいごの なを よぶ ならば"],["ど","こよりも ふかき みずの そこ"],["に","わとりの なくまで ひとたびを"],["う","つしよの いぬに ちなみし なを"],["て","ずから ちよに やちよに かえせ"]];
+  return `
+<h1>み影社祝詞 二番</h1>
+<p style="font-size:12px;color:var(--ink-soft)">過去帳の最後の頁に挟まっていた薄紙。一番と同じく、六条家にだけ伝わったもの。</p>
+<div style="font-family:var(--serif);font-size:18px;line-height:3;letter-spacing:.15em">
+${L.map(l=>'<p><b class="acro" onclick="this.style.color=\'var(--shu)\'" style="cursor:pointer;font-size:24px">'+l[0]+'</b>'+l[1]+'</p>').join("")}
+</div>
+<p style="margin-top:20px;font-size:13px">一番は、行の頭を拾うと「なをかえせ」でした。</p>`}});
+
+def({id:"p92",num:92,chapter:2,skin:"skin-dark",
+title:"よびな",
+url:"saguri://kaname",
+keys:["犬千代","いぬちよ","六条犬千代","六条 犬千代"],
+req:s=>seen("p88")&&has("g_mizunoe"),
+snippet:"——",
+onOpen:(first)=>{ if(first) flag("c2call"); },
+after:(first)=>{ if(first&&!has("c2end")) showVeil('<div class="vtx">・<br><br>いぬちよ<br><br><span class="red">だれ じゃ</span><br><br>その なを よぶ のは</div>',"目をあける"); },
+body:s=>{
+  if(has("c2end")) return `
+<h1>よびな</h1>
+<p>綴じ目の結び目に、三つの字。「犬千代」。もう、だれにも削られることはありません。</p>
+<p>あなたの選択:「${({torimodosu:"名を取り戻す",tsugu:"番を継ぐ",kaname:"要に名を返す"})[c2End()]}」。</p>
+<p>結末は、${q("名を取り戻す")}/${q("番を継ぐ")}/${q("要に名を返す")} で読み返せます。</p>`;
+  return `
+<h1>よびな</h1>
+<p>窓に打った三つの字が、朱の糸をつたって、綴じ目へ流れていきます。</p>
+<p>要が顔を上げました。五十の男の顔が、ゆっくりとほどけて、九つの子どもの顔になります。</p>
+<p class="say" style="text-align:center;letter-spacing:.15em">『……いぬちよ。<br>ねえさまが、毎朝 そう 呼んだ。<br>わしの 名じゃ』</p>
+<p>右の親骨の削り跡に、墨がにじみ出して、三つの字が戻ってきます。「犬千代」。窓の向こうで、背の高い影が、一歩さがりました。</p>
+<p class="say">『ありがとう、${c2nm()}。名を 呼ばれたのは、九つの 冬 いらいじゃ。……さあ、選べ。どれを 選んでも、まちがいでは ない』</p>
+<div class="choice-row c3">
+<button onclick="chooseEnd2('torimodosu')">名を取り戻す</button>
+<button onclick="chooseEnd2('tsugu')">番を継ぐ</button>
+<button onclick="chooseEnd2('kaname')">要に名を返す</button>
+</div>
+<div style="font-size:12.5px;line-height:2;margin-top:16px">
+<b>名を取り戻す</b> —— 左の親骨から自分の名をはがして、下へ帰る。名の戻った犬千代が、ひとりで綴じ目を守る。<br>
+<b>番を継ぐ</b> —— 番になって、犬千代のそばに残る。帳面は守られ、あなたの名はだれにも喰われない。<br>
+<b>要に名を返す</b> —— 犬千代を綴じ目から解き放つ。帳面はほどけ、窓は閉じる。</div>
+<p style="font-size:12px;color:var(--ink-soft);margin-top:14px">※どれを選んでも、あとでほかの結末も読めます。</p>`}});
+
+def({id:"p93",num:93,chapter:2,skin:"skin-blog",
+title:"結末:名を取り戻す",
+url:"saguri://end2/torimodosu",
+keys:["名を取り戻す","なをとりもどす"],
+req:s=>has("c2end"),
+snippet:"左の親骨から、名の紙をはがす。紙は思っていたより軽く、あたたかい。",
+body:s=>`
+<h1>名を取り戻す</h1>
+<p>あなたは、左の親骨から、自分の名の紙をそっとはがしました。紙は思っていたより軽く、あたたかい。</p>
+<p class="say">『それで ええ。あんたの 名は、あんたの もんじゃ』</p>
+<p>犬千代は笑いました。名の戻った右の親骨には、黒々と三つの字。もう削られることはありません。『番が おらんでも、わしの 名が ある かぎり、帳面は もつ。……たまに、呼びに 来て くれ』</p>
+<p>気がつくと、あなたは自分の部屋にいます。画面には、いつもの検索窓。名簿の余白の朱は、翌朝には消えていました。</p>
+<p>ただ、ときどき。調べものをしていて、ふと手が止まるとき。検索窓の向こうから、子どもの声が小さく聞こえる気がします。『よう 調べた』。</p>
+<p style="margin-top:24px">ほかの結末:${q("番を継ぐ")}/${q("要に名を返す")}</p>
+<p style="font-size:12px;color:var(--ink-soft)">${q("沿革 2026")}も変わっているはずです。それから最後に、家に帰ってきた人がいう言葉を、検索窓へ。</p>`});
+
+def({id:"p94",num:94,chapter:2,skin:"skin-dark",
+title:"結末:番を継ぐ",
+url:"saguri://end2/tsugu",
+keys:["番を継ぐ","ばんをつぐ"],
+req:s=>has("c2end"),
+snippet:"犬の足あとの隣に、人の指のあと。",
+body:s=>`
+<h1>番を継ぐ</h1>
+<p>あなたは、左の親骨の、自分の名の横に、朱をつけた指で印を捺しました。犬の足あとの隣に、人の指のあと。</p>
+<p class="say">『……ええんか』</p>
+<p>犬千代は、しばらく黙ってから、深く頭を下げました。『ありがとう。あんたの 名は、だれにも 喰わせん。わしが 綴じ目に おる かぎり、あんたを 呼ぶ 者が 絶えんように する』</p>
+<p>窓の向こうの影は、もう近づいてきません。番のいる帳面には、手が出せないのです。</p>
+<p>シロの小屋の板壁の、二代目の欄に、あなたの名が書きこまれました。サグリ検索の沿革にも、新しい行がひとつ。いつか、だれかがあなたのよびなを検索したら、この検索エンジンは、あなたを番として紹介するでしょう。</p>
+<p style="margin-top:24px">ほかの結末:${q("名を取り戻す")}/${q("要に名を返す")}</p>
+<p style="font-size:12px;color:var(--ink-soft)">自分のよびなを、検索してみてください。それから、帰ってきた人がいう言葉を。あなたは帰らなかったけれど、ここが、あなたの帰る場所になりました。</p>`});
+
+def({id:"p95",num:95,chapter:2,skin:"skin-news",
+title:"結末:要に名を返す",
+url:"saguri://end2/kaname",
+keys:["要に名を返す","かなめになをかえす","名を返す 犬千代"],
+req:s=>has("c2end"),
+snippet:"朱の糸がほどけていく。綴じ目から立ち上がったのは、九つの男の子。",
+body:s=>`
+<h1>要に名を返す</h1>
+<p>あなたは、窓に打ったその名を、もう一度だけ、声に出して呼びました。「犬千代」。</p>
+<p>朱の糸が、ほどけていきます。綴じ目から立ち上がったのは、九つの男の子でした。足もとに、いつのまにか白い大きな犬が寄りそっています。${S.ending==="kaesu"?"山から駆け下りてきた、シロです。":"湖の底から上がってきた、シロです。"}</p>
+<p class="say">『ほどけた 帳面の 名は、みんな 持ち主の ところへ 帰る。あんたの 名も じゃ。窓は、もう 要らん』</p>
+<p>男の子と犬は、むの家のほうへ歩いていきます。窓の向こうの背の高い影が、ふたりを見て、ゆっくり後ずさりしました。犬千代が何か言うと、影は、むかし封じられていた家の中へ戻っていきます。男の子が戸を閉め、シロが戸口に伏せました。</p>
+<p class="say">『わしと シロが、ここで 番を する。もう 窓は 通さん。……ねえさまに、よろしゅう』</p>
+<div class="paper-h" style="margin-top:28px"><span class="np">中央新報</span><span class="dt">2026年12月 某日</span></div>
+<h2>湖畔で「白い犬と子ども」 目撃相次ぐ</h2>
+<p>御津川ダムの湖畔で、白い大きな犬と着物姿の男の子が山へ登っていくのを見たという通報が相次いだ。同じ日、郷土資料館では、移転者名簿の余白の朱書きが消え、湖底から見つかった過去帳の六条家の頁に、欠けていた一字が戻っていたという。</p>
+<p class="cap">サグリ検索は、この朝、トップページに一行だけ掲げた。「ながらく ありがとう ございました。サグリ検索は 役目を 終えました ——1974–2026」</p>
+<p style="margin-top:24px">ほかの結末:${q("名を取り戻す")}/${q("番を継ぐ")}</p>
+<p style="font-size:12px;color:var(--ink-soft)">それから最後に、家に帰ってきた人がいう言葉を、検索窓へ。</p>`});
+
+def({id:"p96",num:96,chapter:2,skin:"skin-gov",
+title:"沿革(2026年版)|SAGURI SEARCH",
+url:"saguri://about/history2026",
+keys:["沿革 2026","沿革2026","サグリ 沿革 2026"],
+req:s=>has("c2end"),
+snippet:"1931年 保管所を開設。……2026年、新しい行。",
+body:s=>{
+  const e=c2End();
+  const last = e==="tsugu" ? "二代目 番 <b>"+c2nm()+"</b> 就任。名預り帳は、要と番のふたりで綴じております。"
+    : e==="kaname" ? "創業者 <b>犬千代</b>、名をお返しいただき退任。帳面をほどき、窓を閉じました。ながらくのご愛顧、ありがとうございました。"
+    : "四十四件目の記録を、持ち主様にお返ししました。綴じ目は、創業者 <b>犬千代</b> がひとりで務めます。";
+  return `
+<h1>沿革(2026年版)</h1>
+<table>
+<tr><th>1931</th><td>前身となる「保管所」を山中に開設。番犬一匹。</td></tr>
+<tr><th>1974</th><td>創業。創業者:六条 要。同年、四十三件の大切な記録をおあずかりしました。</td></tr>
+<tr><th>2004</th><td>広報活動を開始(ID:6jou6mA)。</td></tr>
+<tr><th>2007</th><td>熱心な探索者様(記者)がご来訪。</td></tr>
+<tr><th>2026.11</th><td>四十四件目の記録をおあずかりしました。</td></tr>
+<tr><th>2026.12</th><td>${last}</td></tr>
+</table>
+<p style="font-size:12px;color:var(--ink-soft)">※創業者の名の欄は、2026年12月に書き換えられました。</p>`}});
+
+def({id:"p97",num:97,chapter:2,skin:"skin-dark",
+title:"よびな(あなた)",
+url:"saguri://you/2026",
+keys:[],
+snippet:"",
+body:s=>{
+  const e=c2End(), nm=c2nm();
+  if(e==="tsugu") return `
+<h1>番 ${nm}</h1>
+<p>サグリ検索 二代目 番。名預り帳、左の親骨。</p>
+<p>この名を検索したあなたへ。この方は、いまも窓の綴じ目のそばで、帳面を守っています。あなたの名も、きっと守ってくれます。</p>
+<p class="say" style="text-align:center">『${nm}、きょうも ありがとう』——犬千代</p>`;
+  if(e==="kaname") return `
+<h1>${nm}</h1>
+<p>該当する記録はありません。窓は閉じています。</p>
+<p>あなたの名は、あなたのところに。</p>`;
+  return `
+<h1>${nm}</h1>
+<p>この名の記録は、持ち主様にお返ししました。当館でおあずかりしているものは、ありません。</p>
+<p style="font-family:var(--serif);font-size:15px;text-align:center;margin-top:22px">(子どもの字で)また 呼びに こい</p>`}});
+
+def({id:"p98",num:98,chapter:2,skin:"skin-note",
+title:"七つの家 その後",
+url:"saguri://oku/after",
+keys:["七つの家 その後","奥灰 その後","その後"],
+req:s=>has("c2end"),
+snippet:"ひの家から、なの家まで。七つの家の、その後。",
+body:s=>{
+  const e=c2End(), home=e==="kaname";
+  return `
+<h1>七つの家 その後</h1>
+<p><b>ひの家</b> —— ${has("c2_himeno")?"名を呼ばれた姫野汀は、帳面に「1971」の続きを書きはじめました。こんどは、字が薄くなりません。":"「ひと」は、いまも自分の名を思い出せません。窓の外で、だれかが彼女の名を打ってくれるのを、待っています。"}</p>
+<p><b>ふの家</b> —— ${has("c2n_fu")?"早瀬透は、名を取り戻して下山しました。資料館の見取り図の差出人の欄に、その名が書き足されています。いまは県の河川課で、名無川の台帳を書き直しています。":home?"測量員は、帳面がほどけた朝に下山しました。けれど自分の名字を思い出せず、見取り図の差出人の欄は空いたままです。":"「ふた」は、見取り図の差出人の欄に名前を書ける日を待っています。"}</p>
+<p><b>みの家</b> —— ${S.ending==="kaesu"?"有村圭一は、もうここにはいません。2026年、ブログを再開しました。":has("c2n_mi")?"名を呼ばれた有村圭一は、目を覚まして下山しました。湖畔で妹に会ったときの第一声は「録音、届いたか」。":home?"眠っていた男の人は、帳面がほどけた朝、湖畔で目を覚ましました。自分の名前は、まだ言えません。":"「み」は、いまも眠っています。妹の夢の中で、ときどき寝言を言います。"}</p>
+<p><b>よの家</b> —— 弟の名が呼ばれた朝、${has("c2n_yo")?"ふみは":"「よ」は"}沢に向かって、はじめて最後まで、その名を呼びました。${has("c2n_yo")?"弟は、ちゃんと「ねえさま」と返事をしたそうです。":""}</p>
+<p><b>いの家</b> —— ${has("c2n_i")?"青柳五郎":"「いつ」"}は、${home?"シロの小屋の藁を、新しいものに替えました。シロが、むの家の戸口にいるからです。":"シロの小屋の藁を、いつ帰ってきてもいいように、毎朝替えています。"}</p>
+<p><b>むの家</b> —— ${home?"戸は閉じられ、戸口に白い犬が伏せています。内側から引っかく音は、もうしません。":"戸は半分開いたまま。けれど、背の高い影は、もう窓に近づいてきません。"}</p>
+<p><b>なの家</b> —— ${e==="tsugu"?"綴じ目に、犬千代と、あなた。":e==="kaname"?"空き家になりました。机の上に、閉じた扇がひとつ。":"綴じ目に、犬千代がひとり。ときどき、名を呼ばれるのを楽しみに、窓を見上げています。"}</p>`}});
+
+def({id:"p99",num:99,chapter:2,skin:"skin-blog",
+title:"学芸員だより(最終号)|御津川町郷土資料館スタッフブログ",
+url:"http://blog.mitsukawa-museum.example/curator/2026/last.html",
+keys:["学芸員だより 最終号","最終号","学芸員だより 最終回"],
+req:s=>has("c2end"),
+snippet:"「名簿の四十四件目のことを、最後に書いておきます」",
+body:s=>{
+  const e=c2End();
+  return `
+<div class="banner">学芸員だより|御津川町郷土資料館</div>
+<h1>最終号:四十四件目のこと</h1>
+<div class="blogmeta">2026/12/24|${e==="kaname"?"学芸員 三隅":"学芸員M"}</div>
+<p>このブログは、今号でいったん閉じます。名簿の四十四件目のことを、最後に書いておきます。</p>
+<p>${e==="tsugu"?"余白の朱の行は、消えませんでした。ただ、名前の横に、小さな犬の足あとと、指のあとが増えています。怖い感じはしません。だれかが、この名簿を守ってくれている気がします。"
+:e==="kaname"?"余白の朱の行は、ある朝、消えていました。同じ朝、わたしは自分の名前を、十九年ぶりに書けました。三隅、と。わたしがずっと「学芸員M」と名乗っていたのは、名前を書こうとすると手が止まったからです。休館の理由も、思い出しました。"
+:"余白の朱の行は、ある朝、消えていました。複製機で何度やり直しても、もう出てきません。わたしの名前は、まだ少し書きにくいのですが、前ほどではありません。"}</p>
+<p>過去帳は、ご遺族の意向を確かめたうえで、湖底に戻すことにしました。名は、帰る場所にあるのがいちばんです。</p>
+<p>長いあいだ、読んでくださってありがとうございました。</p>`}});
+
+def({id:"p100",num:100,chapter:2,skin:"skin-dark",
+title:"ただいま",
+url:"saguri://tadaima",
+keys:["ただいま","只今"],
+req:s=>has("c2end"),
+snippet:"——",
+after:()=>requestAppReview(),
+body:s=>{
+  const nm=S.playerName?esc(S.playerName):"あなた";
+  const order=Object.values(PAGES).filter(p=>p.num&&p.num>50&&p.num<=TOTAL).sort((a,b)=>a.num-b.num);
+  const list=order.map(p=>(seen(p.id)?"◆ ":"◇ ")+String(p.num).padStart(2,"0")+" "+esc(p.title.split("|")[0].slice(0,22))).join("<br>");
+  const found=order.filter(p=>seen(p.id)).length;
+  return `
+<div class="credits">
+<p style="font-size:15px;letter-spacing:.5em">おかえり</p>
+<p class="cr-h">灰宮村 第二章 —— 四十四番目の名</p>
+<p style="font-size:13px">第二章 全${order.length}ページ/発見:${found}ページ<br>探索者:${nm}</p>
+${statsHtml()}
+<p style="font-size:13px;line-height:2.2;margin-top:18px">名前は、帰る場所。<br>だれかに呼ばれているかぎり、<br>名は、だれにも喰われません。<br><b>きょう、だれかの名前を呼んであげてください。</b></p>
+<p class="cr-h" style="font-size:14px">第二章 発見記録</p>
+<div class="kw-index">${list}</div>
+<p style="font-size:12px;color:var(--ink-soft)">◇の残りは、まだ窓の向こうに。ほかの結末(${q("名を取り戻す")}/${q("番を継ぐ")}/${q("要に名を返す")})も読めます。</p>
+<p style="font-size:12.5px;margin-top:14px">${residentsCalled()>=RESIDENTS.length?"奥灰の五人の名を、すべて呼びました。姫野汀の遺稿に、"+q("五つ目の段落")+"が書きこまれています。":"奥灰には、まだ名を呼ばれていない人がいます(呼んだ名 "+residentsCalled()+"/"+RESIDENTS.length+")。五人すべての名を呼ぶと、姫野汀の遺稿の、五つ目の段落が読めます。"}</p>
+</div>`}});
+
+
+
+/* =========================================================
+   第二章 やりこみ「名を呼ぶ」(記録番号のないページ。TOTAL には数えない)
+   奥灰の五つの家の住人の、本当の名を資料と本人の話から推して、窓に打つ。
+   五人とも呼んで結末を選ぶと、姫野汀の遺稿の「五つ目の段落」が読める。
+   ========================================================= */
+const RESIDENT_LINE={
+  hi:"〔五〕名を喰うものから名を守るすべは、ひとつしかない。",
+  fu:"だれかの名を、呼びつづけることである。",
+  yo:"呼ぶ声が絶えたとき、名は喰われるのではない。まず、帰り道を忘れるのだ。",
+  mi:"呼ぶ者がいるかぎり、名は水の底でも、窓の向こうでも、帰り道を覚えている。",
+  i:"だから帳面をほんとうに守っているのは、番でも要でもない。"
+};
+/* 呼んだかどうか。第一章で名を返した人には有村圭一はもう下にいるので、ブログ(p80)で一行を受け取れば呼んだことにする */
+const RESIDENTS=[
+  {k:"hi",house:"ひの家",name:"姫野汀",done:()=>has("c2_himeno")},
+  {k:"fu",house:"ふの家",name:"早瀬透",done:()=>has("c2n_fu")},
+  {k:"mi",house:"みの家",name:"有村圭一",done:()=>S.ending==="kaesu"?seen("p80"):has("c2n_mi")},
+  {k:"yo",house:"よの家",name:"六条ふみ",done:()=>has("c2n_yo")},
+  {k:"i", house:"いの家",name:"青柳五郎",done:()=>has("c2n_i")}
+];
+function residentsCalled(){ return RESIDENTS.filter(r=>r.done()).length; }
+/* 調査ノートの「呼んだ名」。奥灰に入ってから出す */
+function residentsNoteHtml(){
+  if(!ch2Open()||!has("c2_himeno")) return "";
+  const rows=RESIDENTS.map(r=>'<div>'+r.house+' —— '+(r.done()?'<b>'+r.name+'</b>':'<span style="color:var(--ink-soft)">(まだ呼んでいない)</span>')+'</div>').join("")+
+    '<div style="color:var(--shu)">むの家 —— 呼んではいけない</div>';
+  return '<h4>呼んだ名 '+residentsCalled()+'/'+RESIDENTS.length+'</h4><div class="foundlist">'+rows+'</div>';
+}
+/* 遺稿の五つ目の段落。まだ受け取っていない行は塗りつぶす */
+function fifthParagraphHtml(){
+  return ["hi","fu","yo","mi","i"].map(k=>{
+    const r=RESIDENTS.find(x=>x.k===k);
+    return r.done()?RESIDENT_LINE[k]:'<span style="color:var(--ink-soft)">'+"▓".repeat(Math.min(18,RESIDENT_LINE[k].length))+'</span>';
+  }).join("");
+}
+/* 調査の記録(第二章の最後と、五つ目の段落で出す) */
+function statsHtml(){
+  const st=S.stat||{};
+  const hints=Object.keys(S.hintUnlocked||{}).length;
+  return '<p style="font-size:12.5px;line-height:2.1;margin-top:10px">窓に打った言葉 '+(st.q||0)+' 回/そのうち0件 '+(st.z||0)+' 回<br>開いたヒント '+hints+'/呼んだ名 '+residentsCalled()+'/'+RESIDENTS.length+'</p>';
+}
+function callPage(o){
+  def(Object.assign({chapter:2,bonus:true,skin:"skin-note",
+    onOpen:(first)=>{ if(first){ flag(o.flag); track("name_called",{who:o.k,found:residentsCalled()}); } }},o));
+}
+
+callPage({id:"n_fu",k:"fu",flag:"c2n_fu",
+title:"ふの家 — 名を呼ぶ",
+url:"saguri://oku/2/name",
+keys:["早瀬透","はやせとおる","早瀬 透","速瀬透","速瀬 透"],
+req:s=>has("c2deep")&&seen("p65"),
+snippet:"窓にその名を打つと、ふの家の測量員が、ポールを取り落とした。",
+body:s=>`
+<h1>ふの家 — 名を呼ぶ</h1>
+<p>窓にその名を打つと、ふの家の土間で、測量用のポールが倒れる音がしました。</p>
+<p class="say">『……はやせ。早瀬、透。そうだ、早瀬です。浅くて速い流れの、早瀬』</p>
+<p>胸の名札の白く抜けていたところに、少しずつ字が浮かんできます。</p>
+<p class="say">『あの日、源流の標高を書こうとしたら、名前が出てきたって言ったでしょう。あれ、書いたんじゃなくて、<b>取られた</b>んです。名前を書く欄のない紙に、名前を書いた者から持っていかれる。この沢はそういう場所でした』</p>
+<p class="say">『お礼に。野帳の最後のページに、どこで覚えたのか分からない一行がありました。姫野っていう先生の字に似ています。「<b>${RESIDENT_LINE.fu}</b>」』</p>
+<p style="font-size:12.5px;color:var(--ink-soft)">五つ目の段落の一行を受け取りました。(呼んだ名 ${residentsCalled()}/${RESIDENTS.length})</p>`});
+
+callPage({id:"n_mi",k:"mi",flag:"c2n_mi",
+title:"みの家 — 名を呼ぶ",
+url:"saguri://oku/3/name",
+keys:["有村圭一","ありむらけいいち","有村 圭一"],
+req:s=>has("c2deep")&&seen("p66")&&S.ending!=="kaesu",
+snippet:"窓にその名を打つと、みの家で眠っていた男が、目を開けた。",
+body:s=>`
+<h1>みの家 — 名を呼ぶ</h1>
+<p>窓にその名を打つと、みの家の板の間で、眠っていた男の人が、はっきりと目を開けました。</p>
+<p class="say">『……有村。有村圭一。妹は、美咲。美咲だ』</p>
+<p>男の人は起き上がって、取材ノートをめくりました。何も書いていなかった頁に、十九年ぶんの日付が、一行ずつ浮かんできます。</p>
+<p class="say">『ずっと、だれかに呼ばれてる気がしてたんだ。毎年、同じ日に。……そうか、あいつ、ブログを続けてたのか』</p>
+<p class="say">『記者の癖でな、夢の中で聞いた言葉もメモしてた。姫野先生の声だったと思う。「<b>${RESIDENT_LINE.mi}</b>」』</p>
+<p style="font-size:12.5px;color:var(--ink-soft)">五つ目の段落の一行を受け取りました。(呼んだ名 ${residentsCalled()}/${RESIDENTS.length})</p>`});
+
+callPage({id:"n_yo",k:"yo",flag:"c2n_yo",
+title:"よの家 — 名を呼ぶ",
+url:"saguri://oku/4/name",
+keys:["六条ふみ","ろくじょうふみ","六条 ふみ","ふみ"],
+req:s=>has("c2deep")&&seen("p67"),
+snippet:"窓にその名を打つと、よの家の縁側で、おばあさんが写真を取り落とした。",
+body:s=>`
+<h1>よの家 — 名を呼ぶ</h1>
+<p>窓にその名を打つと、よの家の縁側で、おばあさんが写真を膝から取り落としました。</p>
+<p class="say">『……ふみ。ああ、ふみじゃ。わたしの名じゃ』</p>
+<p>おばあさんは、しばらく両手で顔をおおっていました。</p>
+<p class="say">『最後にこの名を呼んだんは、弟じゃった。奥へ上げられる朝にな、「ふみねえさま、行ってまいります」。あの子は、わたしを名で呼んでくれた、最後の人じゃ』</p>
+<p class="say">『……${has("c2call")?"あんたが、弟の名を呼んでくれたんじゃな。綴じ目のほうで、あの子が笑うとる声がした。九つの冬と、同じ声じゃった":"弟の名は、まだ言えん。じゃが、あんたならきっと見つけてくれる。あの子はな、生まれた年も、名も、犬にゆかりがあるんよ"}』</p>
+<p class="say">『姫野先生がここにおったころ、縁側でよう話してくれた言葉がある。「<b>${RESIDENT_LINE.yo}</b>」。……そのとおりじゃった』</p>
+<p style="font-size:12.5px;color:var(--ink-soft)">五つ目の段落の一行を受け取りました。(呼んだ名 ${residentsCalled()}/${RESIDENTS.length})</p>`});
+
+callPage({id:"n_i",k:"i",flag:"c2n_i",
+title:"いの家 — 名を呼ぶ",
+url:"saguri://oku/5/name",
+keys:["青柳五郎","あおやぎごろう","青柳 五郎","五郎"],
+req:s=>has("c2deep")&&seen("p68"),
+snippet:"窓にその名を打つと、いの家のおじいさんが、縄をなう手を止めた。",
+body:s=>`
+<h1>いの家 — 名を呼ぶ</h1>
+<p>窓にその名を打つと、いの家の土間で、おじいさんが縄をなう手を止めました。</p>
+<p class="say">『……青柳の、五郎。犬連れの五郎さ。ははあ、久しぶりに聞いたわ』</p>
+<p>おじいさんは、裏の犬小屋のほうを見ました。</p>
+<p class="say">『シロはな、名を置くとき、淵に向かって一声だけ吠えた。あれが、あいつの名の置き方じゃった。わしは、それを横で聞いとった。だから、あいつの名を覚えとるのは、この世でわしだけじゃ。……教えてはやらんぞ。あいつの名は、あいつのもんじゃ』</p>
+<p class="say">『五人目の一行、言うてやろうか。姫野先生が、シロの頭をなでながら言うとった。「<b>${RESIDENT_LINE.i}</b>」。その先は、先生も言わんかった。あんたが書け、いうことじゃろう』</p>
+<p style="font-size:12.5px;color:var(--ink-soft)">五つ目の段落の一行を受け取りました。(呼んだ名 ${residentsCalled()}/${RESIDENTS.length})</p>`});
+
+def({id:"n_go",chapter:2,bonus:true,skin:"skin-uni",
+title:"姫野汀 遺稿「名を喰うものについて」五つ目の段落|SAGURI SEARCH 保管庫",
+url:"saguri://mado/himeno/5",
+keys:["五つ目の段落","遺稿 五つ目の段落","五つめの段落","第五段落","五つ目"],
+req:s=>has("c2end")&&residentsCalled()>=RESIDENTS.length,
+snippet:"最後まで書かれなかった段落。五人の住人が、一行ずつ覚えていた。",
+onOpen:(first)=>{ if(first){ flag("c2true"); track("true_ending",{type:c2End()}); } },
+after:(first)=>{ if(first) showVeil('<div class="vtx">よんで くれて<br><br>ありがとう</div>',"目をあける"); },
+body:s=>{
+  const e=c2End(), nm=c2nm();
+  const scene = e==="tsugu"
+    ? "綴じ目のそばで、あなたと犬千代が、窓の外から届く名を数えています。一日に何百もの名が打たれ、そのどれもが、だれかに呼ばれています。犬千代が言います。『番いうのは、こういう 仕事じゃったんじゃな』。"
+    : e==="kaname"
+    ? "閉じた窓の外、湖畔の道を、白い犬と九つの男の子が歩いています。道の先で、腰の曲がったおばあさんが手を振っています。男の子が走りだします。『ふみねえさま』。"
+    : "綴じ目に、犬千代がひとり。けれど、ひとりではありません。よの家から、ふみが毎朝、石段を上ってきて、弟の名を一度だけ呼びます。犬千代は、そのたびに『はい』と返事をします。";
+  return `
+<h1>遺稿「名を喰うものについて」——五つ目の段落</h1>
+<p class="note">奥灰の五人が一行ずつ覚えていた言葉を、順に綴じました。</p>
+<div class="abst"><p>${fifthParagraphHtml()}<b>名を呼ぶ人である。</b></p></div>
+<p style="font-size:12.5px;text-align:right;font-family:var(--serif)">——姫野汀(一九七一年に書きはじめ、二〇二六年に、${nm}の手を借りて書き終える)</p>
+<h2>その後</h2>
+<p>${scene}</p>
+<p>ひの家では、姫野汀が帳面に最後の一行を書き足しました。字は、もう薄くなりません。</p>
+<div class="credits" style="margin-top:26px">
+<p class="cr-h" style="font-size:16px">完全調査 —— 灰宮村 第二章</p>
+<p style="font-size:13px">探索者:${nm}</p>
+${statsHtml()}
+<p style="font-size:13px;line-height:2.2;margin-top:14px">名を喰うものから名を守るすべは、ひとつしかない。<br><b>きょう、だれかの名前を呼んであげてください。</b><br>最後まで遊んでくださって、ありがとうございました。</p>
+</div>`}});
 
 /* =========================================================
    MILESTONES (guaranteed progression + 3-step hints)
@@ -2104,6 +3657,41 @@ const MILESTONES=[
  hints:["儀式のページでどちらかのボタンを。","選んだ後も、もう一方の結末は読めます。","選び終えたら——感謝の言葉をひとつ、検索してあげてください。"]},
 ];
 
+
+/* 第二章の目標(chapter:2 は購入済みで結末を見たあとだけ有効)。ヒントの番号は配列の位置で決まるので、第一章の後ろに足す */
+MILESTONES.push(
+{chapter:2,done:()=>seen("p51")&&seen("p52"),goal:"二通目のメールに従い「四十四番目」を調べ、学芸員の再開号の記事を読む。",
+ hints:["トップに届いた学芸員Mのメールに、下線付きの言葉があります。","「四十四番目」を検索。名簿のメモにある「学芸員だより 2026」へ。","両方のページを開けば達成です。"]},
+{chapter:2,done:()=>has("g_kanna"),goal:"【現実検索】姫野のフィールドノート第二冊の紐をほどく合言葉を解く。",
+ hints:["第一冊の十月十一日と十三日の条。「神さまが留守になる月」の、昔の名前です。","現実の検索エンジンで「月の異名」や「旧暦 月の呼び名」を調べてください。神さまが出雲に集まって、ほかの土地が留守になる月です。","合言葉は「神無月(かんなづき)」。「フィールドノート 第二冊」のページで入力します。"]},
+{chapter:2,done:()=>seen("p56"),goal:"地図にない集落「奥灰」を百科事典で調べ、消された記事の履歴をのぞく。",
+ hints:["学芸員の記事とフィールドノートに出てくる地名です。","「奥灰」と検索。削除されたページから「奥灰 版の履歴」へ。","履歴のページを開けば達成です。"]},
+{chapter:2,done:()=>seen("p60"),goal:"履歴に何度も出てくる編集者の正体を突き止める。",
+ hints:["編集者の名前は 6jou_kaname。第一章のスレの書き込みIDにも、似た文字がありました。","6jou は「ろくじょう」、kaname は「かなめ」。サグリ検索の沿革に出てくる創業者です。","「六条要」と検索してください。"]},
+{chapter:2,done:()=>seen("p59"),goal:"名無川を遡り、奥灰への入口の淵を見つける。",
+ hints:["フィールドノートと、百科事典の旧版に川の名前があります。","「名無川」→河川台帳→地元での呼び名。","「よびだし淵」と検索。山歩き日記に入口のことが書いてあります。"]},
+{chapter:2,done:()=>seen("p62"),goal:"淵に名を置いて、奥灰の帳場へ入る。",
+ hints:["山歩き日記の追記にある言葉を検索します。","「名を置く」と検索し、淵の前で名を置いていきます。","名を置くと、帳場のページが開きます。"]},
+{chapter:2,done:()=>seen("p64"),goal:"要の言葉どおり、奥灰の七つの家を回りはじめる。",
+ hints:["帳場のページの最後で、要が行き先を言っています。","「七つの家」と検索。一の家の呼び方が書いてあります。","「ひの家」と検索してください。"]},
+{chapter:2,done:()=>["p65","p66","p67","p68","p69"].every(seen),goal:"【現実検索】昔の数え方で、二の家から六の家までを順に訪ねる。",
+ hints:["一の家が「ひの家」なのは、ひ・ふ・み……と数える昔の数え方の頭の音だからです。","現実の検索エンジンで「ひふみ 数え方」や「和語の数詞」を調べてください。一から六は、ひ・ふ・み・よ・い・む。","「ふの家」「みの家」「よの家」「いの家」「むの家」と、順に検索します。"]},
+{chapter:2,done:()=>has("g_mado"),goal:"六つの戸口で一字ずつ拾い、七の家の戸を開ける。",
+ hints:["戸口の彫り物を、家の数だけ数えます。一の家は1字目、二の家は2字目……六の家は6字目。七の家は、ひふみで七の音。","拾った字は、ま・ど・の・む・こ・う。七の家は「なの家」と検索します。","「なの家」の扇の升目に「まどのむこう」と入れます。"]},
+{chapter:2,done:()=>has("g_oyabone"),goal:"【現実検索】窓の向こうの返却窓口で、四十四番目の紙のありかを答える。",
+ hints:["「窓の向こう」と検索。三つの扉のうち、名を返してもらう手続きの扉へ。","「返却窓口」で問われるのは、扇の外側にある太い二本の骨の呼び名。現実の検索エンジンで「扇 部位 名称」などと調べてください。","答えは「親骨(おやぼね)」です。"]},
+{chapter:2,done:()=>seen("p88"),goal:"親骨に書かれたことを確かめ、綴じ目にいる要に会う。",
+ hints:["「親骨」のページの最後に、要の居場所が書いてあります。","帳面の根もとの、窓と縫いとめられたところです。","「綴じ目」と検索してください。"]},
+{chapter:2,done:()=>has("g_mizunoe"),goal:"【現実検索】湖底から見つかった過去帳の錠を開ける。",
+ hints:["本当の名は過去帳にだけ書かれました。窓の向こうの「運営だより」に、ダムの水位の報道(2026年)の話があります。「御津川ダム 2026」→「学芸員だより 続報」→「過去帳」。","錠は、六条要の生まれ年の干支。百科事典「六条要」に生年1922年。現実の検索エンジンで「1922年 干支」と調べます。十二支だけでなく、十干との組み合わせです。","答えは「壬戌(みずのえいぬ)」。「過去帳」のページで入力します。"]},
+{chapter:2,done:()=>seen("p92"),goal:"【現実検索】要の忌み名を突き止め、窓に打つ。",
+ hints:["過去帳には「▓千代」、親骨には「▓▓代」。よの家のおばあさんの言葉と、写真乾板の「裏書」、有村兄妹の2026年のブログも手がかりです。","犬にあやかって付けた幼名で、二字目と三字目が「千代」。現実の検索エンジンで「幼名 犬 千代」などと調べると、戦国武将の幼名が見つかります。","忌み名は「犬千代(いぬちよ)」。検索窓に「犬千代」と打ちます。"]},
+{chapter:2,done:()=>has("c2end"),goal:"選ぶ。名を取り戻すか、番を継ぐか、要に名を返すか。",
+ hints:["「よびな」のページで、三つのうちひとつを選びます。","選んだあとも、ほかの結末は検索で読めます。","選び終えたら、家に帰ってきた人がいう言葉を検索してください。(「ただいま」)"]},
+{chapter:2,done:()=>has("c2true"),goal:"【やりこみ】奥灰の五つの家の人の名を呼び、姫野汀の遺稿の「五つ目の段落」を読む。",
+ hints:["姫野汀のように、名を呼ばれた人は名を取り戻します。家の人の話と、資料館や百科事典の記録を照らし合わせてください。調査ノートの「呼んだ名」で、残りが分かります。","ふの家は河川台帳の「ハヤ▓▓」、見取り図の「▓瀬 透」、本人の言う川の言葉。みの家は第一章の記者(第一章で名を返した人は、2026年のブログへ)。よの家は写真乾板の裏書の長女。いの家は地紙の「犬連れの五郎さ」。","「早瀬透」「有村圭一」「六条ふみ」「青柳五郎」と検索します。五人とも呼んだら「五つ目の段落」と検索してください。"]}
+);
+
 /* ---------- veil ---------- */
 function showVeil(html,btn){
   // 黒画面表示時: BGMを即停止
@@ -2137,15 +3725,11 @@ function closeVeil(){
       const code=localStorage.getItem("hainomiya_save");
       if(code&&code.startsWith("HAINOMIYA-")){
         const data=JSON.parse(decodeURIComponent(escape(atob(code.slice(10)))));
-        if(data.v&&Object.keys(data.v).length>0){
-          S.visited=data.v||{}; S.flags=data.f||{}; S.keywords=data.k||[];
-          S.yamainu=data.y||0; S.playerName=data.n||""; S.ending=data.e||""; S.newKw={}; S.hintUnlocked=data.h||{};
-          S.milestoneDone=[]; checkMilestones(true);
-        }
+        if(data.v&&Object.keys(data.v).length>0) applySaveData(data);
       }
     }catch(e){}
   }
-  initVolume();
+  initVolume(); loadPrefs();
   goHome("replace"); updateHud(); refreshPhase();
   const now=new Date();
   if(now.getHours()===4&&now.getMinutes()===44){
